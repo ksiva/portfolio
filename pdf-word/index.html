@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF to Word, before and after · Siva Kumar</title>
+<meta name="description" content="One PDF page converted to editable Word: the source, the raw converter output and the file after a manual pass, with the files to download.">
+<meta name="robots" content="noindex">
+<style>
+  :root{--bg:#f4f3f0;--panel:#fff;--line:#dedbd5;--text:#1b1a18;--muted:#625d56;--bad:#b3261e;--good:#1b6e3a}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  header{padding:48px 0 22px;border-bottom:1px solid var(--line)}
+  .kicker{color:var(--muted);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 10px}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(30px,4.5vw,46px);line-height:1.08;margin:0 0 12px}
+  .lede{max-width:760px;color:var(--muted);font-size:17px;margin:0}
+  figure{margin:28px 0 8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;overflow-x:auto}
+  figure img{display:block;width:100%;min-width:900px;height:auto}
+  figcaption{font-size:13px;color:var(--muted);padding:8px 4px 0}
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin:20px 0}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  h2{font-size:17px;margin:0 0 8px}
+  ul{margin:0;padding-left:20px;color:var(--muted);font-size:15px}
+  .bad h2{color:var(--bad)} .good h2{color:var(--good)}
+  .files a{display:block;padding:6px 0;color:var(--text)}
+  footer{border-top:1px solid var(--line);padding:22px 0 44px;color:#8b857d;font-size:14px;margin-top:20px}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <p class="kicker">Document conversion · PDF to Word</p>
+  <h1>What a converter gets wrong, and what my manual pass fixes</h1>
+  <p class="lede">One A4 page with a spaced title, headings, a bullet list, a table and a footnote. Left: the source PDF. Middle: the Word file straight from a free converter (pdf2docx). Right: the same page after my pass in Word, checked line by line against the source.</p>
+</header>
+<main class="wrap">
+  <figure>
+    <img src="compare.png" alt="Three panels: source PDF, raw converter output with a broken title and lost bullet, and the corrected Word file matching the source" width="2826" height="941">
+    <figcaption>Top half of the page shown. Scroll sideways on a phone.</figcaption>
+  </figure>
+  <div class="cols">
+    <section class="box bad"><h2>Converter only</h2><ul>
+      <li>Title broken into "ADDRES S", subtitle merged into the title line</li>
+      <li>Headings saved as plain body text</li>
+      <li>Bullet list turned into a hidden two-column table; one bullet lost</li>
+      <li>Footnote mark as small text, not superscript</li>
+      <li>Two lines wrap differently from the PDF</li></ul></section>
+    <section class="box good"><h2>After my pass</h2><ul>
+      <li>Real Title, Subtitle and Heading styles (Word's navigation pane works)</li>
+      <li>Letter spacing set as a font setting, so the title stays searchable</li>
+      <li>Real Word list and table; the header row repeats across pages</li>
+      <li>Times New Roman and Arial in place of the PDF's Times and Helvetica</li>
+      <li>All 39 line endings match the source</li></ul></section>
+    <section class="box files"><h2>Files</h2>
+      <a href="source.pdf">source.pdf: the original page</a>
+      <a href="raw_pdf2docx.docx">raw_pdf2docx.docx: converter output</a>
+      <a href="fixed.docx">fixed.docx: final Word file</a>
+      <a href="conversion-note.txt">conversion-note.txt: the note that goes with each file</a></section>
+  </div>
+</main>
+<footer class="wrap">Sample page made from public-domain text (the Gettysburg Address, Bliss copy). Siva Kumar.</footer>
+</body>
+</html>

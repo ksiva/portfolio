@@ -1,0 +1,9 @@
+Conversion note: source.pdf -> fixed.docx (1 page, A4)
+- Title: letter spacing set as character spacing (not typed spaces), so the words stay searchable and editable.
+- Headings: real Title, Subtitle and Heading 2 styles; they show in Word's navigation pane.
+- List: rebuilt as a real Word bullet list (the converter made it a hidden 2-column table and lost one bullet).
+- Table: real Word table, header row shaded and set to repeat if the table crosses a page.
+- Footnote mark: superscript. Kept as text at the page foot; can be made a true Word footnote on request.
+- Fonts: Times-Roman -> Times New Roman, Helvetica -> Arial (the Windows equivalents of the PDF's base fonts).
+- Body paragraphs: 4 pt right indent added so Word's justification breaks lines where the PDF does.
+- Check: 39 of 39 line endings match the source; 1 page in, 1 page out.
