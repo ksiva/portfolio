@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fashion &amp; accessories short-form · Siva Kumar</title>
+<meta name="description" content="Three vertical short-form pieces: a story Reel and an ad with three hook variations cut from one studio shoot, plus a client Short.">
+<meta name="robots" content="noindex">
+<style>
+  :root{--bg:#f3eee8;--panel:#fbf8f4;--line:#e2d9cf;--text:#1c1916;--muted:#6f675f;--accent:#c4622d}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  a{color:var(--text)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  header{padding:56px 0 26px;border-bottom:1px solid var(--line)}
+  .kicker{color:var(--accent);font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;margin:0 0 12px}
+  h1{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-weight:500;font-style:italic;font-size:clamp(34px,5vw,56px);line-height:1.04;margin:0 0 14px;letter-spacing:-.01em}
+  .lede{max-width:700px;color:var(--muted);font-size:17px;margin:0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:24px;padding:36px 0 20px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .card video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#ddd5cc;display:block}
+  .body{padding:14px 16px 18px}
+  .tag{display:inline-block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+  h3{margin:0 0 6px;font-size:18px;line-height:1.25}
+  p{margin:0 0 8px;color:var(--muted);font-size:14.5px}
+  .src{font-size:12.5px;color:#8b837a}
+  .hooks{display:flex;gap:8px;margin:2px 0 10px;flex-wrap:wrap}
+  .hooks button{font:inherit;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--text);cursor:pointer}
+  .hooks button[aria-pressed="true"]{background:var(--text);color:#fff;border-color:var(--text)}
+  footer{border-top:1px solid var(--line);padding:24px 0 48px;color:#8b837a;font-size:14px}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <p class="kicker">Short-form · fashion &amp; accessories · 9:16</p>
+  <h1>One studio shoot, a Reel and an ad set</h1>
+  <p class="lede">Pieces 1 and 2 are cut from the same library of studio footage, the way a brand's campaign library would be used: one story Reel, then one ad with three different openings to test. Piece 3 is paid client work. Tap a video for sound.</p>
+</header>
+<main class="wrap">
+  <div class="grid">
+    <article class="card">
+      <video src="../media/fashion-reel-still-life.mp4" poster="../media/cover-fashion-reel.jpg" controls playsinline preload="metadata"></video>
+      <div class="body">
+        <span class="tag">1 · Brand Reel · spec</span>
+        <h3>"Still life. Real life."</h3>
+        <p>A 23-second Reel built from loose studio clips: the bag sits in a still life, a hand lifts it out, and the day starts. The drop lands on the lift, every cut sits on the beat with whip and punch transitions, and the three bags of the capsule close it out before the end card.</p>
+        <p class="src">Concept brand (ORVALE). Footage: Pexels (licensed). Music: licensed house track (Pixabay). 1080x1920, 25 fps.</p>
+      </div>
+    </article>
+    <article class="card">
+      <video id="adv" src="../media/fashion-ad-hook-a.mp4" poster="../media/cover-fashion-ad-a.jpg" controls playsinline preload="metadata"></video>
+      <div class="body">
+        <span class="tag">2 · Paid-social ad · 3 hook variations</span>
+        <h3>Launch capsule, 15 seconds</h3>
+        <div class="hooks" role="group" aria-label="Hook variation">
+          <button type="button" data-v="a" aria-pressed="true">A · Desk to weekend</button>
+          <button type="button" data-v="b" aria-pressed="false">B · Pick your mood</button>
+          <button type="button" data-v="c" aria-pressed="false">C · Your whole day</button>
+        </div>
+        <p>One ad body, three different first seconds, so the opening can be tested on its own. The full hook line is on screen from the first frame; the end card carries the brand and the call to action.</p>
+        <p class="src">Concept brand. Same footage and music as piece 1. 1080x1920, 25 fps.</p>
+      </div>
+    </article>
+    <article class="card">
+      <video src="../media/short-19a.mp4" poster="../media/cover-19a.jpg" controls playsinline preload="metadata"></video>
+      <div class="body">
+        <span class="tag">3 · Client work · YouTube Short</span>
+        <h3>Hardware wallet review, German</h3>
+        <p>Cut from a German finance creator's long recording to 36 seconds: punch-ins, motion graphics, kinetic captions and sound effects. Part of a paid batch of Shorts.</p>
+        <p class="src">Footage: the client's own recording. 1080x1920, 60 fps.</p>
+      </div>
+    </article>
+  </div>
+</main>
+<footer class="wrap">Pieces 1 and 2 use a made-up brand name on licensed stock footage; no real brand's logo or assets appear.</footer>
+<script>
+  const v = document.getElementById("adv");
+  document.querySelectorAll(".hooks button").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll(".hooks button").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    v.poster = `../media/cover-fashion-ad-${b.dataset.v}.jpg`;
+    v.src = `../media/fashion-ad-hook-${b.dataset.v}.mp4`;
+    v.play().catch(() => {});
+  }));
+</script>
+</body>
+</html>
