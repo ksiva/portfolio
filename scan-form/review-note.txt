@@ -1,0 +1,6 @@
+Review note - Form 1040A (1937), 1 page
+Readings highlighted in yellow (please check against the scan):
+- Item 7 "240.00": written over another figure; read as 240.00 (6.00 + 240.00 + 98.07 = 344.07 matches item 10).
+- Item 11 "2,777.20": typed as written. Item 5 minus item 10 = 2,801.20, so the figure on the form may be a slip.
+- Schedule A(b) dependent names "Daughter - Norma J." and "Son - Warner R.": handwriting unclear, best reading.
+Everything else: printed text typed as-is; every blank or filled entry is a type-in field (49 in total).

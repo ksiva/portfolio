@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scanned form to fillable Word · Siva Kumar</title>
+<meta name="description" content="A scanned 1937 form rebuilt as a fillable Word document: real tables, type-in fields, unclear readings highlighted.">
+<meta name="robots" content="noindex">
+<style>
+  :root{--bg:#f4f3f0;--panel:#fff;--line:#dedbd5;--text:#1b1a18;--muted:#625d56;--bad:#b3261e;--good:#1b6e3a}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  header{padding:48px 0 22px;border-bottom:1px solid var(--line)}
+  .kicker{color:var(--muted);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 10px}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(30px,4.5vw,46px);line-height:1.08;margin:0 0 12px}
+  .lede{max-width:760px;color:var(--muted);font-size:17px;margin:0}
+  figure{margin:28px 0 8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;overflow-x:auto}
+  figure img{display:block;width:100%;min-width:900px;height:auto}
+  figcaption{font-size:13px;color:var(--muted);padding:8px 4px 0}
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin:20px 0}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  h2{font-size:17px;margin:0 0 8px}
+  ul{margin:0;padding-left:20px;color:var(--muted);font-size:15px}
+  .bad h2{color:var(--bad)} .good h2{color:var(--good)}
+  .files a{display:block;padding:6px 0;color:var(--text)}
+  footer{border-top:1px solid var(--line);padding:22px 0 44px;color:#8b857d;font-size:14px;margin-top:20px}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <p class="kicker">Document conversion · scanned form to Word</p>
+  <h1>A scanned form rebuilt as a Word file you can type into</h1>
+  <p class="lede">A real scanned page: a 1937 tax form on tinted paper with a fold and handwritten entries. Left: the scan. Middle: what OCR alone produces. Right: my Word rebuild, with real tables, a type-in field for every entry and my unsure readings in yellow.</p>
+</header>
+<main class="wrap">
+  <figure>
+    <img src="compare.jpg" alt="Three panels: the scanned 1937 form, raw OCR text with errors and lost handwriting, and the rebuilt Word form with tables and highlighted readings" width="2400" height="1085">
+    <figcaption>Full page shown. Scroll sideways on a phone.</figcaption>
+  </figure>
+  <div class="cols">
+    <section class="box bad"><h2>OCR only</h2><ul>
+      <li>"$5,000" read as "$5,009", "To be filed" as "To he filed"</li>
+      <li>Every handwritten amount and name lost</li>
+      <li>Item numbers dropped; one table row ("Married and living with husband or wife") missing</li>
+      <li>Tables flattened into loose lines of text</li></ul></section>
+    <section class="box good"><h2>After my rebuild</h2><ul>
+      <li>Real Word tables in the form's own order and columns</li>
+      <li>49 type-in fields (Word content controls): click a box and type</li>
+      <li>Handwritten entries typed in; 4 unsure readings highlighted yellow</li>
+      <li>A short review note says why each one is unsure (one total does not add up on the original)</li></ul></section>
+    <section class="box files"><h2>Files</h2>
+      <a href="scan.jpg">scan.jpg: the original scanned page</a>
+      <a href="raw_ocr.txt">raw_ocr.txt: OCR output before any manual work</a>
+      <a href="rebuilt.docx">rebuilt.docx: the fillable Word file</a>
+      <a href="review-note.txt">review-note.txt: the highlighted readings explained</a></section>
+  </div>
+</main>
+<footer class="wrap">Source scan: US Form 1040A (1937), public domain, via Wikimedia Commons. Siva Kumar.</footer>
+</body>
+</html>
