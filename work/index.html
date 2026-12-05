@@ -48,9 +48,12 @@
   .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#000;border-top:2px solid #000}
   .shots a{display:block;line-height:0;position:relative}
   .shots img{width:100%;height:auto;display:block;aspect-ratio:16/10}
-  .shots span{position:absolute;left:8px;bottom:8px;line-height:1.2;font-size:12px;background:rgba(14,15,17,.82);
+  .posters{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#000}
+  .posters a{display:block;line-height:0;position:relative}
+  .posters img{width:100%;height:auto;display:block;aspect-ratio:9/16;object-fit:cover}
+  .shots span,.posters span{position:absolute;left:8px;bottom:8px;line-height:1.2;font-size:12px;background:rgba(14,15,17,.82);
     color:var(--text);border-radius:6px;padding:3px 8px}
-  .site:hover img,.shots a:hover img{opacity:.88}
+  .site:hover img,.shots a:hover img,.posters a:hover img{opacity:.88}
   .visit{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
   .visit a{text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
   .visit a:hover{border-color:var(--accent)}
@@ -58,7 +61,7 @@
   @media (max-width:820px){
     .half{grid-column:span 12}
     .pair{grid-template-columns:1fr}
-    .shots span{font-size:11px;left:4px;bottom:4px;padding:2px 6px}
+    .shots span,.posters span{font-size:11px;left:4px;bottom:4px;padding:2px 6px}
     header{padding:48px 0 32px}
   }
 </style>
@@ -155,6 +158,22 @@
           <p>Kitebook, a SaaS app for invoicing and clients, designed at desktop, tablet and mobile widths. Kantel, a point-of-sale app for iPhone and iPad with a web dashboard for the owner. Corvaine, a sofa product page polished from a rough concept. Each Figma file has the screens, a design system with variables and components, a clickable prototype or handoff notes, and is open to view without signing in.</p>
           <p class="src">Spec projects: all three brands and their data are fictional. Product photos in Kantel and Corvaine are AI-generated on my own machine.</p>
           <div class="visit"><a href="../ui-design/">See all three</a><a href="https://www.figma.com/design/GBEHa5L0NG1fjtaVk6VN41" rel="noopener">Kitebook in Figma</a><a href="https://www.figma.com/design/KioWlLYyF3MftVcxJevm6c" rel="noopener">Kantel in Figma</a><a href="https://www.figma.com/design/nrOf48025qxc24lgayOFjn" rel="noopener">Corvaine in Figma</a></div>
+        </div>
+      </article>
+
+      <article class="card wide" id="b2b-kit">
+        <a class="site" href="../b2b-kit/"><img loading="lazy" width="1280" height="800" src="../media/b2b-halcyra-dashboard.jpg" alt="Halcyra unit dashboard: occupied beds, planned discharges, nurses on shift, an admissions chart and a discharge queue"></a>
+        <div class="shots">
+          <a href="../b2b-kit/"><img loading="lazy" width="640" height="400" src="../media/b2b-tolvane-dashboard.jpg" alt="The same dashboard re-skinned as Tolvane, a dark freight dock board"><span>Tolvane dashboard</span></a>
+          <a href="../b2b-kit/"><img loading="lazy" width="640" height="400" src="../media/b2b-deck.jpg" alt="Halcyra sales deck cover: Clinical data that reads like a story"><span>Sales deck</span></a>
+          <a href="../b2b-kit/"><img loading="lazy" width="640" height="400" src="../media/b2b-ads.jpg" alt="Tolvane ad: Late load? Know before the call."><span>Ad set</span></a>
+        </div>
+        <div class="body">
+          <div class="tags"><span>Concept project</span><span>Brand + design system</span><span>React · Tailwind · shadcn/ui</span></div>
+          <h3>One design system, two B2B brands</h3>
+          <p>A B2B kit built from one set of design tokens: a product dashboard, a one-page product sheet, a sales deck, an ad set in four sizes, a component library and a landing page. Swapping one token file turns Halcyra, a health-data company, into Tolvane, a freight-software company, with no component code changed. Token names match the Figma variables, and every text pair is checked for contrast on each build.</p>
+          <p class="src">Concept project: Halcyra and Tolvane are fictional companies; names, numbers and screens are illustrative. Fonts: Instrument Serif, Archivo and Geist (SIL OFL).</p>
+          <div class="visit"><a href="../b2b-kit/">Open the kit</a></div>
         </div>
       </article>
 
@@ -342,6 +361,36 @@
         </div>
       </article>
 
+      <article class="card half" id="shortform">
+        <div class="posters">
+          <a href="../shortform/"><img loading="lazy" width="1080" height="1920" src="../media/cover-maren.jpg" alt="MAREN face oil spot: the bottle held in an open hand"><span>Beauty spot</span></a>
+          <a href="../shortform/"><img loading="lazy" width="1080" height="1920" src="../media/cover-pacer.jpg" alt="PACER running coach spot: a runner warming up in a park, with the line Let's go."><span>Running spot</span></a>
+          <a href="../shortform/"><img loading="lazy" width="1080" height="1920" src="../media/cover-19a.jpg" alt="German hardware wallet review Short for a client"><span>Client Short</span></a>
+        </div>
+        <div class="body">
+          <div class="tags"><span>Spec + client work</span><span>Short-form</span><span>9:16</span></div>
+          <h3>Five short-form edits, five different looks</h3>
+          <p>Two paid-social spots in opposite voices: a quiet luxury face oil and a loud, fast running coach. Then a Short I edited for a German finance creator as part of a paid batch, a science explainer Reel and a vertical travel teaser. Hooks in the first second, cuts on the beat, captions, music and sound design.</p>
+          <p class="src">MAREN and PACER are concept brands. Footage: the client's own recording or Pexels (licensed).</p>
+          <div class="visit"><a href="../shortform/">Watch all five</a></div>
+        </div>
+      </article>
+
+      <article class="card half" id="fashion">
+        <div class="posters">
+          <a href="../fashion/"><img loading="lazy" width="720" height="1280" src="../media/cover-fashion-reel.jpg" alt="ORVALE brand Reel: an orange bag held in two hands, with the line Real life."><span>Brand Reel</span></a>
+          <a href="../fashion/"><img loading="lazy" width="720" height="1280" src="../media/cover-fashion-ad-a.jpg" alt="Launch ad, hook A: Desk to weekend. One capsule."><span>Ad · hook A</span></a>
+          <a href="../fashion/"><img loading="lazy" width="720" height="1280" src="../media/cover-fashion-ad-c.jpg" alt="Launch ad, hook C: Your whole day, carried."><span>Ad · hook C</span></a>
+        </div>
+        <div class="body">
+          <div class="tags"><span>Spec sample</span><span>Fashion &amp; accessories</span><span>9:16</span></div>
+          <h3>One studio shoot, a Reel and an ad set</h3>
+          <p>A 23-second brand Reel and a 15-second paid-social ad with three different openings to test, both cut from the same library of studio footage, the way a brand's campaign library gets used. Every cut sits on the beat, and the hook line is on screen from the first frame. The page also includes the German client Short.</p>
+          <p class="src">ORVALE is a made-up brand. Footage: Pexels (licensed). Music: Pixabay (licensed).</p>
+          <div class="visit"><a href="../fashion/">Watch the set</a></div>
+        </div>
+      </article>
+
       <article class="card half" id="tidora">
         <div class="media tall">
           <video controls playsinline preload="none" poster="../media/cover-tidora.jpg" src="../media/tidora-cta-reel.mp4"></video>
@@ -433,6 +482,27 @@
           <p>Each concept removes a material through its structure instead of swapping in a greener one. ONE-SHEET is a ring box folded from a single die-cut sheet, with no glue, magnet or foam. PULP SHELL is a one-piece moulded-fibre case with a living hinge and a click closure. SECOND LIFE has a sleeve that refolds into an earring stand. I modelled the boxes in Blender to check they fold and fit, then made a concept sheet for each with callouts and a list of what it removes.</p>
           <p class="src">Concept project: original concepts, not production drawings. Material and certification notes are intended choices, not claims. Brand names appear on the page only as market references.</p>
           <div class="visit"><a href="https://ksiva.github.io/eco-pack-concepts/" rel="noopener">See the concepts</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="illustration">
+    <h2>Illustration</h2>
+    <div class="grid">
+      <article class="card wide" id="field-guide">
+        <a class="site" href="../illustration/"><img loading="lazy" width="1280" height="800" src="../media/ill-board.jpg" alt="The Olive Tree field-guide plate beside the Noah and the Dove story card, with the card also shown at 120 pixels wide"></a>
+        <div class="shots">
+          <a href="../illustration/"><img loading="lazy" width="640" height="400" src="../media/ill-plate.jpg" alt="Field-guide plate: an olive tree as a sapling and as a mature tree, with leaf, fruit and flower studies"><span>Field-guide plate</span></a>
+          <a href="../illustration/"><img loading="lazy" width="640" height="400" src="../media/ill-assets.jpg" alt="The sapling and the mature olive tree as separate assets on white"><span>App assets</span></a>
+          <a href="../illustration/"><img loading="lazy" width="640" height="400" src="../media/ill-noah.jpg" alt="Detail of the story card: a dove with an olive sprig above two giraffes in the ark under a rainbow"><span>Story card</span></a>
+        </div>
+        <div class="body">
+          <div class="tags"><span>Spec work</span><span>Children's apps and books</span><span>Flat vector</span></div>
+          <h3>A tree that grows, and a story card that reads small</h3>
+          <p>Two pieces in a warm field-guide style. An olive tree drawn at two ages on the same skeleton (the same lean, fork and knot), with leaf, fruit and flower studies underneath. A story card, Noah and the Dove, built so the ark, the dove and the title still read at 120 px wide. Every shape sits on its own named layer, so colours, poses and sizes can change without redrawing.</p>
+          <p class="src">Spec work made for this portfolio. Story and species are public-domain subjects.</p>
+          <div class="visit"><a href="../illustration/">See both pieces</a></div>
         </div>
       </article>
     </div>
