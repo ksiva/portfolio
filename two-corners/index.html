@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Corners, a fight night in red and black · Siva Kumar</title>
+<meta name="description" content="Concept campaign for an invented fight and house music night: four countdown posters, a DJ post and an 11-second video.">
+<meta name="robots" content="noindex">
+<style>
+  @font-face{font-family:Anybody;src:url(Anybody.ttf);font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+  @font-face{font-family:Archivo;src:url(Archivo-VF.ttf);font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+  :root{--red:#e3170a;--ink:#0a0908;--paper:#ece6da;--dim:#a9a296}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ink);color:var(--paper);font:400 17px/1.5 Archivo,system-ui,sans-serif}
+  a{color:inherit;text-underline-offset:.2em}
+  :focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+  .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;padding:clamp(20px,4vw,56px);min-height:100svh}
+  h1{font:850 clamp(44px,7.4vw,118px)/.96 Anybody,sans-serif;font-stretch:138%;margin:0 0 .4em;text-transform:uppercase;letter-spacing:-.01em}
+  h1 span{display:block;width:max-content;max-width:100%}
+  .hero p{max-width:46ch;margin:0 0 1em}
+  .back{display:inline-block;margin-bottom:clamp(28px,7vh,90px);font-weight:700;font-size:15px}
+  video{display:block;width:100%;max-width:min(100%,calc((100svh - 80px)*9/16));aspect-ratio:9/16;margin:0 auto;background:var(--red)}
+  .set{background:var(--red);padding:clamp(20px,4vw,56px)}
+  h2{font:850 clamp(26px,3.2vw,46px)/1.02 Anybody,sans-serif;font-stretch:138%;margin:0 0 .7em;max-width:22ch;text-wrap:balance}
+  .row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.2vw,20px)}
+  .row img{display:block;width:100%;height:auto}
+  .notes{padding:clamp(20px,4vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(24px,4vw,64px)}
+  .notes p{margin:0;max-width:52ch}.notes .src{color:var(--dim);font-size:15px}
+  @media(max-width:820px){.hero{grid-template-columns:1fr;min-height:0}.back{margin-bottom:32px}.row{grid-template-columns:repeat(2,minmax(0,1fr))}.row a:first-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div>
+      <a class="back" href="../work/">Siva Kumar, all work</a>
+      <h1><span>Two</span><span>Corners</span></h1>
+      <p>A concept for an invented night of fights and house music. Two brackets hold two fighters. Every week they move closer, and on the night they close around a record.</p>
+      <p>Turn the sound on. The brackets shut on the beat.</p>
+    </div>
+    <video src="two-corners.mp4" poster="cover.jpg" controls playsinline preload="metadata" aria-label="11-second vertical film: the brackets close on two fighters and a DJ, then open as a record on the word Tonight"></video>
+  </section>
+  <section class="set">
+    <h2>Three weeks out to the night itself</h2>
+    <div class="row">
+      <a href="poster-3.jpg"><img src="poster-3.jpg" width="1080" height="1350" loading="lazy" alt="Poster, three weeks to go: two fighters in profile either side of a tall number 3"></a>
+      <a href="poster-2.jpg"><img src="poster-2.jpg" width="1080" height="1350" loading="lazy" alt="Poster, two weeks to go: the red brackets have moved in"></a>
+      <a href="poster-1.jpg"><img src="poster-1.jpg" width="1080" height="1350" loading="lazy" alt="Poster, one week to go: the fighters are nearly touching"></a>
+      <a href="poster-0.jpg"><img src="poster-0.jpg" width="1080" height="1350" loading="lazy" alt="Poster, tonight: both fighters on a record label held by two black brackets"></a>
+      <a href="poster-dj.jpg"><img src="poster-dj.jpg" width="1080" height="1350" loading="lazy" alt="DJ post: a woman with headphones fills the space between the brackets"></a>
+    </div>
+  </section>
+  <section class="notes">
+    <p>The names, dates and venue on the countdown posters are live text in a Figma file, so anyone on the team can change them in a browser.</p>
+    <p>The film is made in Remotion at 60 frames a second. A new fighter means a new photo and a new name, and it renders again.</p>
+    <p class="src">Concept work, not a real event. The fighters, the DJ and the music are AI-generated. Typefaces: Anybody and Archivo (Open Font License). Sound effects: Pixabay.</p>
+  </section>
+</main>
+</body>
+</html>
