@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Orren, a bespoke jewelry identity (concept) · Siva Kumar</title>
+<meta name="description" content="Concept identity for a bespoke fine jewelry house in forest green and linen: mark, palette, type, photo direction and applications.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#173327; --fern:#0f241b; --linen:#e6d8bf; --stone:#cbb898; --gold:#b8925a; --ink:#0c1410;
+  --serif:"Bodoni Moda",Didot,serif; --sans:"Hanken Grotesk",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--fern)}
+body{font-family:var(--sans);color:var(--linen);background:var(--fern);-webkit-font-smoothing:antialiased}
+.wrap{width:1600px;margin:0 auto}
+.label{font:500 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;opacity:.72}
+/* size scale: the ring-mandrel graduation used as the brand's rule line */
+.scale{position:relative;height:28px;display:flex;justify-content:space-between;align-items:flex-start}
+.scale i{display:block;width:1px;height:8px;background:currentColor;opacity:.55}
+.scale i.m{height:16px;opacity:.9}
+.scale b{position:absolute;top:20px;font:500 9px/1 var(--sans);letter-spacing:.12em;opacity:.7;transform:translateX(-50%)}
+
+/* 1 hero */
+.hero{position:relative;height:1000px;display:grid;grid-template-columns:1fr 760px;background:var(--forest);overflow:hidden}
+.hero .photo{position:relative;overflow:hidden}
+.hero .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.hero .side{position:relative;padding:72px 72px 64px;display:flex;flex-direction:column;justify-content:space-between;background:var(--fern)}
+.hero h1{font:400 112px/0.98 var(--serif);letter-spacing:-.02em}
+.hero h1 em{font-style:italic;color:var(--stone)}
+.hero p{font:400 19px/1.55 var(--sans);max-width:470px;opacity:.86}
+.vscale{position:absolute;right:0;top:0;bottom:0;width:40px;display:flex;flex-direction:column;justify-content:space-between;padding:60px 0;color:var(--stone)}
+.vscale i{display:block;height:1px;width:10px;background:currentColor;opacity:.5;margin-left:auto}
+.vscale i.m{width:22px;opacity:.95}
+.marker{position:absolute;right:28px;top:52%;font:italic 400 22px/1 var(--serif);color:var(--gold)}
+.marker::after{content:"";position:absolute;right:-28px;top:50%;width:28px;height:1px;background:var(--gold)}
+
+/* panels */
+.row{display:grid;gap:0}
+.panel{padding:64px 72px;position:relative}
+.panel h2{font:400 46px/1.05 var(--serif);margin:14px 0 22px}
+.panel h2 em{font-style:italic}
+.panel p{font:400 16px/1.6 var(--sans);max-width:520px;opacity:.82}
+
+/* 2 mark */
+.mark{display:grid;grid-template-columns:1fr 1fr;background:var(--linen);color:var(--forest)}
+.mark .on-green{background:var(--forest);color:var(--linen);display:grid;place-items:center;min-height:620px;position:relative}
+.mark .on-linen{display:grid;place-items:center;position:relative}
+.wordmark{font:400 104px/1 var(--serif);letter-spacing:.2em;margin-right:-.2em}
+.mono{width:1em;height:1em;display:inline-block}
+.caption{position:absolute;left:40px;bottom:36px;right:40px;display:flex;justify-content:space-between}
+.mark .on-linen{overflow:hidden}
+.seal{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mark .on-linen .caption{z-index:1}
+
+/* 3 palette + type */
+.pt{display:grid;grid-template-columns:900px 1fr;background:var(--fern)}
+.chips{display:grid;grid-template-columns:5fr 2.2fr 1.4fr 1fr 0.7fr;height:360px;margin-top:8px}
+.chip{position:relative;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+.chip span{font:500 11px/1.3 var(--sans);letter-spacing:.08em}
+.chip em{font:italic 400 24px/1 var(--serif)}
+.type{border-left:1px solid rgba(230,216,191,.14)}
+.spec{font:400 150px/0.9 var(--serif);margin:6px 0 10px}
+.spec em{font-style:italic;color:var(--stone)}
+.sans-spec{font:500 15px/1.6 var(--sans);letter-spacing:.02em;opacity:.85;max-width:560px}
+
+/* 4 applications */
+.apps{display:grid;grid-template-columns:560px 1fr;background:var(--linen);color:var(--forest)}
+.card-wrap{background:var(--stone);display:grid;place-items:center;padding:70px 0;position:relative}
+.sizecard{width:330px;height:500px;background:#efe4cf;box-shadow:0 30px 60px -20px rgba(15,36,27,.45),0 2px 0 rgba(255,255,255,.5) inset;padding:34px 30px;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(-4deg);color:var(--forest)}
+.sizecard .who{font:italic 400 40px/1.05 var(--serif)}
+.sizecard .meta{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font:500 11px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.sizecard .meta dd{font:400 13px/1.4 var(--sans);letter-spacing:.02em;text-transform:none}
+.ig{padding:64px 72px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.tile{aspect-ratio:4/5;position:relative;overflow:hidden;background:var(--forest)}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile.q{background:var(--forest);color:var(--linen);padding:28px;display:flex;flex-direction:column;justify-content:space-between}
+.tile.q p{font:400 34px/1.08 var(--serif);opacity:1;max-width:none}
+.tile.q p em{font-style:italic;color:var(--stone)}
+.tile.l{background:var(--linen);color:var(--forest);padding:26px;display:flex;flex-direction:column;justify-content:space-between;outline:1px solid rgba(23,51,39,.15);outline-offset:-1px}
+.tile.l .n{font:400 120px/.9 var(--serif)}
+.tile .tag{position:absolute;left:18px;bottom:16px;color:var(--linen);font:500 10px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase}
+
+/* 5 web */
+.web{background:var(--fern);padding:64px 72px 72px}
+.browser{margin-top:22px;border-radius:10px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);background:var(--forest)}
+.bar{height:34px;background:#0a1a13;display:flex;align-items:center;gap:7px;padding:0 14px}
+.bar i{width:10px;height:10px;border-radius:50%;background:#24382e;display:block}
+.bar span{margin-left:16px;font:400 12px/1 var(--sans);opacity:.5}
+.site{position:relative;height:640px;overflow:hidden}
+.site img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.site::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,31,23,.88) 0%,rgba(12,31,23,.55) 32%,rgba(12,31,23,0) 58%);pointer-events:none}
+.site nav,.site .copy,.site .scale{z-index:1}
+.site nav{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:26px 40px;font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.site nav .wm{font:400 26px/1 var(--serif);letter-spacing:.2em;text-transform:none}
+.site .copy{position:absolute;left:40px;bottom:46px;max-width:520px}
+.site .copy h3{font:400 68px/.95 var(--serif)}
+.site .copy h3 em{font-style:italic;color:var(--stone)}
+.site .copy a{display:inline-block;margin-top:22px;padding:14px 22px;border:1px solid var(--linen);font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--linen);text-decoration:none}
+.site .scale{position:absolute;left:40px;right:52%;bottom:16px;color:var(--linen)}
+footer{padding:26px 72px 40px;display:flex;justify-content:space-between;font:400 12px/1.5 var(--sans);opacity:.55;background:var(--fern)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <!-- monogram: the O is a ring seen from above, held by four claws -->
+  <symbol id="mono" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="7"/>
+    <!-- four claws on the diagonals, reaching in over the stone -->
+    <g fill="currentColor">
+      <circle cx="28.4" cy="28.4" r="5.6"/>
+      <circle cx="71.6" cy="28.4" r="5.6"/>
+      <circle cx="28.4" cy="71.6" r="5.6"/>
+      <circle cx="71.6" cy="71.6" r="5.6"/>
+    </g>
+  </symbol>
+</svg>
+<div class="wrap">
+
+<!-- 1 HERO -->
+<section class="hero">
+  <div class="photo"><img src="img/orren-hero.jpg" alt="Gold ring with an emerald-cut stone resting on a steel ring mandrel, on forest green velvet, beside a linen sizing card"></div>
+  <div class="side">
+    <div>
+      <div class="label">Orren · concept identity</div>
+      <div class="scale" style="margin-top:26px;color:var(--stone)" id="s1"></div>
+    </div>
+    <h1>Made to<br>one <em>hand.</em></h1>
+    <p>Every Orren piece begins on the mandrel, at one person's size. So the identity is built from it: the sizing scale is the rule line, the claw setting is the mark, and every photograph pairs the piece with the size and the person it was made for.</p>
+    <div class="vscale" id="vs"></div>
+    <div class="marker">6½</div>
+  </div>
+</section>
+
+<!-- 2 MARK -->
+<section class="mark">
+  <div class="on-green">
+    <div class="wordmark">ORREN</div>
+    <div class="caption"><span class="label">Wordmark</span><span class="label">Bodoni Moda, tracked 200</span></div>
+  </div>
+  <div class="on-linen">
+    <img class="seal" src="img/orren-lid.jpg" alt="The claw-setting mark debossed into the forest-green box lid">
+    <div class="caption"><span class="label" style="color:var(--linen)">Mark · a setting seen from above</span><span class="label" style="color:var(--linen)">Debossed</span></div>
+  </div>
+</section>
+
+<!-- 3 PALETTE + TYPE -->
+<section class="pt">
+  <div class="panel">
+    <div class="label">Palette</div>
+    <h2>Forest leads. <em>Linen</em> lets it breathe.</h2>
+    <div class="chips">
+      <div class="chip" style="background:var(--forest);outline:1px solid rgba(230,216,191,.2);outline-offset:-1px"><em>Forest</em><span>#173327 · 60%</span></div>
+      <div class="chip" style="background:var(--linen);color:var(--forest)"><em>Linen</em><span>#E6D8BF · 25%</span></div>
+      <div class="chip" style="background:var(--stone);color:var(--forest)"><em>Stone</em><span>#CBB898 · 8%</span></div>
+      <div class="chip" style="background:var(--gold);color:var(--fern)"><em>Gold</em><span>#B8925A · 5%</span></div>
+      <div class="chip" style="background:var(--ink);outline:1px solid rgba(230,216,191,.2);outline-offset:-1px"><em>Ink</em><span>#0C1410 · 2%</span></div>
+    </div>
+  </div>
+  <div class="panel type">
+    <div class="label">Type</div>
+    <div class="spec">Aa <em>Aa</em></div>
+    <div class="label" style="margin-bottom:14px">Bodoni Moda · names, headlines</div>
+    <p class="sans-spec">Hanken Grotesk for everything that informs: sizes, metals, stones, prices. Spaced capitals for short labels only.</p>
+    <div class="scale" style="margin-top:34px;color:var(--stone)" id="s2"></div>
+  </div>
+</section>
+
+<!-- 4 APPLICATIONS -->
+<section class="apps">
+  <div class="card-wrap">
+    <div class="sizecard">
+      <div>
+        <div class="label" style="opacity:.8">Orren · fitting</div>
+        <div class="scale" style="margin-top:16px" id="s3"></div>
+      </div>
+      <div class="who">For Clara,<br>on her <em>thirtieth.</em></div>
+      <dl class="meta">
+        <dt>Size</dt><dd>6½</dd>
+        <dt>Metal</dt><dd>18 ct yellow gold</dd>
+        <dt>Stone</dt><dd>Emerald cut, 1.2 ct</dd>
+        <dt>Fitted</dt><dd>14 March, at the studio</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="ig">
+    <div class="label">Social</div>
+    <div class="grid3">
+      <div class="tile"><img src="img/orren-macro.jpg" alt="Close-up of the emerald in its four claws"></div>
+      <div class="tile"><img src="img/orren-flatlay.jpg" alt="The ring lying on its fitting card beside the green box" style="object-position:50% 50%"></div>
+      <div class="tile"><img src="img/orren-angle.jpg" alt="The ring resting on Clara's fitting card, the forest box behind" style="object-position:50% 70%"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 WEB -->
+<section class="web">
+  <div class="label">Website · first screen</div>
+  <div class="browser">
+    <div class="bar"><i></i><i></i><i></i><span>orren.studio</span></div>
+    <div class="site">
+      <img src="img/orren-wide.jpg" alt="">
+      <nav><span>Pieces</span><span class="wm">ORREN</span><span>Book a fitting</span></nav>
+      <div class="copy"><h3>One ring.<br>One <em>hand.</em></h3><a href="#">Book a fitting</a></div>
+      <div class="scale" id="s5"></div>
+    </div>
+  </div>
+</section>
+<footer><span>Orren is a concept brand made for this portfolio. The photographs are 3D renders of a ring designed for it.</span><span>Siva Kumar · 2026</span></footer>
+</div>
+<script>
+// build the mandrel scale: US sizes 3 to 13 in quarter steps, a labelled tick every whole size
+function scale(el,from=3,to=13){
+  let h="";
+  for(let s=from*4;s<=to*4;s++){
+    const whole=s%4===0;
+    h+=`<i class="${whole?'m':''}"></i>`;
+  }
+  el.innerHTML=h;
+  if(el.dataset.nolabels!==undefined)return;
+  const n=(to-from)*4;
+  for(let k=from;k<=to;k++){
+    const b=document.createElement('b');
+    b.textContent=k;b.style.left=((k-from)*4/n*100)+'%';
+    el.appendChild(b);
+  }
+}
+["s1","s2","s3"].forEach(id=>scale(document.getElementById(id)));scale(document.getElementById("s5"),3,8);
+const vs=document.getElementById('vs');let v="";for(let s=0;s<=40;s++)v+=`<i class="${s%4===0?'m':''}"></i>`;vs.innerHTML=v;
+</script>
+</body>
+</html>
