@@ -58,6 +58,12 @@
   .visit a{text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
   .visit a:hover{border-color:var(--accent)}
   footer{border-top:1px solid var(--line);padding:28px 0 48px;color:#77766f;font-size:13px}
+  .split .media video{max-height:700px;object-fit:contain}
+  @media (min-width:821px){
+    .split{flex-direction:row;align-items:stretch}
+    .split .media{flex:0 0 50%}
+    .split .body{align-self:center;padding:28px 32px}
+  }
   @media (max-width:820px){
     .half{grid-column:span 12}
     .pair{grid-template-columns:1fr}
@@ -193,6 +199,19 @@
           <h3>Showreel: five films, one word each</h3>
           <p>Five of my own concept films in 32 seconds. Each film gets one word, and the word behaves like the thing it names: a speaker becomes the O in SOUND, a phone is the I in TIME, a glass bottle bends WATER, birds form FLIGHT, and a steel wire throws LIGHT as a shadow. Every cut lands on the music.</p>
           <p class="src">Concept work: the brands and products are fictional, and the birds are simulated. The films are 3D renders and animation made in code. Sky and lake: Poly Haven "flamingo_pan" (CC0). The music is AI-generated (Gemini).</p>
+        </div>
+      </article>
+
+      <article class="card wide split" id="twelve-tools">
+        <div class="media">
+          <video controls playsinline preload="none" poster="../media/cover-twelve-tools.jpg" src="../media/twelve-tools-film.mp4"></video>
+        </div>
+        <div class="body">
+          <div class="tags"><span>Own film</span><span>3D</span><span>31 s</span><span>4:5</span><span>60 fps</span></div>
+          <h3>12 free tools, one small studio: a list as a film</h3>
+          <p>Twelve free video tools could be a list with twelve logos. Instead I built a wooden case in 3D, with twelve small workbenches, and sent one red paper boat through all of them. Each tool is shown by what it does to the boat: one draws it, one folds it, one cuts it out, one paints the sea behind it. Every bench gets 1.6 seconds, a name and a few plain words.</p>
+          <p>After about twenty seconds the boat sails in its own small film. Then the camera pulls back, all twelve benches fit in one picture, and the case shuts.</p>
+          <p class="src">My own project, not a client job; I have no connection to the makers of these tools. The case and the benches are 3D renders made in Blender, the small film inside is animated in code (Remotion). Wood and studio light: Poly Haven (CC0). The painted sea, the voice and the music are AI-generated (Z-Image, Qwen3-TTS, Gemini). Sound effects: Pixabay. Free as of December 2026; Remotion is free for individuals and small companies.</p>
         </div>
       </article>
 
