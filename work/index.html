@@ -6,363 +6,368 @@
 <title>Siva Kumar · Video, 3D & Web Portfolio</title>
 <meta name="description" content="Short-form video editing, motion graphics, 3D renders and websites: spec samples by Siva Kumar.">
 <meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0b0b0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230b0b0a'/%3E%3Crect x='4' y='6' width='16' height='12' rx='2.5' fill='none' stroke='white' stroke-width='2'/%3E%3Ccircle cx='12' cy='12' r='2.6' fill='%23d9f24a'/%3E%3C/svg%3E">
 <style>
-  :root{
-    --bg:#0e0f11; --panel:#16181b; --line:#25282d; --text:#ecebe7; --muted:#9b9a95; --accent:#e8b04a;
-    --radius:14px;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;background:var(--bg);color:var(--text);
-    font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-  a{color:var(--text)}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-  header{padding:72px 0 40px;border-bottom:1px solid var(--line)}
-  .kicker{color:var(--accent);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px}
-  h1{font-size:clamp(34px,5.4vw,58px);line-height:1.05;margin:0 0 16px;letter-spacing:-.02em;font-weight:700}
-  .lede{max-width:640px;color:var(--muted);font-size:18px;margin:0 0 24px}
-  .links{display:flex;flex-wrap:wrap;gap:10px}
-  .links a{text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px}
-  .links a:hover{border-color:var(--accent)}
-  .jump{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:34px;font-size:15px}
-  .jump a{text-decoration:none;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--line)}
-  .jump a:hover{color:var(--text);border-color:var(--accent)}
-  section{padding:48px 0}
-  h2{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 22px;font-weight:600}
-  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
-    display:flex;flex-direction:column}
-  .wide{grid-column:span 12}
-  .half{grid-column:span 6}
-  .media{background:#000;display:flex;justify-content:center;align-items:center}
-  .media video,.media img{width:100%;height:auto;display:block}
-  .slides{display:flex;gap:10px;overflow-x:auto;padding:12px;background:#e9e2d2;scroll-snap-type:x mandatory}
-  .slides img{height:min(60vh,520px);width:auto;flex:0 0 auto;scroll-snap-align:start;box-shadow:0 4px 12px rgba(0,0,0,.15)}
-  .pair{display:grid;grid-template-columns:3fr 1fr;gap:2px;background:#000}
-  .pair video{width:100%;height:100%;max-height:72vh;object-fit:contain;background:#000}
-  .tall video{width:min(360px,100%);max-height:640px}
-  .body{padding:18px 20px 22px}
-  .body h3{margin:0 0 6px;font-size:19px;line-height:1.3}
-  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
-  .tags span{font-size:12px;color:var(--accent);border:1px solid #3a3222;border-radius:6px;padding:2px 8px}
-  .body p{margin:0 0 8px;color:var(--muted);font-size:15px}
-  .body p.src{font-size:13px;margin-top:10px;color:#77766f}
-  .site{display:block;background:#000;line-height:0}
-  .site img{width:100%;height:auto;display:block;aspect-ratio:16/10}
-  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#000;border-top:2px solid #000}
-  .shots a{display:block;line-height:0;position:relative}
-  .shots img{width:100%;height:auto;display:block;aspect-ratio:16/10}
-  .posters{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#000}
-  .posters a{display:block;line-height:0;position:relative}
-  .posters img{width:100%;height:auto;display:block;aspect-ratio:9/16;object-fit:cover}
-  .shots span,.posters span{position:absolute;left:8px;bottom:8px;line-height:1.2;font-size:12px;background:rgba(14,15,17,.82);
-    color:var(--text);border-radius:6px;padding:3px 8px}
-  .site:hover img,.shots a:hover img,.posters a:hover img{opacity:.88}
-  .visit{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-  .visit a{text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
-  .visit a:hover{border-color:var(--accent)}
-  footer{border-top:1px solid var(--line);padding:28px 0 48px;color:#77766f;font-size:13px}
-  .split .media video{max-height:700px;object-fit:contain}
-  @media (min-width:821px){
-    .split{flex-direction:row;align-items:stretch}
-    .split .media{flex:0 0 50%}
-    .split .body{align-self:center;padding:28px 32px}
-  }
-  @media (max-width:820px){
-    .half{grid-column:span 12}
-    .pair{grid-template-columns:1fr}
-    .shots span,.posters span{font-size:11px;left:4px;bottom:4px;padding:2px 6px}
-    header{padding:48px 0 32px}
-    .jump{flex-wrap:nowrap;overflow-x:auto;margin:22px -20px 0;padding:0 64px 0 20px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent)}
-    .jump a{flex:0 0 auto;padding:10px 0}
-  }
+/* The look of the home page: near-black film ground, Mona Sans (wide cut for titles), IBM Plex Mono for measures only, one lime. */
+:root{--void:#0b0b0a;--void2:#161613;--bone:#d8d6cc;--dust:#98958a;--lime:#d9f24a;--line:rgba(255,255,255,.12);
+  --pad:clamp(16px,3vw,60px);--gap:clamp(14px,1.8vw,30px);--clip:56px;--strip:calc(var(--clip) + 42px + env(safe-area-inset-bottom,0px));--out:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+html{background:var(--void);color:var(--bone);scroll-padding-top:28px;scrollbar-color:#45453f var(--void);-webkit-text-size-adjust:100%}
+html:has(dialog[open]){overflow:hidden}
+body{margin:0;padding-bottom:var(--strip);overflow-x:clip;font:400 16px/1.6 "Mona Sans",-apple-system,"Segoe UI",sans-serif;letter-spacing:-.005em;-webkit-font-smoothing:antialiased}
+::selection{background:var(--lime);color:var(--void)}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:4px}
+.hand :focus-visible{outline:0} /* the ring is for the keyboard; Safari would show it after a tap too */
+a{color:inherit;text-underline-offset:.28em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:0;padding:0;cursor:pointer}
+img,video{display:block;max-width:100%}
+svg{width:1em;height:1em;flex:none}
+h1,h2,h3,p,ul{margin:0;padding:0}
+.nb{white-space:nowrap}
+.d{font-stretch:125%;font-weight:800;letter-spacing:0;color:#fff}
+
+/* top bar: the same as on the home page; it scrolls away, the timeline stays */
+header{position:absolute;z-index:5;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:20px var(--pad);color:#fff}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:15px}
+.mark .d{letter-spacing:.36em}
+.mark svg{width:20px;height:20px}
+header nav{display:flex;align-items:center;gap:32px}
+header nav a,.menu summary{font:400 11px/1.3 "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:rgba(255,255,255,.8)}
+header nav a:hover,header nav a[aria-current]{color:#fff}
+header nav a[aria-current]{border-bottom:1px solid var(--lime);padding-bottom:3px}
+header nav a.start{background:#fff;color:var(--void);border-radius:4px;padding:10px 16px;transition:background .15s}
+header nav a.start:hover{background:var(--lime);color:var(--void)}
+.menu{display:none}
+
+/* a piece of work: the frame, then its name */
+.work{position:relative;min-width:0;scroll-margin-top:28px}
+.frame{position:relative;display:block;width:100%;aspect-ratio:var(--r);overflow:hidden;border-radius:6px;background:var(--void2);transition:opacity .45s;isolation:isolate}
+.frame>img,.frame picture img,.frame video,.many{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.frame video{visibility:hidden}
+.frame.on video{visibility:visible}
+.many{display:flex;gap:2px}
+.many img{flex:1 1 0;min-width:0;height:100%;object-fit:cover}
+.js:not(.still) .part .work:not(.lit) .frame{opacity:.5}
+.js:not(.still) .part .work:not(.lit) .frame:is(:hover,:root:not(.hand) :focus-visible){opacity:1}
+.len{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;padding:5px 9px 5px 7px;border-radius:4px;background:rgba(11,11,10,.78);color:#fff;font:500 12px/1.2 "IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;transition:background .15s,color .15s}
+.len svg{width:11px;height:11px}
+.frame:hover .len,:root:not(.hand) .frame:focus-visible .len{background:var(--lime);color:var(--void)}
+.frame:focus-visible{outline-offset:-2px}
+.cap{display:grid;grid-template-columns:1fr auto;gap:2px 20px;padding-top:14px}
+.cap h3{font-size:clamp(18px,1.42vw,23px);line-height:1.32;font-weight:400;color:#b3b0a4;text-wrap:pretty}
+.cap h3 b{font-weight:650;color:#fff}
+.cap p{grid-column:1;font-size:15px;color:var(--dust)}
+.bleed .cap h3{font-size:clamp(18px,1.8vw,30px)}
+.go{grid-column:2;grid-row:1/3;align-self:start;display:inline-flex;align-items:center;gap:6px;font-size:16px;line-height:1.5;color:#fff;text-decoration-color:var(--lime);white-space:nowrap}
+.go svg{width:12px;height:12px}
+.go:hover{color:var(--lime)}
+
+/* first screen */
+.hero{height:calc(100svh - var(--strip));min-height:290px}
+.hero .frame{position:absolute;inset:0;height:100%;aspect-ratio:auto;border-radius:0}
+.hero .frame::after{content:"";position:absolute;inset:0;background:radial-gradient(95% 105% at 0 100%,rgba(11,11,10,var(--shade,.6)),rgba(11,11,10,calc(var(--shade,.6)*.72)) 45%,transparent 78%),linear-gradient(180deg,rgba(11,11,10,.62),transparent 20%,transparent 42%,rgba(11,11,10,.86) 94%)}
+.hero .len{z-index:1;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);right:var(--pad);bottom:clamp(50px,7.4vh,76px);font-size:14px;padding:9px 13px 9px 11px}
+.hero .len::after{content:"Watch it with sound";font-family:"Mona Sans",sans-serif;order:-1}
+.hero .len svg{order:-2}
+.say{position:absolute;inset:auto var(--pad) clamp(50px,7.4vh,76px);pointer-events:none}
+h1{font-size:clamp(2rem,min(7.7vw,16vh),8rem);line-height:.98;text-wrap:balance}
+h1 span{display:block}
+.still h1 .go-scroll,html:not(.still) h1 .go-press,html:not(.js) h1 span{display:none}
+.say p{margin-top:clamp(12px,1.6vw,22px);max-width:40ch;font-size:clamp(17px,1.55vw,23px);line-height:1.4;color:var(--bone);text-wrap:balance}
+
+.intro{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,6vw,110px);padding:clamp(56px,8vw,128px) var(--pad) clamp(20px,3vw,48px)}
+.intro p{font-size:clamp(18px,1.6vw,23px);line-height:1.5;max-width:44ch;text-wrap:pretty}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;margin-top:26px}
+.intro .links{font-size:16px}
+.links a{color:#fff;text-decoration-color:var(--lime)}
+.links a:hover{color:var(--lime)}
+.index{list-style:none;display:flex;flex-wrap:wrap;gap:.18em .62em;font-size:clamp(1.55rem,3.35vw,3.4rem);line-height:1.12;align-content:start}
+.index a{text-decoration:none;transition:color .12s}
+.index a:hover{color:var(--lime)}
+.index sup{font:500 .27em/1 "IBM Plex Mono",monospace;color:var(--dust);vertical-align:top;position:relative;top:.55em;margin-left:-.3em}
+
+/* the wall */
+.part{padding-top:clamp(56px,8.5vw,140px)}
+.part>h2{padding:0 var(--pad);font-size:clamp(1.9rem,5.3vw,5.6rem);line-height:1;scroll-margin-top:34px}
+.row{display:flex;gap:var(--gap);padding:0 var(--pad);margin-top:clamp(40px,5vw,76px)}
+.part>h2+.row{margin-top:clamp(22px,2.6vw,42px)}
+.row>.work{flex:var(--r) 1 0}
+.bleed{padding:0}
+.bleed .frame{border-radius:0;max-height:calc(100svh - var(--strip))}
+.bleed .cap{padding-inline:var(--pad)}
+.ts,.tts{display:grid;grid-template-rows:auto 1fr}
+.ts{grid-template-columns:.703fr 1fr}
+.tts{grid-template-columns:.735fr .735fr 1fr}
+.ts>:first-child,.tts>:nth-child(-n+2){grid-row:1/3;display:flex;flex-direction:column}
+.ts>:first-child .frame,.tts>:nth-child(-n+2) .frame{flex:1;aspect-ratio:auto;min-height:0}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);padding:0 var(--pad)}
+.trio .part>h2,.trio .row{padding:0}
+.trio .part>h2{font-size:clamp(1.4rem,2.3vw,2.5rem)}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  .bleed .frame{animation:open linear both;animation-timeline:view();animation-range:entry 20% contain 0%}
+  @keyframes open{from{clip-path:inset(0 var(--pad) round 6px)}to{clip-path:inset(0)}}}}
+
+.end{padding:clamp(90px,14vw,230px) var(--pad) clamp(70px,9vw,150px)}
+.end h2{font-size:clamp(2rem,7.7vw,8rem);line-height:.98}
+.end p{margin-top:24px;max-width:44ch;font-size:clamp(18px,1.6vw,23px);line-height:1.5}
+.end .links{max-width:none;font-size:16px}
+.end a.start{background:var(--lime);color:var(--void);text-decoration:none;font-weight:650;border-radius:4px;padding:12px 20px}
+.end a.start:hover{background:#fff}
+footer{border-top:1px solid var(--line);padding:26px var(--pad) 34px;font-size:14px;color:var(--dust)}
+
+/* the timeline */
+.strip{display:none}
+.js .strip{display:flex;position:fixed;z-index:20;inset:auto 0 0;height:var(--strip);background:var(--void);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.roll{flex:none;width:58px;display:grid;place-items:center;border-right:1px solid var(--line);color:#fff}
+.roll svg{width:18px;height:18px}
+.roll:hover{color:var(--lime)}
+.roll:focus-visible{outline-offset:-4px}
+.roll .p2,.still .roll .p1{display:none}
+.still .roll .p2{display:block}
+.still .roll{background:var(--lime);color:var(--void)}
+.still .roll:hover{background:#fff;color:var(--void)}
+.view{position:relative;flex:1;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.view.held{cursor:grabbing}
+.track{position:absolute;inset:0 auto 0 0;width:max-content;display:flex;gap:16px;padding-top:9px;will-change:transform}
+.reel>a{display:block;width:max-content;text-decoration:none;-webkit-user-drag:none;transition:color .12s;font-size:13.5px;line-height:18px;font-weight:500;color:#a9a69a;white-space:nowrap;padding:0 6px 0 7px}
+.reel>div{display:flex;gap:2px;margin-top:5px}
+.reel>a:hover,.reel.on>a{color:#fff}
+.clip{flex:none;height:var(--clip);width:calc(var(--w)/112*var(--clip));border-radius:3px;background:var(--void2) url(../media/previews/strip.webp) calc(var(--x)/-112*var(--clip)) 0/calc(8924/112*var(--clip)) var(--clip);opacity:.5;transition:opacity .12s;-webkit-user-drag:none}
+.clip:hover{opacity:.85}
+.clip.on{opacity:1}
+.head{position:absolute;z-index:1;left:58px;top:0;height:calc(100% - env(safe-area-inset-bottom,0px));width:0;pointer-events:none;will-change:transform}
+.head::before{content:"";position:absolute;left:-1px;top:0;bottom:4px;width:2px;background:var(--lime)}
+.flag{position:absolute;left:-1px;bottom:100%;display:flex;max-width:calc(100vw - 16px);background:var(--lime);color:var(--void);font-size:14.5px;line-height:1;font-weight:650;padding:7px 10px;border-radius:4px;white-space:nowrap}
+.flag b{font-weight:inherit;overflow:hidden;text-overflow:ellipsis;padding-block:2px;margin-block:-2px}
+.flag i{font:500 13px/1 "IBM Plex Mono",monospace;margin-left:9px;align-self:center}
+@media (prefers-reduced-motion:no-preference){
+  .js .track{animation:roll 1.3s var(--out) both}
+  .js .head{animation:drop .5s .75s var(--out) both}
+  @keyframes roll{from{translate:55vw 0}}
+  @keyframes drop{from{opacity:0;translate:0 30px}}}
+
+/* one piece, full size, with sound and its text */
+.theatre{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0 var(--pad) 40px;background:var(--void);color:var(--bone);overflow-y:auto;overscroll-behavior:contain}
+.theatre::backdrop{background:var(--void)}
+.close{position:sticky;z-index:2;top:14px;display:flex;align-items:center;gap:8px;margin:14px 0 14px auto;padding:9px 14px 9px 11px;border-radius:4px;background:var(--void2);color:#fff;font-size:15px;line-height:1.2}
+.close:hover{background:#fff;color:var(--void)}
+.screen{view-transition-name:none}
+.screen .media video{width:100%;height:auto;max-height:calc(100dvh - 190px);aspect-ratio:var(--r);background:#000;border-radius:6px}
+.theatre:not(.up) .screen{width:min(100%,calc((100dvh - 190px)*var(--r)));margin:0 auto}
+.screen .site img,.screen .shots img{width:100%;height:auto;border-radius:6px}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-top:var(--gap)}
+.shots a,.posters a{position:relative;display:block;text-decoration:none;font-size:14px;color:var(--dust)}
+.shots span,.posters span{display:block;margin-top:8px}
+.posters{display:flex;gap:var(--gap)}
+.posters a{flex:1}
+.posters img{width:100%;height:auto;border-radius:6px}
+.slides{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory}
+.slides img{height:min(66dvh,620px);width:auto;scroll-snap-align:start;border-radius:6px}
+.text{display:grid;grid-template-columns:5fr 7fr;gap:10px clamp(24px,5vw,90px);max-width:1240px;margin:26px auto 0}
+.text>*{grid-column:2}
+.text .tags{grid-column:1;grid-row:2;display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px;color:var(--dust);align-content:start}
+.text h2{grid-column:1;grid-row:1;font-size:clamp(20px,2vw,28px);line-height:1.22;font-weight:650;color:#fff;text-wrap:balance}
+.text p{max-width:66ch}
+.text p:first-of-type{grid-row:1/3}
+.text .src{font-size:14px;color:var(--dust)!important}
+.visit{display:flex;flex-wrap:wrap;gap:8px 22px}
+.visit a,.text p a{color:#fff;text-decoration-color:var(--lime)}
+.visit a:hover,.text p a:hover{color:var(--lime)}
+.next{display:block;max-width:1240px;margin:40px auto 0;padding-top:18px;border-top:1px solid var(--line);text-decoration:none;color:var(--dust)}
+.next b{color:#fff;font-weight:650}
+.next:hover b{color:var(--lime)}
+@media (min-width:821px){
+  .theatre.up[open]{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:clamp(30px,6vw,110px)}
+  .up .close{grid-column:1/3;grid-row:1;justify-self:end}
+  .up .screen{grid-column:1;grid-row:2/4;margin-top:-52px;width:calc((100dvh - 60px)*var(--r));max-width:52vw}
+  .up .screen .media video{max-height:none}
+  .up .text{grid-column:2;grid-row:2;grid-template-columns:1fr;align-content:center;margin:0;max-width:640px;gap:14px}
+  .up .text>*,.up .text h2,.up .text .tags,.up .text p:first-of-type{grid-column:1;grid-row:auto}
+  .up .next{grid-column:2;grid-row:3;margin:0;width:100%}}
+html{view-transition-name:none} /* only the film moves: the page under it stays live, and clicks reach it */
+::view-transition{pointer-events:none}
+::view-transition-group(film){animation-duration:.42s;animation-timing-function:var(--out)}
+@media (prefers-reduced-motion:no-preference){.theatre[open]>:is(.text,.close,.next){animation:come .45s .12s var(--out) both}.plain .theatre[open]>.screen{animation:come .3s var(--out)}@keyframes come{from{opacity:0}}}
+html.settled{scroll-behavior:smooth} /* only after loading: an address with a name jumps there, it does not roll down the whole page */
+@media (prefers-reduced-motion:reduce){html.settled{scroll-behavior:auto}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+@media (max-width:920px){
+  header nav{display:none}
+  .menu{display:block}
+  .menu summary{list-style:none;cursor:pointer;padding:12px 0 12px 20px;color:#fff}
+  .menu summary::-webkit-details-marker{display:none}
+  .menu>div{position:absolute;inset:100% 0 auto;display:grid;background:var(--void);border-block:1px solid var(--line);padding:10px var(--pad) 18px}
+  .menu a{padding:11px 0;font-size:20px;font-weight:650;color:#fff;text-decoration:none}
+}
+@media (max-height:520px){ /* a phone lying on its side */
+  :root{--clip:42px;--strip:calc(var(--clip) + 37px + env(safe-area-inset-bottom,0px))}
+  .track{padding-top:7px}
+  .reel>div{margin-top:4px}
+  .menu>div{grid-template-columns:1fr 1fr}
+  .hero{--shade:.86}
+  .theatre:not(.up) .screen{width:min(100%,calc((100dvh - 64px)*var(--r)))}
+  .theatre:not(.up) .screen .media video{max-height:calc(100dvh - 64px)}
+}
+@media (max-width:820px){
+  :root{--clip:42px;--strip:calc(var(--clip) + 37px + env(safe-area-inset-bottom,0px))}
+  .intro{grid-template-columns:1fr}
+  .hero .len{bottom:auto;top:72px;right:var(--pad)}
+  .hero .len::after{content:none}
+  .row,.ts,.tts{display:flex;flex-wrap:wrap;gap:34px 2px;padding:0;margin-top:34px}
+  .row>.work{flex:1 1 100%}
+  .row>.work.up:not(:only-of-type){flex:1 1 calc(50% - 1px)}
+  .row>.work .frame,.ts>:first-child .frame,.tts>:nth-child(-n+2) .frame{aspect-ratio:var(--r);flex:none;border-radius:0}
+  .ts>.work.up{flex:1 1 100%!important}
+  .cap{padding:12px var(--pad) 0}
+  .up .cap{padding-right:8px}
+  .cap h3,.bleed .cap h3{font-size:18px}
+  .row>.work.up:not(:only-of-type) .cap h3{font-size:16px}
+  .go{grid-column:1;grid-row:auto;margin-top:4px}
+  .trio{display:block;padding:0}
+  .trio .part>h2{padding:0 var(--pad);font-size:clamp(1.9rem,5.3vw,5.6rem)}
+  .roll{width:48px}.head{left:48px}
+  .track{padding-top:7px;gap:12px}
+  .reel>div{margin-top:4px}
+  .theatre{padding:0 0 30px}
+  .close{margin-right:var(--pad)}
+  .screen .media video,.screen .site img{border-radius:0}
+  .screen .media video{max-height:78dvh}
+  .shots,.posters{padding:0 var(--pad);gap:10px}
+  .text{display:block;padding:0 var(--pad);margin-top:20px}
+  .text>*{margin-bottom:12px}
+  .next{margin:26px var(--pad) 0}
+}
 </style>
+<noscript><style>body{padding-bottom:0}.hero{height:auto;padding-top:100svh}.hero>.frame{height:100svh}.say{inset:auto var(--pad) auto;top:60svh}.row,.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:50px var(--gap);padding:0 var(--pad)}.row>.work{grid-row:auto!important;min-width:0}.work:not(.hero)>.frame,.cap,.close,.next,.hero .len{display:none}
+dialog.theatre{display:block;position:static;width:auto;height:auto;padding:0;overflow:visible}.hero .theatre{padding:0 var(--pad)}dialog.theatre .screen{width:100%}.screen .media video{max-height:80vh;object-fit:contain}.text{display:block;margin-top:16px}
+#ball-screw .media video{background:#000 url(../media/cover-ball-screw.jpg) center/contain no-repeat}#armoured-vehicle .media video{background:#000 url(../media/cover-armoured-vehicle.jpg) center/contain no-repeat}#apples-brown .media video{background:#000 url(../media/cover-apples-brown-short.jpg) center/contain no-repeat}#rivo .media video{background:#000 url(../media/cover-rivo.jpg) center/contain no-repeat}#murmuration .media video{background:#000 url(../media/cover-murmuration-film.jpg) center/contain no-repeat}#reel-3d-worlds .media video{background:#000 url(../media/cover-reel-3d-worlds.jpg) center/contain no-repeat}#twelve-tools .media video{background:#000 url(../media/cover-twelve-tools.jpg) center/contain no-repeat}#mast .media video{background:#000 url(../media/cover-mast.jpg) center/contain no-repeat}#reel-product-ui .media video{background:#000 url(../media/cover-reel-product-ui.jpg) center/contain no-repeat}#showreel .media video{background:#000 url(../media/cover-showreel.jpg) center/contain no-repeat}#reel-brand-logo .media video{background:#000 url(../media/cover-reel-brand-logo.jpg) center/contain no-repeat}#reel-kinetic-type .media video{background:#000 url(../media/cover-reel-kinetic-type.jpg) center/contain no-repeat}#mascot .media video{background:#000 url(../media/cover-mascot.jpg) center/contain no-repeat}#mars-landing .media video{background:#000 url(../media/cover-mars.jpg) center/contain no-repeat}#ada-blackjack .media video{background:#000 url(../media/cover-ada-blackjack-short.jpg) center/contain no-repeat}#greenland-map .media video{background:#000 url(../media/cover-greenland-map-short.jpg) center/contain no-repeat}#bridge-regrade .media video{background:#000 url(../media/cover-bridge-regrade.jpg) center/contain no-repeat}#card-wasnt-there .media video{background:#000 url(../media/cover-card-wasnt-there.jpg) center/contain no-repeat}#amalfi .media video{background:#000 url(../media/cover-amalfi.jpg) center/contain no-repeat}#wallet-short .media video{background:#000 url(../media/cover-19a.jpg) center/contain no-repeat}#pizza-stretch .media video{background:#000 url(../media/cover-pizza-stretch.jpg) center/contain no-repeat}#real-estate .media video{background:#000 url(../media/cover-realestate.jpg) center/contain no-repeat}#d7-reel .media video{background:#000 url(../media/cover-d7-reel.jpg) center/contain no-repeat}#fizzlo .media video{background:#000 url(../media/cover-fizzlo.jpg) center/contain no-repeat}#card-wasnt-there-short .media video{background:#000 url(../media/cover-card-wasnt-there-short.jpg) center/contain no-repeat}</style></noscript>
 </head>
-<body>
-<header>
-  <div class="wrap">
-    <p class="kicker">3D · Motion · Video · Web · UI</p>
-    <h1>Siva Kumar</h1>
-    <p class="lede">3D films, motion graphics, short-form video editing and websites. Most pieces here are spec samples I built against a real client brief, delivered in the sizes the brief asked for. I direct and finish every video myself, and I use AI tools to work faster on research, drafts and some assets.</p>
-    <div class="links">
-      <a href="https://ksiva.github.io/films/" rel="noopener">More films</a>
-      <a href="https://www.upwork.com/freelancers/~0172fdaac5d9d98a5d" rel="noopener">Upwork profile</a>
-      <a href="https://contra.com/s_k_db1p7xtq" rel="noopener">Contra profile</a>
-    </div>
-    <nav class="jump" aria-label="Jump to a part of this page">
-      <a href="#films-3d">3D films</a>
-      <a href="#motion">Motion design</a>
-      <a href="#editing">Documentary &amp; editing</a>
-      <a href="#short-videos">Short videos</a>
-      <a href="#websites">Websites</a>
-      <a href="#ui-design">UI design</a>
-      <a href="#packaging">Packaging</a>
-      <a href="#illustration">Illustration</a>
-      <a href="#documents">Documents</a>
-    </nav>
-  </div>
-</header>
-
-<main class="wrap">
-  <section id="films-3d">
-    <h2>3D films</h2>
-    <div class="grid">
-
-      <article class="card wide" id="ball-screw">
-        <div class="media">
-          <video width="1920" height="1080" controls playsinline preload="none" poster="../media/cover-ball-screw.jpg" src="../media/ball-screw-film.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Own film</span><span>3D product explainer</span><span>25 s</span><span>16:9</span><span>30 fps</span></div>
-          <h3>How a ball screw works, in one camera move</h3>
+<body id="top">
+<header><a class="mark" href="../" aria-label="Siva Kumar, home page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#d9f24a"/></svg><span class="d">SIVA KUMAR</span></a><nav aria-label="Primary"><a href="../#log">Work</a><a href="#top" aria-current=page>All work</a><a href="../#trajectory">Process</a><a href="../#missions">Services</a><a href="../#reserve">Contact</a><a class="start" href="../#reserve">Start a project</a></nav>
+<details class="menu"><summary>Menu</summary><div><a href="../#log">Work</a><a href="#top" aria-current=page>All work</a><a href="../#trajectory">Process</a><a href="../#missions">Services</a><a href="../#reserve">Contact</a><a href="../#reserve">Start a project</a></div></details></header>
+<main>
+<article class="work hero" id="ball-screw" style="--r:1.7778"><button class="frame" type="button" aria-haspopup="dialog" aria-label="Watch: How a ball screw works, in one camera move"><picture><source media="(max-aspect-ratio: 4/5)" srcset="../media/previews/ball-screw-tall.webp"><img src="../media/previews/ball-screw.webp" alt="" fetchpriority="high" decoding="async"></picture><video src="../media/previews/ball-screw.mp4" data-tall="../media/previews/ball-screw-tall.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><span class="len"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8L13 8z" fill="currentColor"/></svg>0:25</span></button>
+<div class="say"><h1 class="d">All work. <span class="go-scroll">Scroll to play.</span><span class="go-press">Press play.</span></h1><p>3D films, motion graphics, <span class=nb>short-form</span> video editing and websites.</p></div><dialog class="theatre" aria-labelledby="t-ball-screw"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:1.7778"><div class="media">
+          <video width="1920" height="1080" controls playsinline preload="none" data-poster="../media/cover-ball-screw.jpg" src="../media/ball-screw-film.mp4"></video>
+        </div></div><div class="text"><div class="tags"><span>Own film</span><span>3D product explainer</span><span>25 s</span><span>16:9</span><span>30 fps</span></div>
+          <h2 id="t-ball-screw">How a ball screw works, in one camera move</h2>
           <p>A ball screw turns a spinning screw into a smooth straight push. You find them in machine tools and 3D printers, but the clever part is hidden inside a steel nut. This film stops the machine, opens the nut and shows the steel balls that roll in the thread. One ball is orange, so you can follow it through the turns, up the clear tube and back to the start.</p>
           <p>The whole film is one take without a cut, and a few short lines of text do the explaining.</p>
-          <p class="src">My own project, not a client job; the machine is a made-up model with no brand, simplified to show the idea. Modelled, lit and animated in Blender. The music is AI-generated (Gemini). Sound effects: Pixabay. Font: Inter (SIL OFL).</p>
-        </div>
-      </article>
-
-      <article class="card wide" id="armoured-vehicle">
-        <div class="media" id="tank-track">
-          <video width="1920" height="1080" controls playsinline preload="none" poster="../media/cover-armoured-vehicle.jpg" src="../media/armoured-vehicle-3d.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Own film</span><span>3D machine animation</span><span>24 s</span><span>16:9</span><span>60 fps</span></div>
-          <h3>One machine, 6,000 parts: an armoured vehicle taken apart</h3>
+          <p class="src">My own project, not a client job; the machine is a made-up model with no brand, simplified to show the idea. Modelled, lit and animated in Blender. The music is AI-generated (Gemini). Sound effects: Pixabay. Font: Inter (SIL OFL).</p></div><a class="next" href="#armoured-vehicle">Next: <b>One machine, 6,000 parts</b></a></dialog></article>
+<div class="intro"><div><p>Most pieces here are spec samples I built against a real client brief, delivered in the sizes the brief asked for. I direct and finish every video myself, and I use AI tools to work faster on research, drafts and some assets.</p><p class="links"><a href="https://ksiva.github.io/films/" rel="noopener">More films</a><a href="https://www.upwork.com/freelancers/~0172fdaac5d9d98a5d" rel="noopener">Upwork profile</a><a href="https://contra.com/s_k_db1p7xtq" rel="noopener">Contra profile</a></p></div><ul class="index" aria-label="Jump to a part"><li><a class="d" href="#films-3d">3D films <sup>9</sup></a></li><li><a class="d" href="#motion">Motion design <sup>6</sup></a></li><li><a class="d" href="#editing">Documentary &amp; editing <sup>6</sup></a></li><li><a class="d" href="#short-videos">Short videos &amp; social posts <sup>11</sup></a></li><li><a class="d" href="#websites">Websites <sup>5</sup></a></li><li><a class="d" href="#ui-design">UI design <sup>2</sup></a></li><li><a class="d" href="#packaging">Packaging <sup>1</sup></a></li><li><a class="d" href="#illustration">Illustration <sup>1</sup></a></li><li><a class="d" href="#documents">Documents <sup>1</sup></a></li></ul></div>
+<section class="part" aria-labelledby="films-3d"><h2 class="d" id="films-3d">3D films</h2><div class="row bleed"><article class="work" id="armoured-vehicle" style="--r:1.7778"><span id="tank-track"></span><button class="frame" type="button" aria-haspopup="dialog" aria-label="Watch: One machine, 6,000 parts: an armoured vehicle taken apart"><img src="../media/cover-armoured-vehicle.jpg" alt="" loading="lazy" decoding="async"><video src="../media/previews/armoured-vehicle.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><span class="len"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8L13 8z" fill="currentColor"/></svg>0:24</span></button><div class="cap"><h3><b>One machine, 6,000 parts</b> An armoured vehicle taken apart</h3><p>Own film</p></div><dialog class="theatre" aria-labelledby="t-armoured-vehicle"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:1.7778"><div class="media">
+          <video width="1920" height="1080" controls playsinline preload="none" data-poster="../media/cover-armoured-vehicle.jpg" src="../media/armoured-vehicle-3d.mp4"></video>
+        </div></div><div class="text"><div class="tags"><span>Own film</span><span>3D machine animation</span><span>24 s</span><span>16:9</span><span>60 fps</span></div>
+          <h2 id="t-armoured-vehicle">One machine, 6,000 parts: an armoured vehicle taken apart</h2>
           <p>A tracked armoured vehicle rolls in and stops. The side plates, the track, the turret and the front come off one after the other, and short labels name them. Then the engine slides out and opens up as well: radiator, fan, gearbox and engine block. At the end everything flies back into place and it drives off.</p>
           <p>The whole film is one camera move without a cut, and the last picture leads back into the first. A pump, a gearbox or a coffee machine can be shown the same way.</p>
-          <p class="src">My own project, not a client job. I modelled the vehicle from public photos; it is a simplified model, not engineering data. Modelled, lit and animated in Blender, with no downloaded models and no AI-made pictures. I directed and edited it, using AI tools to build it. The music is built on free orchestral samples (VSCO 2 CE, CC0). The sound effects are real recordings from the free Sonniss GDC bundles. Font: Mona Sans (SIL OFL).</p>
-        </div>
-      </article>
-
-      <article class="card wide split" id="apples-brown">
-        <div class="media">
-          <video width="1080" height="1920" controls playsinline preload="none" poster="../media/cover-apples-brown-short.jpg" src="../media/apples-brown-short.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Own channel</span><span>Science explainer</span><span>Blender</span><span>48 s</span><span>9:16</span></div>
-          <h3>Why does a cut apple turn brown?</h3>
+          <p class="src">My own project, not a client job. I modelled the vehicle from public photos; it is a simplified model, not engineering data. Modelled, lit and animated in Blender, with no downloaded models and no AI-made pictures. I directed and edited it, using AI tools to build it. The music is built on free orchestral samples (VSCO 2 CE, CC0). The sound effects are real recordings from the free Sonniss GDC bundles. Font: Mona Sans (SIL OFL).</p></div><a class="next" href="#apples-brown">Next: <b>Why does a cut apple turn brown?</b></a></dialog></article></div><div class="row ts"><article class="work up" id="apples-brown" style="--r:0.5625"><button class="frame" type="button" aria-haspopup="dialog" aria-label="Watch: Why does a cut apple turn brown?"><img src="../media/cover-apples-brown-short.jpg" alt="" loading="lazy" decoding="async"><video src="../media/previews/apples-brown.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><span class="len"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8L13 8z" fill="currentColor"/></svg>0:48</span></button><div class="cap"><h3><b>Why does a cut apple turn brown?</b></h3><p>Science explainer</p></div><dialog class="theatre up" aria-labelledby="t-apples-brown"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:0.5625"><div class="media">
+          <video width="1080" height="1920" controls playsinline preload="none" data-poster="../media/cover-apples-brown-short.jpg" src="../media/apples-brown-short.mp4"></video>
+        </div></div><div class="text"><div class="tags"><span>Own channel</span><span>Science explainer</span><span>Blender</span><span>48 s</span><span>9:16</span></div>
+          <h2 id="t-apples-brown">Why does a cut apple turn brown?</h2>
           <p>A 48-second explainer Short from my own science channel. The camera dives into the cut face of an apple, shows the plant chemicals and the enzyme meeting once the knife breaks the cells, lets oxygen in, and flies back out as the flesh browns. Then lemon juice, air and glass race to slow it down. Narration, captions and every shot are timed to the script.</p>
-          <p class="src">Rendered in Blender. Apple, lemon and studio light: Poly Haven scans (CC0). The cut face is an AI image (Qwen-Image), browned in code. Narration voice and music are AI-generated (Kokoro, Gemini). Sound effects: Pixabay (licensed). Web copy; the master is 1080x1920 at 60 fps.</p>
-        </div>
-      </article>
-
-      <article class="card half" id="rivo">
-        <div class="media">
-          <video width="1920" height="1080" controls playsinline preload="none" poster="../media/cover-rivo.jpg" src="../media/rivo-launch-film.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Spec sample</span><span>Product launch film</span><span>50 s</span><span>16:9</span><span>60 fps</span></div>
-          <h3>Rivo: launch film for a smart water bottle and its app</h3>
+          <p class="src">Rendered in Blender. Apple, lemon and studio light: Poly Haven scans (CC0). The cut face is an AI image (Qwen-Image), browned in code. Narration voice and music are AI-generated (Kokoro, Gemini). Sound effects: Pixabay (licensed). Web copy; the master is 1080x1920 at 60 fps.</p></div><a class="next" href="#rivo">Next: <b>Rivo</b></a></dialog></article>
+<article class="work" id="rivo" style="--r:1.7778"><button class="frame" type="button" aria-haspopup="dialog" aria-label="Watch: Rivo: launch film for a smart water bottle and its app"><img src="../media/cover-rivo.jpg" alt="" loading="lazy" decoding="async"><video src="../media/previews/rivo.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><span class="len"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8L13 8z" fill="currentColor"/></svg>0:50</span></button><div class="cap"><h3><b>Rivo</b> Launch film for a smart water bottle and its app</h3><p>Spec sample</p></div><dialog class="theatre" aria-labelledby="t-rivo"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:1.7778"><div class="media">
+          <video width="1920" height="1080" controls playsinline preload="none" data-poster="../media/cover-rivo.jpg" src="../media/rivo-launch-film.mp4"></video>
+        </div></div><div class="text"><div class="tags"><span>Spec sample</span><span>Product launch film</span><span>50 s</span><span>16:9</span><span>60 fps</span></div>
+          <h2 id="t-rivo">Rivo: launch film for a smart water bottle and its app</h2>
           <p>A 50-second launch film for a made-up smart bottle whose cap reads every sip. It opens on the bottle in the dark, moves through a day in colour (dawn, a run, a hot afternoon), dives down the neck into the water and comes out as the app's ring, then tours the app, the website and an end grid. Every cut lands on the music's downbeat at 120 BPM.</p>
-          <p class="src">Rivo, its app and website are fictional. Bottle shots are 3D renders in Blender Cycles; app, type, website and end grid are animated in code (Remotion). Music: Gemini Lyria, edited to the picture; sound effects synthesised in code.</p>
-        </div>
-      </article>
-
-      <article class="card half" id="murmuration">
-        <div class="media">
-          <video width="1920" height="1080" controls playsinline preload="none" poster="../media/cover-murmuration-film.jpg" src="../media/murmuration-film.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Simulation film</span><span>51 s</span><span>16:9</span><span>60 fps</span></div>
-          <h3>Murmuration: 60,000 birds and no leader</h3>
+          <p class="src">Rivo, its app and website are fictional. Bottle shots are 3D renders in Blender Cycles; app, type, website and end grid are animated in code (Remotion). Music: Gemini Lyria, edited to the picture; sound effects synthesised in code.</p></div><a class="next" href="#murmuration">Next: <b>Murmuration</b></a></dialog></article>
+<article class="work" id="murmuration" style="--r:1.7778"><button class="frame" type="button" aria-haspopup="dialog" aria-label="Watch: Murmuration: 60,000 birds and no leader"><img src="../media/cover-murmuration-film.jpg" alt="" loading="lazy" decoding="async"><video src="../media/previews/murmuration.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><span class="len"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8L13 8z" fill="currentColor"/></svg>0:51</span></button><div class="cap"><h3><b>Murmuration</b> 60,000 birds and no leader</h3><p>Simulation film</p></div><dialog class="theatre" aria-labelledby="t-murmuration"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:1.7778"><div class="media">
+          <video width="1920" height="1080" controls playsinline preload="none" data-poster="../media/cover-murmuration-film.jpg" src="../media/murmuration-film.mp4"></video>
+        </div></div><div class="text"><div class="tags"><span>Simulation film</span><span>51 s</span><span>16:9</span><span>60 fps</span></div>
+          <h2 id="t-murmuration">Murmuration: 60,000 birds and no leader</h2>
           <p>How a starling flock moves as one. Every bird is simulated in code and follows a few simple rules: watch your neighbours, keep apart, fly together, hold together. The camera drops from the whole flock to a single bird, shows each rule on the birds themselves, then a falcon cuts through and the gap spreads from neighbour to neighbour.</p>
-          <p class="src">The flock is a simulation, not filmed birds. Sky and lake: Poly Haven "flamingo_pan" (CC0). Sound effects from Pixabay. The music is a generated track.</p>
-        </div>
-      </article>
-
-      <article class="card wide" id="reel-3d-worlds">
-        <div class="media">
-          <video width="1920" height="1080" controls playsinline preload="none" poster="../media/cover-reel-3d-worlds.jpg" src="../media/reel-3d-worlds.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Showreel</span><span>54 s</span><span>16:9</span><span>60 fps</span></div>
-          <h3>Motion reel: 3D worlds and materials</h3>
+          <p class="src">The flock is a simulation, not filmed birds. Sky and lake: Poly Haven "flamingo_pan" (CC0). Sound effects from Pixabay. The music is a generated track.</p></div><a class="next" href="#reel-3d-worlds">Next: <b>3D worlds and materials</b></a></dialog></article></div><div class="row"><article class="work" id="reel-3d-worlds" style="--r:1.7778"><button class="frame" type="button" aria-haspopup="dialog" aria-label="Watch: Motion reel: 3D worlds and materials"><img src="../media/cover-reel-3d-worlds.jpg" alt="" loading="lazy" decoding="async"><video src="../media/previews/reel-3d-worlds.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><span class="len"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8L13 8z" fill="currentColor"/></svg>0:54</span></button><div class="cap"><h3><b>3D worlds and materials</b></h3><p>Motion reel</p></div><dialog class="theatre" aria-labelledby="t-reel-3d-worlds"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:1.7778"><div class="media">
+          <video width="1920" height="1080" controls playsinline preload="none" data-poster="../media/cover-reel-3d-worlds.jpg" src="../media/reel-3d-worlds.mp4"></video>
+        </div></div><div class="text"><div class="tags"><span>Showreel</span><span>54 s</span><span>16:9</span><span>60 fps</span></div>
+          <h2 id="t-reel-3d-worlds">Motion reel: 3D worlds and materials</h2>
           <p>Six small worlds in 54 seconds: one hillside through winter, spring, monsoon and autumn, a ring of swallow frames that spins like a zoetrope and flies out into the sky, a cloth that unrolls into a list, a dinner wheel that lands on pizza, a ribbon of landscapes that wraps a gift, and a leather satchel that opens onto a trip app. Every scene is built and lit in 3D with real materials and a moving camera.</p>
-          <p class="src">Concept work, fictional brands. 3D made in code and Blender (Three.js, Remotion). Textures: Poly Haven (CC0); photos: Pixabay. Sound effects: Pixabay. Some of the music is AI-generated (Gemini).</p>
-        </div>
-      </article>
-
-      <article class="card wide split" id="twelve-tools">
-        <div class="media">
-          <video width="1080" height="1350" controls playsinline preload="none" poster="../media/cover-twelve-tools.jpg" src="../media/twelve-tools-film.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Own film</span><span>3D</span><span>31 s</span><span>4:5</span><span>60 fps</span></div>
-          <h3>12 free tools, one small studio: a list as a film</h3>
+          <p class="src">Concept work, fictional brands. 3D made in code and Blender (Three.js, Remotion). Textures: Poly Haven (CC0); photos: Pixabay. Sound effects: Pixabay. Some of the music is AI-generated (Gemini).</p></div><a class="next" href="#twelve-tools">Next: <b>12 free tools, one small studio</b></a></dialog></article>
+<article class="work" id="twelve-tools" style="--r:0.8000"><button class="frame" type="button" aria-haspopup="dialog" aria-label="Watch: 12 free tools, one small studio: a list as a film"><img src="../media/cover-twelve-tools.jpg" alt="" loading="lazy" decoding="async"><video src="../media/previews/twelve-tools.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><span class="len"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8L13 8z" fill="currentColor"/></svg>0:31</span></button><div class="cap"><h3><b>12 free tools, one small studio</b> A list as a film</h3><p>Own film</p></div><dialog class="theatre up" aria-labelledby="t-twelve-tools"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:0.8000"><div class="media">
+          <video width="1080" height="1350" controls playsinline preload="none" data-poster="../media/cover-twelve-tools.jpg" src="../media/twelve-tools-film.mp4"></video>
+        </div></div><div class="text"><div class="tags"><span>Own film</span><span>3D</span><span>31 s</span><span>4:5</span><span>60 fps</span></div>
+          <h2 id="t-twelve-tools">12 free tools, one small studio: a list as a film</h2>
           <p>Twelve free video tools could be a list with twelve logos. Instead I built a wooden case in 3D, with twelve small workbenches, and sent one red paper boat through all of them. Each tool is shown by what it does to the boat: one draws it, one folds it, one cuts it out, one paints the sea behind it. Every bench gets 1.6 seconds, a name and a few plain words.</p>
           <p>After about twenty seconds the boat sails in its own small film. Then the camera pulls back, all twelve benches fit in one picture, and the case shuts.</p>
-          <p class="src">My own project, not a client job; I have no connection to the makers of these tools. The case and the benches are 3D renders made in Blender, the small film inside is animated in code (Remotion). Wood and studio light: Poly Haven (CC0). The painted sea, the voice and the music are AI-generated (Z-Image, Qwen3-TTS, Gemini). Sound effects: Pixabay. Free as of December 2026; Remotion is free for individuals and small companies.</p>
-        </div>
-      </article>
-
-      <article class="card half" id="mast">
-        <div class="media">
-          <video width="1920" height="1080" controls playsinline preload="none" poster="../media/cover-mast.jpg" src="../media/mast-vfx.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>VFX</span><span>Blender</span><span>Compositing</span></div>
-          <h3>Telescopic mast VFX shot</h3>
+          <p class="src">My own project, not a client job; I have no connection to the makers of these tools. The case and the benches are 3D renders made in Blender, the small film inside is animated in code (Remotion). Wood and studio light: Poly Haven (CC0). The painted sea, the voice and the music are AI-generated (Z-Image, Qwen3-TTS, Gemini). Sound effects: Pixabay. Free as of December 2026; Remotion is free for individuals and small companies.</p></div><a class="next" href="#mast">Next: <b>Telescopic mast</b></a></dialog></article></div><div class="row"><article class="work" id="mast" style="--r:1.7778"><button class="frame" type="button" aria-haspopup="dialog" aria-label="Watch: Telescopic mast VFX shot"><img src="../media/cover-mast.jpg" alt="" loading="lazy" decoding="async"><video src="../media/previews/mast.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><span class="len"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8L13 8z" fill="currentColor"/></svg>0:20</span></button><div class="cap"><h3><b>Telescopic mast</b> VFX shot</h3><p>Blender, compositing</p></div><dialog class="theatre" aria-labelledby="t-mast"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:1.7778"><div class="media">
+          <video width="1920" height="1080" controls playsinline preload="none" data-poster="../media/cover-mast.jpg" src="../media/mast-vfx.mp4"></video>
+        </div></div><div class="text"><div class="tags"><span>VFX</span><span>Blender</span><span>Compositing</span></div>
+          <h2 id="t-mast">Telescopic mast VFX shot</h2>
           <p>A two-stage steel telescopic mast with collars and chain drive, modelled and animated in Blender, rising out of a real fixed-camera plate. Matched light, shadows and grain, the sky extended upward, and a detail-camera inset of the drive.</p>
-          <p class="src">Plate: Pexels (licensed). 20 seconds, 1080p, 60 fps.</p>
-        </div>
-      </article>
-
-      <article class="card half" id="robotics-lab">
-        <div class="media">
+          <p class="src">Plate: Pexels (licensed). 20 seconds, 1080p, 60 fps.</p></div><a class="next" href="#robotics-lab">Next: <b>STEM robotics lab</b></a></dialog></article>
+<article class="work" id="robotics-lab" style="--r:1.7778"><button class="frame" type="button" aria-haspopup="dialog" aria-label="Look at: STEM robotics lab interior"><img src="../media/robotics-lab.jpg" alt="" loading="lazy" decoding="async"></button><div class="cap"><h3><b>STEM robotics lab</b></h3><p>Interior</p></div><dialog class="theatre" aria-labelledby="t-robotics-lab"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:1.7778"><div class="media">
           <img loading="lazy" width="1920" height="1080" src="../media/robotics-lab.jpg" alt="Rendered interior of a school robotics lab with benches, robots and 3D printers">
-        </div>
-        <div class="body">
-          <div class="tags"><span>Interior</span><span>Blender Cycles</span></div>
-          <h3>STEM robotics lab interior</h3>
+        </div></div><div class="text"><div class="tags"><span>Interior</span><span>Blender Cycles</span></div>
+          <h2 id="t-robotics-lab">STEM robotics lab interior</h2>
           <p>A spec still for a school robotics-lab walkthrough brief: a cobot with cable loom and gripper, a humanoid robot on a plinth, robot kits, open-frame 3D printers, test instruments and soldering stations, and a park view through the windows.</p>
-          <p class="src">Modelled and rendered in Blender; CC0 textures and props.</p>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <section id="motion">
-    <h2>Motion design</h2>
-    <div class="grid">
-
-      <article class="card wide" id="reel-product-ui">
-        <div class="media">
-          <video width="1920" height="1080" controls playsinline preload="none" poster="../media/cover-reel-product-ui.jpg" src="../media/reel-product-ui.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Showreel</span><span>64 s</span><span>16:9</span><span>60 fps</span></div>
-          <h3>Motion reel: product and app UI</h3>
+          <p class="src">Modelled and rendered in Blender; CC0 textures and props.</p></div><a class="next" href="#reel-product-ui">Next: <b>Product and app UI</b></a></dialog></article></div></section><section class="part" aria-labelledby="motion"><h2 class="d" id="motion">Motion design</h2><div class="row bleed"><article class="work" id="reel-product-ui" style="--r:1.7778"><button class="frame" type="button" aria-haspopup="dialog" aria-label="Watch: Motion reel: product and app UI"><img src="../media/cover-reel-product-ui.jpg" alt="" loading="lazy" decoding="async"><video src="../media/previews/reel-product-ui.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><span class="len"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8L13 8z" fill="currentColor"/></svg>1:04</span></button><div class="cap"><h3><b>Product and app UI</b></h3><p>Motion reel</p></div><dialog class="theatre" aria-labelledby="t-reel-product-ui"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:1.7778"><div class="media">
+          <video width="1920" height="1080" controls playsinline preload="none" data-poster="../media/cover-reel-product-ui.jpg" src="../media/reel-product-ui.mp4"></video>
+        </div></div><div class="text"><div class="tags"><span>Showreel</span><span>64 s</span><span>16:9</span><span>60 fps</span></div>
+          <h2 id="t-reel-product-ui">Motion reel: product and app UI</h2>
           <p>Eight short launch spots for made-up apps in 64 seconds. An out-of-office switch dives into a pool, a ferry app counts down the last boat home, a tunnel of 3,104 lake photos comes down to one cabin where it is snowing now, eight cafés share one menu template, smart-home lights dim to goodnight, a plant app makes sure nobody forgot the fern, a keyboard spells "home by six", and 47 browser tabs melt into glass cubes. Each spot shows one idea of the product, acted out by its own screens.</p>
-          <p class="src">Concept work: every brand and app is fictional. Animated and rendered in code (Remotion, Three.js). Photos: Pixabay; ferry photos by Tevfik Teker (CC BY 3.0), Ruth and Dave and Kimtaro (CC BY 2.0). Sound effects: Pixabay. Some of the music is AI-generated (Gemini).</p>
-        </div>
-      </article>
-
-      <article class="card half" id="showreel">
-        <div class="media">
-          <video width="1920" height="1080" controls playsinline preload="none" poster="../media/cover-showreel.jpg" src="../media/showreel-words.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Showreel</span><span>32 s</span><span>16:9</span><span>60 fps</span></div>
-          <h3>Showreel: five films, one word each</h3>
+          <p class="src">Concept work: every brand and app is fictional. Animated and rendered in code (Remotion, Three.js). Photos: Pixabay; ferry photos by Tevfik Teker (CC BY 3.0), Ruth and Dave and Kimtaro (CC BY 2.0). Sound effects: Pixabay. Some of the music is AI-generated (Gemini).</p></div><a class="next" href="#showreel">Next: <b>Showreel</b></a></dialog></article></div><div class="row"><article class="work" id="showreel" style="--r:1.7778"><button class="frame" type="button" aria-haspopup="dialog" aria-label="Watch: Showreel: five films, one word each"><img src="../media/cover-showreel.jpg" alt="" loading="lazy" decoding="async"><video src="../media/previews/showreel.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><span class="len"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8L13 8z" fill="currentColor"/></svg>0:32</span></button><div class="cap"><h3><b>Showreel</b> Five films, one word each</h3></div><dialog class="theatre" aria-labelledby="t-showreel"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:1.7778"><div class="media">
+          <video width="1920" height="1080" controls playsinline preload="none" data-poster="../media/cover-showreel.jpg" src="../media/showreel-words.mp4"></video>
+        </div></div><div class="text"><div class="tags"><span>Showreel</span><span>32 s</span><span>16:9</span><span>60 fps</span></div>
+          <h2 id="t-showreel">Showreel: five films, one word each</h2>
           <p>Five of my own concept films in 32 seconds. Each film gets one word, and the word behaves like the thing it names: a speaker becomes the O in SOUND, a phone is the I in TIME, a glass bottle bends WATER, birds form FLIGHT, and a steel wire throws LIGHT as a shadow. Every cut lands on the music.</p>
-          <p class="src">Concept work: the brands and products are fictional, and the birds are simulated. The films are 3D renders and animation made in code. Sky and lake: Poly Haven "flamingo_pan" (CC0). The music is AI-generated (Gemini).</p>
-        </div>
-      </article>
-
-      <article class="card half" id="reel-brand-logo">
-        <div class="media">
-          <video width="1920" height="1080" controls playsinline preload="none" poster="../media/cover-reel-brand-logo.jpg" src="../media/reel-brand-logo.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Showreel</span><span>45 s</span><span>16:9</span><span>60 fps</span></div>
-          <h3>Motion reel: brand and logo idents</h3>
+          <p class="src">Concept work: the brands and products are fictional, and the birds are simulated. The films are 3D renders and animation made in code. Sky and lake: Poly Haven "flamingo_pan" (CC0). The music is AI-generated (Gemini).</p></div><a class="next" href="#reel-brand-logo">Next: <b>Brand and logo idents</b></a></dialog></article>
+<article class="work" id="reel-brand-logo" style="--r:1.7778"><button class="frame" type="button" aria-haspopup="dialog" aria-label="Watch: Motion reel: brand and logo idents"><img src="../media/cover-reel-brand-logo.jpg" alt="" loading="lazy" decoding="async"><video src="../media/previews/reel-brand-logo.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><span class="len"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8L13 8z" fill="currentColor"/></svg>0:45</span></button><div class="cap"><h3><b>Brand and logo idents</b></h3><p>Motion reel</p></div><dialog class="theatre" aria-labelledby="t-reel-brand-logo"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:1.7778"><div class="media">
+          <video width="1920" height="1080" controls playsinline preload="none" data-poster="../media/cover-reel-brand-logo.jpg" src="../media/reel-brand-logo.mp4"></video>
+        </div></div><div class="text"><div class="tags"><span>Showreel</span><span>45 s</span><span>16:9</span><span>60 fps</span></div>
+          <h2 id="t-reel-brand-logo">Motion reel: brand and logo idents</h2>
           <p>Six brand idents in 45 seconds: cut-paper fruits that become a smoothie ("bits left in"), one red dome that stays in the same place over a cake, a mushroom, a tortoise and a car, soft felt letters that build "ahh" for a chair, a sleep-sound app that moves from rain to fire to waves, a delivery dot that crosses a town at night to the door, and a wall of clips that falls into a logo.</p>
-          <p class="src">Concept work: the brands and marks are fictional. Animated in code (Remotion, Three.js). Sound effects: Pixabay. Some of the music is AI-generated (Gemini).</p>
-        </div>
-      </article>
-
-      <article class="card half" id="reel-kinetic-type">
-        <div class="media">
-          <video width="1920" height="1080" controls playsinline preload="none" poster="../media/cover-reel-kinetic-type.jpg" src="../media/reel-kinetic-type.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Showreel</span><span>38 s</span><span>16:9</span><span>60 fps</span></div>
-          <h3>Motion reel: kinetic typography</h3>
+          <p class="src">Concept work: the brands and marks are fictional. Animated in code (Remotion, Three.js). Sound effects: Pixabay. Some of the music is AI-generated (Gemini).</p></div><a class="next" href="#reel-kinetic-type">Next: <b>Kinetic typography</b></a></dialog></article>
+<article class="work" id="reel-kinetic-type" style="--r:1.7778"><button class="frame" type="button" aria-haspopup="dialog" aria-label="Watch: Motion reel: kinetic typography"><img src="../media/cover-reel-kinetic-type.jpg" alt="" loading="lazy" decoding="async"><video src="../media/previews/reel-kinetic-type.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><span class="len"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8L13 8z" fill="currentColor"/></svg>0:38</span></button><div class="cap"><h3><b>Kinetic typography</b></h3><p>Motion reel</p></div><dialog class="theatre" aria-labelledby="t-reel-kinetic-type"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:1.7778"><div class="media">
+          <video width="1920" height="1080" controls playsinline preload="none" data-poster="../media/cover-reel-kinetic-type.jpg" src="../media/reel-kinetic-type.mp4"></video>
+        </div></div><div class="text"><div class="tags"><span>Showreel</span><span>38 s</span><span>16:9</span><span>60 fps</span></div>
+          <h2 id="t-reel-kinetic-type">Motion reel: kinetic typography</h2>
           <p>Five type films in 38 seconds: jelly letters that bend from LATE to LATTE to MATTE in window light, a typed word that changes the light on a lake house (early, golden, late, snow, home), bars and dots that fold into SHAPES MAKE WORDS, an ice cube that knocks "hot" out of hot coffee, and inflatable letters that pack a suitcase for the weekend.</p>
-          <p class="src">Concept work, fictional brands. Letters built and animated in code (Three.js, Remotion). Sound effects: Pixabay. Some of the music is AI-generated (Gemini).</p>
-        </div>
-      </article>
-
-      <article class="card half" id="mascot">
-        <div class="media">
-          <video width="1920" height="1080" controls playsinline preload="none" poster="../media/cover-mascot.jpg" src="../media/mascot-character-test.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Spec sample</span><span>2D character animation</span><span>14 s</span><span>16:9</span></div>
-          <h3>Mascot character test: the balloon</h3>
+          <p class="src">Concept work, fictional brands. Letters built and animated in code (Three.js, Remotion). Sound effects: Pixabay. Some of the music is AI-generated (Gemini).</p></div><a class="next" href="#mascot">Next: <b>The balloon</b></a></dialog></article></div><div class="row"><article class="work" id="mascot" style="--r:1.7778"><button class="frame" type="button" aria-haspopup="dialog" aria-label="Watch: Mascot character test: the balloon"><img src="../media/cover-mascot.jpg" alt="" loading="lazy" decoding="async"><video src="../media/previews/mascot.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><span class="len"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8L13 8z" fill="currentColor"/></svg>0:14</span></button><div class="cap"><h3><b>The balloon</b> Mascot character test</h3><p>Spec sample</p></div><dialog class="theatre" aria-labelledby="t-mascot"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:1.7778"><div class="media">
+          <video width="1920" height="1080" controls playsinline preload="none" data-poster="../media/cover-mascot.jpg" src="../media/mascot-character-test.mp4"></video>
+        </div></div><div class="text"><div class="tags"><span>Spec sample</span><span>2D character animation</span><span>14 s</span><span>16:9</span></div>
+          <h2 id="t-mascot">Mascot character test: the balloon</h2>
           <p>A 14-second test made for a brand-mascot series brief, with an original mascot of my own in three shots (wide, close-up, wide). A sparrow lands on the mascot's balloon, a shocked-then-determined take, and a jump with squash and stretch to get it back. The character is a rigged 2D vector puppet, so it stays on-model from shot to shot. 1920x1080 at 24 fps.</p>
-          <p class="src">Original character and world, drawn and animated in code (Remotion), with no AI pictures. Music and sound effects are mine.</p>
-        </div>
-      </article>
-
-      <article class="card wide" id="led-truck">
-        <a class="site" href="https://ksiva.github.io/led-truck-concept/" rel="noopener"><img loading="lazy" width="1280" height="800" src="../media/led-quillfield-driver.jpg" alt="An LED box truck at night on a palm-lined street, its side panel showing the QUILLFIELD logo and the line Evaluation data for teams that ship"></a>
+          <p class="src">Original character and world, drawn and animated in code (Remotion), with no AI pictures. Music and sound effects are mine.</p></div><a class="next" href="#led-truck">Next: <b>LED truck ad</b></a></dialog></article>
+<article class="work" id="led-truck" style="--r:1.6000"><button class="frame" type="button" aria-haspopup="dialog" aria-label="Look at: Three-panel LED truck ad: two directions"><img src="../media/led-quillfield-driver.jpg" alt="" loading="lazy" decoding="async"></button><div class="cap"><h3><b>LED truck ad</b> Three panels, two directions</h3><p>Concept project</p></div><dialog class="theatre" aria-labelledby="t-led-truck"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:1.6000"><a class="site" href="https://ksiva.github.io/led-truck-concept/" rel="noopener"><img loading="lazy" width="1280" height="800" src="../media/led-quillfield-driver.jpg" alt="An LED box truck at night on a palm-lined street, its side panel showing the QUILLFIELD logo and the line Evaluation data for teams that ship"></a>
         <div class="shots">
           <a href="https://ksiva.github.io/led-truck-concept/" rel="noopener"><img loading="lazy" width="640" height="400" src="../media/led-quillfield-rear.jpg" alt="QUILLFIELD rear panel with a QR code, seen from behind the truck"><span>A · rear with QR</span></a>
           <a href="https://ksiva.github.io/led-truck-concept/" rel="noopener"><img loading="lazy" width="640" height="400" src="../media/led-kilnset-rear.jpg" alt="KILNSET concept in flat yellow: SHIP WITH PROOF. on the side and rear panels"><span>B · flat colour</span></a>
           <a href="https://ksiva.github.io/led-truck-concept/" rel="noopener"><img loading="lazy" width="640" height="400" src="../media/led-kilnset-driver.jpg" alt="KILNSET logo on the truck's driver-side panel"><span>B · logo beat</span></a>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Concept project</span><span>LED truck ad</span><span>3 panels · 15 s loop</span></div>
-          <h3>Three-panel LED truck ad: two directions</h3>
+        </div></div><div class="text"><div class="tags"><span>Concept project</span><span>LED truck ad</span><span>3 panels · 15 s loop</span></div>
+          <h2 id="t-led-truck">Three-panel LED truck ad: two directions</h2>
           <p>A looping ad for a moving billboard truck, cut to the driver side, passenger side and rear, with all three panels in sync on a seamless 15-second loop. Direction A is dark: a scan sweeps along the truck, turns "noisy data" into "clean data wins" and pours the clean lanes into the logo. Direction B is flat, bright colour, one short line per colour, made to read in daylight. Lines are short and set large so they read from a passing car, the rear adds a QR code for the traffic behind, and every render is scanned with OCR for misspelt words and checked for a clean loop seam.</p>
           <p class="src">Concept project: QUILLFIELD and KILNSET are invented brands. Animated in code (Remotion); fonts Mona Sans and Geist Mono (SIL OFL); no stock footage. The truck and street photos are AI-generated mockup plates. Silent, as LED truck screens play without sound.</p>
-          <div class="visit"><a href="https://ksiva.github.io/led-truck-concept/" rel="noopener">Watch both directions</a></div>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <section id="editing">
-    <h2>Documentary &amp; editing</h2>
-    <div class="grid">
-
-      <article class="card half" id="mars-landing">
-        <span id="dyatlov"></span><span id="mars-left-behind"></span><span id="voyager-pale-blue-dot"></span><div class="media">
-          <video width="1280" height="720" controls playsinline preload="none" poster="../media/cover-mars.jpg" src="../media/mars-landing-film.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Documentary short film</span><span>4 min</span><span>16:9</span></div>
-          <h3>Seven Minutes of Terror: the robot that had to land itself on Mars</h3>
+          <div class="visit"><a href="https://ksiva.github.io/led-truck-concept/" rel="noopener">Watch both directions</a></div></div><a class="next" href="#mars-landing">Next: <b>Seven Minutes of Terror</b></a></dialog></article></div></section><section class="part" aria-labelledby="editing"><h2 class="d" id="editing">Documentary &amp; editing</h2><div class="row bleed"><article class="work" id="mars-landing" style="--r:1.7778"><span id="dyatlov"></span><span id="mars-left-behind"></span><span id="voyager-pale-blue-dot"></span><button class="frame" type="button" aria-haspopup="dialog" aria-label="Watch: Seven Minutes of Terror: the robot that had to land itself on Mars"><img src="../media/cover-mars.jpg" alt="" loading="lazy" decoding="async"><video src="../media/previews/mars-landing.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><span class="len"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8L13 8z" fill="currentColor"/></svg>4:14</span></button><div class="cap"><h3><b>Seven Minutes of Terror</b> The robot that had to land itself on Mars</h3><p>Documentary short film</p></div><dialog class="theatre" aria-labelledby="t-mars-landing"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:1.7778"><div class="media">
+          <video width="1280" height="720" controls playsinline preload="none" data-poster="../media/cover-mars.jpg" src="../media/mars-landing-film.mp4"></video>
+        </div></div><div class="text"><div class="tags"><span>Documentary short film</span><span>4 min</span><span>16:9</span></div>
+          <h2 id="t-mars-landing">Seven Minutes of Terror: the robot that had to land itself on Mars</h2>
           <p>Perseverance's landing told as a countdown mystery: every message from Mars is 11 minutes old, the landing takes 7, so nobody on Earth can steer. Real NASA material is cut into 3D illustration: the orbital picture of Jezero Crater, the landing photos, the first image from Mars with the rover's own shadow, and the real mission-control call at touchdown. Chapters: 0:00 Nobody knows which · 0:41 Seven minutes of terror · 0:55 Four killers · 2:46 The last few metres · 3:31 Back on Earth · 4:04 Alone on Mars.</p>
-          <p class="src">NASA/JPL-Caltech public-domain images, rover model and touchdown audio (PIA24428, PIA24268, PIA19303), credited on screen; NASA does not endorse this film. Descent scenes are 3D illustration. Narration is a synthetic voice; the music is a generated track.</p>
-        </div>
-      </article>
-
-      <article class="card half" id="bridge-regrade">
-        <div class="media">
-          <video width="1920" height="1080" controls playsinline preload="none" poster="../media/cover-bridge-regrade.jpg" src="../media/bridge-regrade.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Re-edit and grade of an open film</span><span>DaVinci Resolve</span><span>57 s</span><span>16:9</span></div>
-          <h3>The bridge: a break-up scene re-cut, graded and mixed in DaVinci Resolve</h3>
-          <p>One scene, finished from the original camera files. It stays warm until she says "We're done", then the colour and the guitar leave together. The second half shows the work: before and after wipes, the node graph and the timeline. Balance and contrast, cleaner greens, tracked windows on the faces, a cold look for the last shots, and a dialogue, music and effects mix.</p>
-          <p class="src">Footage and dialogue: Tears of Steel, (CC) Blender Foundation | <a href="https://mango.blender.org/" rel="noopener">mango.blender.org</a>, <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener">CC BY 3.0</a>. Changes: re-edited, cropped, graded and re-scored, tracking markers on a prop muted. The Blender Foundation and the actors do not endorse this edit. The music is AI-generated (Gemini); sound effects: Pixabay (licensed).</p>
-        </div>
-      </article>
-
-      <article class="card half" id="ada-blackjack">
-        <span id="abu-simbel"></span><span id="poon-lim"></span><span id="okene"></span><div class="media tall">
-          <video width="1080" height="1920" controls playsinline preload="none" poster="../media/cover-ada-blackjack-short.jpg" src="../media/ada-blackjack-short.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Short documentary</span><span>Archive + motion graphics</span><span>105 s</span><span>9:16</span></div>
-          <h3>She was hired to sew. She ended up alone in the Arctic</h3>
+          <p class="src">NASA/JPL-Caltech public-domain images, rover model and touchdown audio (PIA24428, PIA24268, PIA19303), credited on screen; NASA does not endorse this film. Descent scenes are 3D illustration. Narration is a synthetic voice; the music is a generated track.</p></div><a class="next" href="#ada-blackjack">Next: <b>She was hired to sew.</b></a></dialog></article></div><div class="row tts"><article class="work up" id="ada-blackjack" style="--r:0.5625"><span id="abu-simbel"></span><span id="poon-lim"></span><span id="okene"></span><button class="frame" type="button" aria-haspopup="dialog" aria-label="Watch: She was hired to sew. She ended up alone in the Arctic"><img src="../media/cover-ada-blackjack-short.jpg" alt="" loading="lazy" decoding="async"><video src="../media/previews/ada-blackjack.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><span class="len"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8L13 8z" fill="currentColor"/></svg>1:45</span></button><div class="cap"><h3><b>She was hired to sew.</b> She ended up alone in the Arctic</h3><p>Short documentary</p></div><dialog class="theatre up" aria-labelledby="t-ada-blackjack"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:0.5625"><div class="media tall">
+          <video width="1080" height="1920" controls playsinline preload="none" data-poster="../media/cover-ada-blackjack-short.jpg" src="../media/ada-blackjack-short.mp4"></video>
+        </div></div><div class="text"><div class="tags"><span>Short documentary</span><span>Archive + motion graphics</span><span>105 s</span><span>9:16</span></div>
+          <h2 id="t-ada-blackjack">She was hired to sew. She ended up alone in the Arctic</h2>
           <p>Ada Blackjack joined a 1921 expedition to Wrangel Island as its seamstress and was the only one of five to come home. She was there to sew, so the film is sewn: felt maps, stitched animals and one red thread that runs from scene to scene and draws her route. Her own photos and diary dates carry the story. 1080x1920 at 60 fps.</p>
-          <p class="src">Sources: Ada Blackjack's 1923 diary (Dartmouth Libraries), V. Stefansson's The Adventure of Wrangel Island, US National Park Service. Photos: the 1926 book and a 1923 press print via Wikimedia Commons and archive.org (public domain in the US). Map: Natural Earth. Fabric textures: Poly Haven (CC0). Animal shapes: PhyloPic (CC0 / public domain). Sound effects from Pixabay. The narration is a synthetic voice and the music is a generated track.</p>
-        </div>
-      </article>
-
-      <article class="card half" id="greenland-map">
-        <span id="supermoon"></span><span id="book-chart"></span><div class="media tall">
-          <video width="1080" height="1920" controls playsinline preload="none" poster="../media/cover-greenland-map-short.jpg" src="../media/greenland-map-short.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Screen-recorded explainer</span><span>Software demo style</span><span>55 s</span><span>9:16</span></div>
-          <h3>Why Greenland looks as big as Africa on a map</h3>
+          <p class="src">Sources: Ada Blackjack's 1923 diary (Dartmouth Libraries), V. Stefansson's The Adventure of Wrangel Island, US National Park Service. Photos: the 1926 book and a 1923 press print via Wikimedia Commons and archive.org (public domain in the US). Map: Natural Earth. Fabric textures: Poly Haven (CC0). Animal shapes: PhyloPic (CC0 / public domain). Sound effects from Pixabay. The narration is a synthetic voice and the music is a generated track.</p></div><a class="next" href="#greenland-map">Next: <b>Why Greenland looks as big as Africa on a map</b></a></dialog></article>
+<article class="work up" id="greenland-map" style="--r:0.5625"><span id="supermoon"></span><span id="book-chart"></span><button class="frame" type="button" aria-haspopup="dialog" aria-label="Watch: Why Greenland looks as big as Africa on a map"><img src="../media/cover-greenland-map-short.jpg" alt="" loading="lazy" decoding="async"><video src="../media/previews/greenland-map.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><span class="len"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8L13 8z" fill="currentColor"/></svg>0:55</span></button><div class="cap"><h3><b>Why Greenland looks as big as Africa on a map</b></h3><p>Screen-recorded explainer</p></div><dialog class="theatre up" aria-labelledby="t-greenland-map"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:0.5625"><div class="media tall">
+          <video width="1080" height="1920" controls playsinline preload="none" data-poster="../media/cover-greenland-map-short.jpg" src="../media/greenland-map-short.mp4"></video>
+        </div></div><div class="text"><div class="tags"><span>Screen-recorded explainer</span><span>Software demo style</span><span>55 s</span><span>9:16</span></div>
+          <h2 id="t-greenland-map">Why Greenland looks as big as Africa on a map</h2>
           <p>A screen-recorded explainer. I built a small map tool, then recorded it in use: drag Greenland to the equator and it shrinks to its real size while the numbers update. Zooms, cursor moves and captions follow the voice, the same way I would cut a software tutorial. 1080x1920 at 60 fps.</p>
-          <p class="src">Map data: Natural Earth (public domain); areas are measured by the tool and checked against published figures. Sound effects from Pixabay. The narration is a synthetic voice and the music is a generated track.</p>
-        </div>
-      </article>
-
-      <article class="card half" id="card-wasnt-there">
-        <div class="media">
-          <video width="1920" height="1080" controls playsinline preload="none" poster="../media/cover-card-wasnt-there.jpg" src="../media/card-wasnt-there.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Practice edit</span><span>Interview</span><span>DaVinci Resolve</span><span>3 min</span><span>16:9</span></div>
-          <h3>A card that wasn't there: calm interview edit</h3>
+          <p class="src">Map data: Natural Earth (public domain); areas are measured by the tool and checked against published figures. Sound effects from Pixabay. The narration is a synthetic voice and the music is a generated track.</p></div><a class="next" href="#bridge-regrade">Next: <b>The bridge</b></a></dialog></article>
+<article class="work" id="bridge-regrade" style="--r:1.7778"><button class="frame" type="button" aria-haspopup="dialog" aria-label="Watch: The bridge: a break-up scene re-cut, graded and mixed in DaVinci Resolve"><img src="../media/cover-bridge-regrade.jpg" alt="" loading="lazy" decoding="async"><video src="../media/previews/bridge-regrade.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><span class="len"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8L13 8z" fill="currentColor"/></svg>0:57</span></button><div class="cap"><h3><b>The bridge</b> A break-up scene re-cut, graded and mixed in DaVinci Resolve</h3></div><dialog class="theatre" aria-labelledby="t-bridge-regrade"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:1.7778"><div class="media">
+          <video width="1920" height="1080" controls playsinline preload="none" data-poster="../media/cover-bridge-regrade.jpg" src="../media/bridge-regrade.mp4"></video>
+        </div></div><div class="text"><div class="tags"><span>Re-edit and grade of an open film</span><span>DaVinci Resolve</span><span>57 s</span><span>16:9</span></div>
+          <h2 id="t-bridge-regrade">The bridge: a break-up scene re-cut, graded and mixed in DaVinci Resolve</h2>
+          <p>One scene, finished from the original camera files. It stays warm until she says "We're done", then the colour and the guitar leave together. The second half shows the work: before and after wipes, the node graph and the timeline. Balance and contrast, cleaner greens, tracked windows on the faces, a cold look for the last shots, and a dialogue, music and effects mix.</p>
+          <p class="src">Footage and dialogue: Tears of Steel, (CC) Blender Foundation | <a href="https://mango.blender.org/" rel="noopener">mango.blender.org</a>, <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener">CC BY 3.0</a>. Changes: re-edited, cropped, graded and re-scored, tracking markers on a prop muted. The Blender Foundation and the actors do not endorse this edit. The music is AI-generated (Gemini); sound effects: Pixabay (licensed).</p></div><a class="next" href="#card-wasnt-there">Next: <b>A card that wasn&#x27;t there</b></a></dialog></article>
+<article class="work" id="card-wasnt-there" style="--r:1.7778"><button class="frame" type="button" aria-haspopup="dialog" aria-label="Watch: A card that wasn&#x27;t there: calm interview edit"><img src="../media/cover-card-wasnt-there.jpg" alt="" loading="lazy" decoding="async"><video src="../media/previews/card-wasnt-there.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><span class="len"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8L13 8z" fill="currentColor"/></svg>2:58</span></button><div class="cap"><h3><b>A card that wasn&#x27;t there</b> Calm interview edit</h3><p>Practice edit</p></div><dialog class="theatre" aria-labelledby="t-card-wasnt-there"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:1.7778"><div class="media">
+          <video width="1920" height="1080" controls playsinline preload="none" data-poster="../media/cover-card-wasnt-there.jpg" src="../media/card-wasnt-there.mp4"></video>
+        </div></div><div class="text"><div class="tags"><span>Practice edit</span><span>Interview</span><span>DaVinci Resolve</span><span>3 min</span><span>16:9</span></div>
+          <h2 id="t-card-wasnt-there">A card that wasn't there: calm interview edit</h2>
           <p>I cut a long, openly licensed interview with Ward Cunningham, who made the first wiki, into a calm three-minute story. It is told on one table of typed index cards joined by red thread, which I built in Blender. Edited, graded and mixed in DaVinci Resolve.</p>
           <p class="src"><a href="https://commons.wikimedia.org/wiki/File:Ward_Cunningham,_Inventor_of_the_Wiki.webm" rel="noopener">Interview</a> filmed by Victor Grigas for the Wikimedia Foundation, 2011, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a>. Not client work: Ward Cunningham and the Wikimedia Foundation were not involved in this edit. Changes: shortened, reordered, cropped, graded, animated cards, captions and music added. The music is AI-generated (Gemini). This edit: <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>.</p>
           <details class="src" style="font-size:13px;margin-top:10px;color:#77766f">
@@ -386,352 +391,317 @@
               <li><a href="https://www.flickr.com/photos/35448539@N00/2377839285" rel="noopener">the Mac Plus&#x27; current, cluttered home</a>, by Blake Patterson, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a></li>
               <li><a href="https://www.flickr.com/photos/11091003@N02/7237346246" rel="noopener">Macintosh SE</a>, by João Trindade, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a></li>
             </ul>
-          </details>
-        </div>
-      </article>
-
-      <article class="card half" id="amalfi">
-        <div class="media">
-          <video width="1920" height="1080" controls playsinline preload="none" poster="../media/cover-amalfi.jpg" src="../media/amalfi-travel-edit.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Travel edit</span><span>Colour grade</span><span>34 s</span><span>16:9</span></div>
-          <h3>Amalfi Coast cinematic travel edit</h3>
+          </details></div><a class="next" href="#amalfi">Next: <b>Amalfi Coast</b></a></dialog></article></div><div class="row bleed"><article class="work" id="amalfi" style="--r:1.7778"><button class="frame" type="button" aria-haspopup="dialog" aria-label="Watch: Amalfi Coast cinematic travel edit"><img src="../media/cover-amalfi.jpg" alt="" loading="lazy" decoding="async"><video src="../media/previews/amalfi.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><span class="len"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8L13 8z" fill="currentColor"/></svg>0:34</span></button><div class="cap"><h3><b>Amalfi Coast</b> Cinematic travel edit</h3></div><dialog class="theatre" aria-labelledby="t-amalfi"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:1.7778"><div class="media">
+          <video width="1920" height="1080" controls playsinline preload="none" data-poster="../media/cover-amalfi.jpg" src="../media/amalfi-travel-edit.mp4"></video>
+        </div></div><div class="text"><div class="tags"><span>Travel edit</span><span>Colour grade</span><span>34 s</span><span>16:9</span></div>
+          <h2 id="t-amalfi">Amalfi Coast cinematic travel edit</h2>
           <p>A 34-second film for a travel brand brief. Shot selection and story order, motion-matched cuts, speed-ramped drone reveals, the title tucked behind the landscape, one grade across every clip, and ocean and town ambience mixed under the music.</p>
-          <p class="src">Footage: Pexels (licensed). Music and ambience: Pixabay. Master is 4K60; this web copy is compressed.</p>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <section id="short-videos">
-    <h2>Short videos &amp; social posts</h2>
-    <div class="grid">
-
-      <article class="card half" id="wallet-short">
-        <div class="media tall">
-          <video width="1080" height="1920" controls playsinline preload="none" poster="../media/cover-19a.jpg" src="../media/short-19a.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Client work</span><span>YouTube Short</span><span>9:16</span></div>
-          <h3>Hardware wallet review Short, German</h3>
+          <p class="src">Footage: Pexels (licensed). Music and ambience: Pixabay. Master is 4K60; this web copy is compressed.</p></div><a class="next" href="#wallet-short">Next: <b>Hardware wallet review</b></a></dialog></article></div></section><section class="part" aria-labelledby="short-videos"><h2 class="d" id="short-videos">Short videos &amp; social posts</h2><div class="row"><article class="work up" id="wallet-short" style="--r:0.5625"><button class="frame" type="button" aria-haspopup="dialog" aria-label="Watch: Hardware wallet review Short, German"><img src="../media/cover-19a.jpg" alt="" loading="lazy" decoding="async"><video src="../media/previews/wallet-short.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><span class="len"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8L13 8z" fill="currentColor"/></svg>0:36</span></button><div class="cap"><h3><b>Hardware wallet review</b> Short, German</h3><p>Client work</p></div><dialog class="theatre up" aria-labelledby="t-wallet-short"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:0.5625"><div class="media tall">
+          <video width="1080" height="1920" controls playsinline preload="none" data-poster="../media/cover-19a.jpg" src="../media/short-19a.mp4"></video>
+        </div></div><div class="text"><div class="tags"><span>Client work</span><span>YouTube Short</span><span>9:16</span></div>
+          <h2 id="t-wallet-short">Hardware wallet review Short, German</h2>
           <p>A YouTube Short I edited for a German finance creator: his review of a hardware wallet, cut to 36 seconds, with punch-ins, motion graphics, kinetic captions and sound effects. Part of a paid batch, delivered at 1080x1920, 60 fps.</p>
-          <p class="src">Footage: the client's own podcast recording.</p>
-        </div>
-      </article>
-
-      <article class="card half" id="pizza-stretch">
-        <div class="media tall">
-          <video width="1080" height="1920" controls playsinline preload="none" poster="../media/cover-pizza-stretch.jpg" src="../media/pizza-stretch-reel.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Edit sample</span><span>Food Reel</span><span>CapCut</span><span>24 s</span><span>9:16</span></div>
-          <h3>The Stretch: a pizza Reel that asks a question and answers it</h3>
+          <p class="src">Footage: the client's own podcast recording.</p></div><a class="next" href="#pizza-stretch">Next: <b>The Stretch</b></a></dialog></article>
+<article class="work up" id="pizza-stretch" style="--r:0.5625"><button class="frame" type="button" aria-haspopup="dialog" aria-label="Watch: The Stretch: a pizza Reel that asks a question and answers it"><img src="../media/cover-pizza-stretch.jpg" alt="" loading="lazy" decoding="async"><video src="../media/previews/pizza-stretch.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><span class="len"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8L13 8z" fill="currentColor"/></svg>0:24</span></button><div class="cap"><h3><b>The Stretch</b> A pizza Reel that asks a question and answers it</h3><p>Edit sample</p></div><dialog class="theatre up" aria-labelledby="t-pizza-stretch"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:0.5625"><div class="media tall">
+          <video width="1080" height="1920" controls playsinline preload="none" data-poster="../media/cover-pizza-stretch.jpg" src="../media/pizza-stretch-reel.mp4"></video>
+        </div></div><div class="text"><div class="tags"><span>Edit sample</span><span>Food Reel</span><span>CapCut</span><span>24 s</span><span>9:16</span></div>
+          <h2 id="t-pizza-stretch">The Stretch: a pizza Reel that asks a question and answers it</h2>
           <p>It opens on "How far will it stretch?", runs through dough, sauce, cheese and fire in short steps, and pays off with one long cheese pull while the words "This far" grow behind it. Every cut lands on the music, with sound effects on the action. Finished and exported in CapCut.</p>
-          <p class="src">My edit of open-licence footage (Rene Strgar, <a href="https://www.pexels.com/@renestrgar/" rel="noopener">Pexels</a>); not my shoot and not a client job. The music is AI-generated (Gemini); sound effects: Pixabay (licensed).</p>
-        </div>
-      </article>
-
-      <article class="card half" id="shortform">
-        <span id="tidora"></span><div class="posters">
+          <p class="src">My edit of open-licence footage (Rene Strgar, <a href="https://www.pexels.com/@renestrgar/" rel="noopener">Pexels</a>); not my shoot and not a client job. The music is AI-generated (Gemini); sound effects: Pixabay (licensed).</p></div><a class="next" href="#real-estate">Next: <b>Sea-facing villa on ECR, Chennai</b></a></dialog></article>
+<article class="work up" id="real-estate" style="--r:0.5625"><button class="frame" type="button" aria-haspopup="dialog" aria-label="Watch: Property Short: sea-facing villa on ECR, Chennai"><img src="../media/cover-realestate.jpg" alt="" loading="lazy" decoding="async"><video src="../media/previews/real-estate.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><span class="len"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8L13 8z" fill="currentColor"/></svg>0:32</span></button><div class="cap"><h3><b>Sea-facing villa on ECR, Chennai</b> Property Short</h3><p>Real estate</p></div><dialog class="theatre up" aria-labelledby="t-real-estate"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:0.5625"><div class="media tall">
+          <video width="1080" height="1920" controls playsinline preload="none" data-poster="../media/cover-realestate.jpg" src="../media/realestate-ecr-villa.mp4"></video>
+        </div></div><div class="text"><div class="tags"><span>Real estate</span><span>YouTube Short</span><span>9:16</span></div>
+          <h2 id="t-real-estate">Property Short: sea-facing villa on ECR, Chennai</h2>
+          <p>A 32-second listing Short made for a Chennai real-estate channel brief. A 3-second hook with the price, an animated location map with a pin and distances, room-by-room highlight cards, word-by-word subtitles, a price card and a WhatsApp call to action. The listing is made up and marked as a sample on screen.</p>
+          <p class="src">Footage: Pexels (licensed), lifted to 60 fps. Music: Pixabay. Voice: AI (Kokoro). Map and graphics made for this piece.</p></div><a class="next" href="#d7-reel">Next: <b>Portugal&#x27;s D7 visa in 4 steps</b></a></dialog></article>
+<article class="work up" id="d7-reel" style="--r:0.5625"><button class="frame" type="button" aria-haspopup="dialog" aria-label="Watch: Relocation Reel: Portugal&#x27;s D7 visa in 4 steps"><img src="../media/cover-d7-reel.jpg" alt="" loading="lazy" decoding="async"><video src="../media/previews/d7-reel.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><span class="len"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8L13 8z" fill="currentColor"/></svg>0:57</span></button><div class="cap"><h3><b>Portugal&#x27;s D7 visa in 4 steps</b> Relocation Reel</h3><p>Spec sample</p></div><dialog class="theatre up" aria-labelledby="t-d7-reel"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:0.5625"><div class="media tall">
+          <video width="1080" height="1920" controls playsinline preload="none" data-poster="../media/cover-d7-reel.jpg" src="../media/d7-visa-reel.mp4"></video>
+        </div></div><div class="text"><div class="tags"><span>Spec sample</span><span>Instagram Reel</span><span>9:16</span></div>
+          <h2 id="t-d7-reel">Relocation Reel: Portugal's D7 visa in 4 steps</h2>
+          <p>A 57-second explainer Reel made to a relocation brief for Americans moving to Portugal. The income figure on screen in the first second, family maths in cards, a 4-step rail, a US-to-Portugal flight map, a timeline and a year-change reminder, with word-by-word captions kept inside the Reels safe zone.</p>
+          <p class="src">Figures for 2026, change yearly. AI: voice (Kokoro), people and objects (Z-Image stills, Wan 2.2 video, run locally), music (Gemini Lyria). Graphics, map and captions built in code (Remotion).</p></div><a class="next" href="#fizzlo">Next: <b>Fizzlo</b></a></dialog></article></div><div class="row"><article class="work up" id="fizzlo" style="--r:0.5625"><button class="frame" type="button" aria-haspopup="dialog" aria-label="Watch: Fizzlo: 15-second playful brand animation"><img src="../media/cover-fizzlo.jpg" alt="" loading="lazy" decoding="async"><video src="../media/previews/fizzlo.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><span class="len"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8L13 8z" fill="currentColor"/></svg>0:15</span></button><div class="cap"><h3><b>Fizzlo</b> 15-second playful brand animation</h3><p>Spec sample</p></div><dialog class="theatre up" aria-labelledby="t-fizzlo"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:0.5625"><div class="media tall">
+          <video width="1080" height="1920" controls playsinline preload="none" data-poster="../media/cover-fizzlo.jpg" src="../media/fizzlo-brand-15s.mp4"></video>
+        </div></div><div class="text"><div class="tags"><span>Spec sample</span><span>Brand animation</span><span>15 s</span><span>9:16</span></div>
+          <h2 id="t-fizzlo">Fizzlo: 15-second playful brand animation</h2>
+          <p>Made for a brief asking for a fun, bright brand piece for Reels and TikTok. A made-up soda brand and its mascot, Fizz: a hook in the first second, four flavour transitions on the beat, a kinetic tagline, and a logo end card where the mascot becomes the dot of the "i". 1080x1920 at 60 fps.</p>
+          <p class="src">Fizzlo, its logo and tagline are fictional. Animated in code (Remotion). Music and sound effects are mine.</p></div><a class="next" href="#card-wasnt-there-short">Next: <b>&quot;You&#x27;ve got a terrible bug&quot;</b></a></dialog></article>
+<article class="work up" id="card-wasnt-there-short" style="--r:0.5625"><button class="frame" type="button" aria-haspopup="dialog" aria-label="Watch: &quot;You&#x27;ve got a terrible bug&quot;: a Short cut from the same interview"><img src="../media/cover-card-wasnt-there-short.jpg" alt="" loading="lazy" decoding="async"><video src="../media/previews/card-wasnt-there-short.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><span class="len"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8L13 8z" fill="currentColor"/></svg>0:34</span></button><div class="cap"><h3><b>&quot;You&#x27;ve got a terrible bug&quot;</b> A Short cut from the same interview</h3><p>Practice edit</p></div><dialog class="theatre up" aria-labelledby="t-card-wasnt-there-short"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:0.5625"><div class="media tall">
+          <video width="1080" height="1920" controls playsinline preload="none" data-poster="../media/cover-card-wasnt-there-short.jpg" src="../media/card-wasnt-there-short.mp4"></video>
+        </div></div><div class="text"><div class="tags"><span>Practice edit</span><span>Short</span><span>DaVinci Resolve</span><span>34 s</span><span>9:16</span></div>
+          <h2 id="t-card-wasnt-there-short">"You've got a terrible bug": a Short cut from the same interview</h2>
+          <p>One moment from the long edit: people emailed Ward to say anyone could write on his site. To encourage them, Ward pasted their words into it. Reframed for phones with captions.</p>
+          <p class="src"><a href="https://commons.wikimedia.org/wiki/File:Ward_Cunningham,_Inventor_of_the_Wiki.webm" rel="noopener">Interview</a> filmed by Victor Grigas for the Wikimedia Foundation, 2011, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a>. Not client work: Ward Cunningham and the Wikimedia Foundation were not involved in this edit. Changes: shortened, reordered, cropped, graded, animated cards, captions and music added. The music is AI-generated (Gemini). This edit: <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>. Extra pictures: see the <a href="#card-wasnt-there">long edit</a>.</p></div><a class="next" href="#shortform">Next: <b>Five short-form edits</b></a></dialog></article>
+<article class="work" id="shortform" style="--r:1.6875"><span id="tidora"></span><button class="frame" type="button" aria-haspopup="dialog" aria-label="Look at: Five short-form edits, five different looks"><span class="many"><img src="../media/cover-maren.jpg" alt="" loading="lazy" decoding="async"><img src="../media/cover-pacer.jpg" alt="" loading="lazy" decoding="async"><img src="../media/cover-19a.jpg" alt="" loading="lazy" decoding="async"></span></button><div class="cap"><h3><b>Five short-form edits</b> Five different looks</h3><p>Spec + client work</p></div><dialog class="theatre" aria-labelledby="t-shortform"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:1.6875"><div class="posters">
           <a href="../shortform/"><img loading="lazy" width="1080" height="1920" src="../media/cover-maren.jpg" alt="MAREN face oil spot: the bottle held in an open hand"><span>Beauty spot</span></a>
           <a href="../shortform/"><img loading="lazy" width="1080" height="1920" src="../media/cover-pacer.jpg" alt="PACER running coach spot: a runner warming up in a park, with the line Let's go."><span>Running spot</span></a>
           <a href="../shortform/"><img loading="lazy" width="1080" height="1920" src="../media/cover-19a.jpg" alt="German hardware wallet review Short for a client"><span>Client Short</span></a>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Spec + client work</span><span>Short-form</span><span>9:16</span></div>
-          <h3>Five short-form edits, five different looks</h3>
+        </div></div><div class="text"><div class="tags"><span>Spec + client work</span><span>Short-form</span><span>9:16</span></div>
+          <h2 id="t-shortform">Five short-form edits, five different looks</h2>
           <p>Two paid-social spots in opposite voices: a quiet luxury face oil and a loud, fast running coach. Then a Short I edited for a German finance creator as part of a paid batch, a science explainer Reel and a vertical travel teaser. Hooks in the first second, cuts on the beat, captions, music and sound design.</p>
           <p class="src">MAREN and PACER are concept brands. Footage: the client's own recording or Pexels (licensed).</p>
-          <div class="visit"><a href="../shortform/">Watch all five</a></div>
-        </div>
-      </article>
-
-      <article class="card half" id="fashion">
-        <div class="posters">
-          <a href="../fashion/"><img loading="lazy" width="720" height="1280" src="../media/cover-fashion-reel.jpg" alt="ORVALE brand Reel: an orange bag held in two hands, with the line Real life."><span>Brand Reel</span></a>
-          <a href="../fashion/"><img loading="lazy" width="720" height="1280" src="../media/cover-fashion-ad-a.jpg" alt="Launch ad, hook A: Desk to weekend. One capsule."><span>Ad · hook A</span></a>
-          <a href="../fashion/"><img loading="lazy" width="720" height="1280" src="../media/cover-fashion-ad-c.jpg" alt="Launch ad, hook C: Your whole day, carried."><span>Ad · hook C</span></a>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Spec sample</span><span>Fashion &amp; accessories</span><span>9:16</span></div>
-          <h3>One studio shoot, a Reel and an ad set</h3>
-          <p>A 23-second brand Reel and a 15-second paid-social ad with three different openings to test, both cut from the same library of studio footage, the way a brand's campaign library gets used. Every cut sits on the beat, and the hook line is on screen from the first frame. The page also includes the German client Short.</p>
-          <p class="src">ORVALE is a made-up brand. Footage: Pexels (licensed). Music: Pixabay (licensed).</p>
-          <div class="visit"><a href="../fashion/">Watch the set</a></div>
-        </div>
-      </article>
-
-      <article class="card half" id="d7-reel">
-        <div class="media tall">
-          <video width="1080" height="1920" controls playsinline preload="none" poster="../media/cover-d7-reel.jpg" src="../media/d7-visa-reel.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Spec sample</span><span>Instagram Reel</span><span>9:16</span></div>
-          <h3>Relocation Reel: Portugal's D7 visa in 4 steps</h3>
-          <p>A 57-second explainer Reel made to a relocation brief for Americans moving to Portugal. The income figure on screen in the first second, family maths in cards, a 4-step rail, a US-to-Portugal flight map, a timeline and a year-change reminder, with word-by-word captions kept inside the Reels safe zone.</p>
-          <p class="src">Figures for 2026, change yearly. AI: voice (Kokoro), people and objects (Z-Image stills, Wan 2.2 video, run locally), music (Gemini Lyria). Graphics, map and captions built in code (Remotion).</p>
-        </div>
-      </article>
-
-      <article class="card half" id="real-estate">
-        <div class="media tall">
-          <video width="1080" height="1920" controls playsinline preload="none" poster="../media/cover-realestate.jpg" src="../media/realestate-ecr-villa.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Real estate</span><span>YouTube Short</span><span>9:16</span></div>
-          <h3>Property Short: sea-facing villa on ECR, Chennai</h3>
-          <p>A 32-second listing Short made for a Chennai real-estate channel brief. A 3-second hook with the price, an animated location map with a pin and distances, room-by-room highlight cards, word-by-word subtitles, a price card and a WhatsApp call to action. The listing is made up and marked as a sample on screen.</p>
-          <p class="src">Footage: Pexels (licensed), lifted to 60 fps. Music: Pixabay. Voice: AI (Kokoro). Map and graphics made for this piece.</p>
-        </div>
-      </article>
-
-      <article class="card half" id="card-wasnt-there-short">
-        <div class="media tall">
-          <video width="1080" height="1920" controls playsinline preload="none" poster="../media/cover-card-wasnt-there-short.jpg" src="../media/card-wasnt-there-short.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Practice edit</span><span>Short</span><span>DaVinci Resolve</span><span>34 s</span><span>9:16</span></div>
-          <h3>"You've got a terrible bug": a Short cut from the same interview</h3>
-          <p>One moment from the long edit: people emailed Ward to say anyone could write on his site. To encourage them, Ward pasted their words into it. Reframed for phones with captions.</p>
-          <p class="src"><a href="https://commons.wikimedia.org/wiki/File:Ward_Cunningham,_Inventor_of_the_Wiki.webm" rel="noopener">Interview</a> filmed by Victor Grigas for the Wikimedia Foundation, 2011, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a>. Not client work: Ward Cunningham and the Wikimedia Foundation were not involved in this edit. Changes: shortened, reordered, cropped, graded, animated cards, captions and music added. The music is AI-generated (Gemini). This edit: <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>. Extra pictures: see the <a href="#card-wasnt-there">long edit</a>.</p>
-        </div>
-      </article>
-
-      <article class="card half" id="fizzlo">
-        <div class="media tall">
-          <video width="1080" height="1920" controls playsinline preload="none" poster="../media/cover-fizzlo.jpg" src="../media/fizzlo-brand-15s.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Spec sample</span><span>Brand animation</span><span>15 s</span><span>9:16</span></div>
-          <h3>Fizzlo: 15-second playful brand animation</h3>
-          <p>Made for a brief asking for a fun, bright brand piece for Reels and TikTok. A made-up soda brand and its mascot, Fizz: a hook in the first second, four flavour transitions on the beat, a kinetic tagline, and a logo end card where the mascot becomes the dot of the "i". 1080x1920 at 60 fps.</p>
-          <p class="src">Fizzlo, its logo and tagline are fictional. Animated in code (Remotion). Music and sound effects are mine.</p>
-        </div>
-      </article>
-
-      <article class="card wide" id="book-carousel" style="min-width:0">
-        <div class="slides">
+          <div class="visit"><a href="../shortform/">Watch all five</a></div></div><a class="next" href="#book-carousel">Next: <b>The forgetting curve</b></a></dialog></article></div><div class="row"><article class="work" id="book-carousel" style="--r:4.0000"><button class="frame" type="button" aria-haspopup="dialog" aria-label="Look at: 5-slide carousel: the forgetting curve"><span class="many"><img src="../media/book-carousel-1.jpg" alt="" loading="lazy" decoding="async"><img src="../media/book-carousel-2.jpg" alt="" loading="lazy" decoding="async"><img src="../media/book-carousel-3.jpg" alt="" loading="lazy" decoding="async"><img src="../media/book-carousel-4.jpg" alt="" loading="lazy" decoding="async"><img src="../media/book-carousel-5.jpg" alt="" loading="lazy" decoding="async"></span></button><div class="cap"><h3><b>The forgetting curve</b> 5-slide carousel</h3><p>Spec sample</p></div><dialog class="theatre" aria-labelledby="t-book-carousel"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:4.0000"><div class="slides">
           <img src="../media/book-carousel-1.jpg" alt="Slide 1: Most of a lesson is gone within an hour" loading="lazy">
           <img src="../media/book-carousel-2.jpg" alt="Slide 2: In 1885, Hermann Ebbinghaus tested his own memory" loading="lazy">
           <img src="../media/book-carousel-3.jpg" alt="Slide 3: forgetting-curve chart" loading="lazy">
           <img src="../media/book-carousel-4.jpg" alt="Slide 4: review curve" loading="lazy">
           <img src="../media/book-carousel-5.jpg" alt="Slide 5: Review tomorrow, then again next week" loading="lazy">
-        </div>
-        <div class="body">
-          <div class="tags"><span>Spec sample</span><span>Carousel</span><span>1080x1350</span></div>
-          <h3>5-slide carousel: the forgetting curve</h3>
+        </div></div><div class="text"><div class="tags"><span>Spec sample</span><span>Carousel</span><span>1080x1350</span></div>
+          <h2 id="t-book-carousel">5-slide carousel: the forgetting curve</h2>
           <p>A notebook page under a soft lamp, built for LinkedIn, X and Instagram: a hook slide, the experiment, the chart, the fix and a book slide. Exported as a multi-page PDF (<a href="../media/book-carousel.pdf">open the PDF</a>) and as one PNG per slide.</p>
-          <p class="src">Data: Ebbinghaus (1885). Everything drawn in code. The review curve is illustrative; cover and title are placeholders.</p>
-        </div>
-      </article>
-
-      <article class="card half" id="listing-thumbnail">
-        <div class="media">
+          <p class="src">Data: Ebbinghaus (1885). Everything drawn in code. The review curve is illustrative; cover and title are placeholders.</p></div><a class="next" href="#fashion">Next: <b>One studio shoot</b></a></dialog></article></div><div class="row"><article class="work" id="fashion" style="--r:1.6875"><button class="frame" type="button" aria-haspopup="dialog" aria-label="Look at: One studio shoot, a Reel and an ad set"><span class="many"><img src="../media/cover-fashion-reel.jpg" alt="" loading="lazy" decoding="async"><img src="../media/cover-fashion-ad-a.jpg" alt="" loading="lazy" decoding="async"><img src="../media/cover-fashion-ad-c.jpg" alt="" loading="lazy" decoding="async"></span></button><div class="cap"><h3><b>One studio shoot</b> A Reel and an ad set</h3><p>Spec sample</p></div><dialog class="theatre" aria-labelledby="t-fashion"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:1.6875"><div class="posters">
+          <a href="../fashion/"><img loading="lazy" width="720" height="1280" src="../media/cover-fashion-reel.jpg" alt="ORVALE brand Reel: an orange bag held in two hands, with the line Real life."><span>Brand Reel</span></a>
+          <a href="../fashion/"><img loading="lazy" width="720" height="1280" src="../media/cover-fashion-ad-a.jpg" alt="Launch ad, hook A: Desk to weekend. One capsule."><span>Ad · hook A</span></a>
+          <a href="../fashion/"><img loading="lazy" width="720" height="1280" src="../media/cover-fashion-ad-c.jpg" alt="Launch ad, hook C: Your whole day, carried."><span>Ad · hook C</span></a>
+        </div></div><div class="text"><div class="tags"><span>Spec sample</span><span>Fashion &amp; accessories</span><span>9:16</span></div>
+          <h2 id="t-fashion">One studio shoot, a Reel and an ad set</h2>
+          <p>A 23-second brand Reel and a 15-second paid-social ad with three different openings to test, both cut from the same library of studio footage, the way a brand's campaign library gets used. Every cut sits on the beat, and the hook line is on screen from the first frame. The page also includes the German client Short.</p>
+          <p class="src">ORVALE is a made-up brand. Footage: Pexels (licensed). Music: Pixabay (licensed).</p>
+          <div class="visit"><a href="../fashion/">Watch the set</a></div></div><a class="next" href="#listing-thumbnail">Next: <b>Thumbnail for the same listing</b></a></dialog></article>
+<article class="work" id="listing-thumbnail" style="--r:1.7778"><button class="frame" type="button" aria-haspopup="dialog" aria-label="Look at: Thumbnail for the same listing"><img src="../media/realestate-thumbnail.jpg" alt="" loading="lazy" decoding="async"></button><div class="cap"><h3><b>Thumbnail for the same listing</b></h3><p>Real estate</p></div><dialog class="theatre" aria-labelledby="t-listing-thumbnail"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:1.7778"><div class="media">
           <img loading="lazy" width="1280" height="720" src="../media/realestate-thumbnail.jpg" alt="YouTube thumbnail for a sample sea-facing villa listing on ECR, Chennai, with the price">
-        </div>
-        <div class="body">
-          <div class="tags"><span>Thumbnail</span><span>Real estate</span></div>
-          <h3>Thumbnail for the same listing</h3>
+        </div></div><div class="text"><div class="tags"><span>Thumbnail</span><span>Real estate</span></div>
+          <h2 id="t-listing-thumbnail">Thumbnail for the same listing</h2>
           <p>Best photo, area, size and price, sized to read on a phone. Marked as a sample listing.</p>
-          <p class="src">Photo: a frame from Pexels footage (licensed).</p>
-        </div>
-      </article>
-
-      <article class="card half" id="podcast-thumbnail">
-        <div class="media">
+          <p class="src">Photo: a frame from Pexels footage (licensed).</p></div><a class="next" href="#podcast-thumbnail">Next: <b>NASA podcast episode</b></a></dialog></article>
+<article class="work" id="podcast-thumbnail" style="--r:1.7778"><button class="frame" type="button" aria-haspopup="dialog" aria-label="Look at: YouTube package for a NASA podcast episode"><img src="../media/podcast-thumbnail.jpg" alt="" loading="lazy" decoding="async"></button><div class="cap"><h3><b>NASA podcast episode</b> YouTube package</h3><p>Thumbnail</p></div><dialog class="theatre" aria-labelledby="t-podcast-thumbnail"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:1.7778"><div class="media">
           <img loading="lazy" width="1280" height="720" src="../media/podcast-thumbnail.jpg" alt="YouTube thumbnail for a NASA podcast episode about the Artemis I flight directors">
-        </div>
-        <div class="body">
-          <div class="tags"><span>Thumbnail</span><span>YouTube SEO</span></div>
-          <h3>YouTube package for a NASA podcast episode</h3>
+        </div></div><div class="text"><div class="tags"><span>Thumbnail</span><span>YouTube SEO</span></div>
+          <h2 id="t-podcast-thumbnail">YouTube package for a NASA podcast episode</h2>
           <p>Thumbnail, a 70-character title, an SEO description, 15 chapters timed from the transcript, and tags.</p>
-          <p class="src">Photos: NASA (public domain).</p>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <section id="websites">
-    <h2>Websites</h2>
-    <div class="grid">
-
-      <article class="card wide" id="tidewell">
-        <a class="site" href="https://ksiva.github.io/tidewell-concept/" rel="noopener"><img loading="lazy" width="1280" height="800" src="../media/web-tidewell-home.jpg" alt="Tidewell home page: Small hotels by the Mediterranean, chosen by hand, with a booking bar over a coastal photo"></a>
+          <p class="src">Photos: NASA (public domain).</p></div><a class="next" href="#tidewell">Next: <b>Tidewell</b></a></dialog></article></div></section><section class="part" aria-labelledby="websites"><h2 class="d" id="websites">Websites</h2><div class="row"><article class="work" id="tidewell" style="--r:1.9000"><button class="frame" type="button" aria-haspopup="dialog" aria-label="Look at: Tidewell: small hotels by the Mediterranean"><img src="../media/web-tidewell-home.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 100%"></button><div class="cap"><h3><b>Tidewell</b> Small hotels by the Mediterranean</h3><p>Concept project</p><a class="go" href="https://ksiva.github.io/tidewell-concept/" rel="noopener">Open the site<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div><dialog class="theatre" aria-labelledby="t-tidewell"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:1.9000"><a class="site" href="https://ksiva.github.io/tidewell-concept/" rel="noopener"><img loading="lazy" width="1280" height="800" src="../media/web-tidewell-home.jpg" alt="Tidewell home page: Small hotels by the Mediterranean, chosen by hand, with a booking bar over a coastal photo"></a>
         <div class="shots">
           <a href="https://ksiva.github.io/tidewell-concept/hotels/" rel="noopener"><img loading="lazy" width="640" height="400" src="../media/web-tidewell-hotels.jpg" alt="Tidewell hotel list with region and mood filters"><span>Hotels</span></a>
           <a href="https://ksiva.github.io/tidewell-concept/hotels/casa-ombrella/" rel="noopener"><img loading="lazy" width="640" height="400" src="../media/web-tidewell-casa.jpg" alt="Casa Ombrella hotel page with rooms and photos"><span>Casa Ombrella</span></a>
           <a href="https://ksiva.github.io/tidewell-concept/brand/" rel="noopener"><img loading="lazy" width="640" height="400" src="../media/web-tidewell-brand.jpg" alt="Tidewell brand book: A sunlit, unhurried system"><span>Brand book</span></a>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Concept project</span><span>Brand + website</span><span>Astro · GSAP</span></div>
-          <h3>Tidewell: small hotels by the Mediterranean</h3>
+        </div></div><div class="text"><div class="tags"><span>Concept project</span><span>Brand + website</span><span>Astro · GSAP</span></div>
+          <h2 id="t-tidewell">Tidewell: small hotels by the Mediterranean</h2>
           <p>A boutique-hotel brand and booking site I designed and built from scratch: home page, a filterable collection of eight hotels, a page for each hotel with rooms and rates, journal stories, an offer page, a brand book (logo, type, colour, voice) and a campaign kit with an email template and social and display ads. Scroll-driven motion with GSAP, static pages built with Astro and hosted on GitHub Pages.</p>
           <p class="src">Concept project: Tidewell is a fictional brand; hotels, prices and copy are invented. Photos: Unsplash. Fonts: Bodoni Moda and Hanken Grotesk (SIL OFL).</p>
-          <div class="visit"><a href="https://ksiva.github.io/tidewell-concept/" rel="noopener">Open the site</a><a href="https://ksiva.github.io/tidewell-concept/brand/" rel="noopener">Brand book</a></div>
-        </div>
-      </article>
-
-      <article class="card wide" id="stillhaus">
-        <a class="site" href="https://ksiva.github.io/stillhaus-concept/" rel="noopener"><img loading="lazy" width="1280" height="800" src="../media/web-stillhaus-home.jpg" alt="Stillhaus home page: Quiet houses for the cold months, in wide heavy type on dark pine green"></a>
+          <div class="visit"><a href="https://ksiva.github.io/tidewell-concept/" rel="noopener">Open the site</a><a href="https://ksiva.github.io/tidewell-concept/brand/" rel="noopener">Brand book</a></div></div><a class="next" href="#stillhaus">Next: <b>Stillhaus</b></a></dialog></article></div><div class="row"><article class="work" id="stillhaus" style="--r:1.6000"><button class="frame" type="button" aria-haspopup="dialog" aria-label="Look at: Stillhaus: quiet houses in the Alps and the North"><img src="../media/web-stillhaus-home.jpg" alt="" loading="lazy" decoding="async"></button><div class="cap"><h3><b>Stillhaus</b> Quiet houses in the Alps and the North</h3><p>Concept project</p><a class="go" href="https://ksiva.github.io/stillhaus-concept/" rel="noopener">Open the site<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div><dialog class="theatre" aria-labelledby="t-stillhaus"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:1.6000"><a class="site" href="https://ksiva.github.io/stillhaus-concept/" rel="noopener"><img loading="lazy" width="1280" height="800" src="../media/web-stillhaus-home.jpg" alt="Stillhaus home page: Quiet houses for the cold months, in wide heavy type on dark pine green"></a>
         <div class="shots">
           <a href="https://ksiva.github.io/stillhaus-concept/houses/haus-laerche/" rel="noopener"><img loading="lazy" width="640" height="400" src="../media/web-stillhaus-laerche.jpg" alt="Haus Lärche house page with a mountain hut photo"><span>Haus Lärche</span></a>
           <a href="https://ksiva.github.io/stillhaus-concept/offers/the-still-week/" rel="noopener"><img loading="lazy" width="640" height="400" src="../media/web-stillhaus-week.jpg" alt="The Still Week offer page: a snowy cabin at night"><span>The Still Week</span></a>
           <a href="https://ksiva.github.io/stillhaus-concept/brand/" rel="noopener"><img loading="lazy" width="640" height="400" src="../media/web-stillhaus-brand.jpg" alt="Stillhaus brand book: Loud type, quiet places"><span>Brand book</span></a>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Concept project</span><span>Brand + website</span><span>Astro · GSAP</span></div>
-          <h3>Stillhaus: quiet houses in the Alps and the North</h3>
+        </div></div><div class="text"><div class="tags"><span>Concept project</span><span>Brand + website</span><span>Astro · GSAP</span></div>
+          <h2 id="t-stillhaus">Stillhaus: quiet houses in the Alps and the North</h2>
           <p>A sister brand to Tidewell with the opposite mood: wide, heavy type against a soft reading serif, pine and ember colours. Home page with a scroll-opened window, a house index filterable by ritual (sauna, lake, fire, northern lights), seven house pages, journal stories, a winter offer, a brand book and a campaign kit with an email template and ads. Built with Astro and GSAP, hosted on GitHub Pages.</p>
           <p class="src">Concept project: Stillhaus is a fictional brand; houses, prices and copy are invented. Photos: Unsplash. Fonts: Archivo and Newsreader (SIL OFL).</p>
-          <div class="visit"><a href="https://ksiva.github.io/stillhaus-concept/" rel="noopener">Open the site</a><a href="https://ksiva.github.io/stillhaus-concept/brand/" rel="noopener">Brand book</a></div>
-        </div>
-      </article>
-
-      <article class="card half" id="vesper-row">
-        <a class="site" href="https://ksiva.github.io/spec-sites/vesper-row/" rel="noopener"><img loading="lazy" width="1280" height="800" src="../media/web-vesper-row.jpg" alt="Vesper Row home page: a list of commercial titles over a full-screen film"></a>
-        <div class="body">
-          <div class="tags"><span>Concept project</span><span>Production company</span><span>Astro · GSAP · WebGL</span></div>
-          <h3>Vesper Row: production company site</h3>
+          <div class="visit"><a href="https://ksiva.github.io/stillhaus-concept/" rel="noopener">Open the site</a><a href="https://ksiva.github.io/stillhaus-concept/brand/" rel="noopener">Brand book</a></div></div><a class="next" href="#vesper-row">Next: <b>Vesper Row</b></a></dialog></article>
+<article class="work" id="vesper-row" style="--r:1.6000"><button class="frame" type="button" aria-haspopup="dialog" aria-label="Look at: Vesper Row: production company site"><img src="../media/web-vesper-row.jpg" alt="" loading="lazy" decoding="async"></button><div class="cap"><h3><b>Vesper Row</b> Production company site</h3><p>Concept project</p><a class="go" href="https://ksiva.github.io/spec-sites/vesper-row/" rel="noopener">Open the site<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div><dialog class="theatre" aria-labelledby="t-vesper-row"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:1.6000"><a class="site" href="https://ksiva.github.io/spec-sites/vesper-row/" rel="noopener"><img loading="lazy" width="1280" height="800" src="../media/web-vesper-row.jpg" alt="Vesper Row home page: a list of commercial titles over a full-screen film"></a></div><div class="text"><div class="tags"><span>Concept project</span><span>Production company</span><span>Astro · GSAP · WebGL</span></div>
+          <h2 id="t-vesper-row">Vesper Row: production company site</h2>
           <p>A site for a commercials production company: a full-screen WebGL reel that dissolves from film to film on its own or as you hover the titles, a work index, a director roster with a page per director, news and studio pages, with smooth scrolling. Built with Astro, GSAP and Lenis.</p>
           <p class="src">Concept project: Vesper Row, its directors and clients are fictional. Footage: Pexels.</p>
-          <div class="visit"><a href="https://ksiva.github.io/spec-sites/vesper-row/" rel="noopener">Open the site</a></div>
-        </div>
-      </article>
-
-      <article class="card half" id="mira-castellane">
-        <a class="site" href="https://ksiva.github.io/spec-sites/mira-castellane/" rel="noopener"><img loading="lazy" width="1280" height="800" src="../media/web-mira.jpg" alt="Mira Castellane home page: the director's name over a widescreen showreel of a breaking wave"></a>
-        <div class="body">
-          <div class="tags"><span>Concept project</span><span>Director portfolio</span><span>Astro · GSAP · Lenis</span></div>
-          <h3>Mira Castellane: commercial director portfolio</h3>
+          <div class="visit"><a href="https://ksiva.github.io/spec-sites/vesper-row/" rel="noopener">Open the site</a></div></div><a class="next" href="#mira-castellane">Next: <b>Mira Castellane</b></a></dialog></article></div><div class="row"><article class="work" id="mira-castellane" style="--r:1.6000"><button class="frame" type="button" aria-haspopup="dialog" aria-label="Look at: Mira Castellane: commercial director portfolio"><img src="../media/web-mira.jpg" alt="" loading="lazy" decoding="async"></button><div class="cap"><h3><b>Mira Castellane</b> Commercial director portfolio</h3><p>Concept project</p><a class="go" href="https://ksiva.github.io/spec-sites/mira-castellane/" rel="noopener">Open the site<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div><dialog class="theatre" aria-labelledby="t-mira-castellane"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:1.6000"><a class="site" href="https://ksiva.github.io/spec-sites/mira-castellane/" rel="noopener"><img loading="lazy" width="1280" height="800" src="../media/web-mira.jpg" alt="Mira Castellane home page: the director's name over a widescreen showreel of a breaking wave"></a></div><div class="text"><div class="tags"><span>Concept project</span><span>Director portfolio</span><span>Astro · GSAP · Lenis</span></div>
+          <h2 id="t-mira-castellane">Mira Castellane: commercial director portfolio</h2>
           <p>A one-person director site styled like a film: a widescreen showreel with a running timecode, seven selected films in a pinned sideways gallery where the film nearest the centre plays, a page per film, an about page, notes and end credits. Built with Astro, GSAP and Lenis.</p>
           <p class="src">Concept project: Mira Castellane, her clients and crew are fictional. Footage: Pexels.</p>
-          <div class="visit"><a href="https://ksiva.github.io/spec-sites/mira-castellane/" rel="noopener">Open the site</a><a href="https://ksiva.github.io/spec-sites/" rel="noopener">Both sites</a></div>
-        </div>
-      </article>
-
-      <article class="card wide" id="blade-configurator">
-        <div class="body">
-          <div class="tags"><span>WebGL</span><span>Product configurator</span></div>
-          <h3>Table-tennis blade configurator</h3>
+          <div class="visit"><a href="https://ksiva.github.io/spec-sites/mira-castellane/" rel="noopener">Open the site</a><a href="https://ksiva.github.io/spec-sites/" rel="noopener">Both sites</a></div></div><a class="next" href="#blade-configurator">Next: <b>Table-tennis blade</b></a></dialog></article>
+<article class="work" id="blade-configurator" style="--r:1.0000"><button class="frame" type="button" aria-haspopup="dialog" aria-label="Look at: Table-tennis blade configurator"><img src="../media/previews/blade-configurator.jpg" alt="" loading="lazy" decoding="async"></button><div class="cap"><h3><b>Table-tennis blade</b> Product configurator</h3><p>WebGL</p><a class="go" href="https://ksiva.github.io/blade-configurator-demo/" rel="noopener">Open the demo<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div><dialog class="theatre" aria-labelledby="t-blade-configurator"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:1.0000"><a class="site" href="https://ksiva.github.io/blade-configurator-demo/" rel="noopener"><img loading="lazy" src="../media/previews/blade-configurator.jpg" alt="The blade in the browser demo"></a></div><div class="text"><div class="tags"><span>WebGL</span><span>Product configurator</span></div>
+          <h2 id="t-blade-configurator">Table-tennis blade configurator</h2>
           <p>A three.js browser demo built from a client's CAD file for a contest brief: switch between two handle designs, drag to rotate, zoom, and jump between five preset views.</p>
-          <p><a href="https://ksiva.github.io/blade-configurator-demo/" rel="noopener">Open the demo</a></p>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <section id="ui-design">
-    <h2>UI design</h2>
-    <div class="grid">
-
-      <article class="card wide" id="figma-specs">
-        <a class="site" href="../ui-design/"><img loading="lazy" width="1280" height="800" src="../media/ui-kitebook-wide.jpg" alt="Kitebook SaaS app cover: the dashboard on desktop and tablet with the clients list on mobile"></a>
+          <p><a href="https://ksiva.github.io/blade-configurator-demo/" rel="noopener">Open the demo</a></p></div><a class="next" href="#figma-specs">Next: <b>Three products</b></a></dialog></article></div></section><section class="part" aria-labelledby="ui-design"><h2 class="d" id="ui-design">UI design</h2><div class="row"><article class="work" id="figma-specs" style="--r:1.6000"><button class="frame" type="button" aria-haspopup="dialog" aria-label="Look at: Three products designed in Figma"><img src="../media/ui-kitebook-wide.jpg" alt="" loading="lazy" decoding="async"></button><div class="cap"><h3><b>Three products</b> Designed in Figma</h3><p>Spec projects</p></div><dialog class="theatre" aria-labelledby="t-figma-specs"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:1.6000"><a class="site" href="../ui-design/"><img loading="lazy" width="1280" height="800" src="../media/ui-kitebook-wide.jpg" alt="Kitebook SaaS app cover: the dashboard on desktop and tablet with the clients list on mobile"></a>
         <div class="shots">
           <a href="../ui-design/#kantel"><img loading="lazy" width="640" height="400" src="../media/ui-kantel.jpg" alt="Kantel POS: web dashboard, iPad table plan and iPhone order screen"><span>Kantel POS</span></a>
           <a href="../ui-design/#corvaine"><img loading="lazy" width="640" height="400" src="../media/ui-corvaine.jpg" alt="Corvaine sofa product page on desktop and mobile"><span>Corvaine product page</span></a>
           <a href="../ui-design/#kitebook"><img loading="lazy" width="640" height="400" src="../media/ui-kitebook-sg.jpg" alt="Kitebook style guide with logo and colour variables"><span>Kitebook style guide</span></a>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Spec projects</span><span>Figma</span><span>Web · iOS · mobile</span></div>
-          <h3>Three products designed in Figma</h3>
+        </div></div><div class="text"><div class="tags"><span>Spec projects</span><span>Figma</span><span>Web · iOS · mobile</span></div>
+          <h2 id="t-figma-specs">Three products designed in Figma</h2>
           <p>Kitebook, a SaaS app for invoicing and clients, designed at desktop, tablet and mobile widths. Kantel, a point-of-sale app for iPhone and iPad with a web dashboard for the owner. Corvaine, a sofa product page polished from a rough concept. Each Figma file has the screens, a design system with variables and components, a clickable prototype or handoff notes, and is open to view without signing in.</p>
           <p class="src">Spec projects: all three brands and their data are fictional. Product photos in Kantel and Corvaine are AI-generated on my own machine.</p>
-          <div class="visit"><a href="../ui-design/">See all three</a><a href="https://www.figma.com/design/GBEHa5L0NG1fjtaVk6VN41" rel="noopener">Kitebook in Figma</a><a href="https://www.figma.com/design/KioWlLYyF3MftVcxJevm6c" rel="noopener">Kantel in Figma</a><a href="https://www.figma.com/design/nrOf48025qxc24lgayOFjn" rel="noopener">Corvaine in Figma</a></div>
-        </div>
-      </article>
-
-      <article class="card wide" id="b2b-kit">
-        <a class="site" href="../b2b-kit/"><img loading="lazy" width="1280" height="800" src="../media/b2b-halcyra-dashboard.jpg" alt="Halcyra unit dashboard: occupied beds, planned discharges, nurses on shift, an admissions chart and a discharge queue"></a>
+          <div class="visit"><a href="../ui-design/">See all three</a><a href="https://www.figma.com/design/GBEHa5L0NG1fjtaVk6VN41" rel="noopener">Kitebook in Figma</a><a href="https://www.figma.com/design/KioWlLYyF3MftVcxJevm6c" rel="noopener">Kantel in Figma</a><a href="https://www.figma.com/design/nrOf48025qxc24lgayOFjn" rel="noopener">Corvaine in Figma</a></div></div><a class="next" href="#b2b-kit">Next: <b>One design system</b></a></dialog></article>
+<article class="work" id="b2b-kit" style="--r:1.6000"><button class="frame" type="button" aria-haspopup="dialog" aria-label="Look at: One design system, two B2B brands"><img src="../media/b2b-halcyra-dashboard.jpg" alt="" loading="lazy" decoding="async"></button><div class="cap"><h3><b>One design system</b> Two B2B brands</h3><p>Concept project</p></div><dialog class="theatre" aria-labelledby="t-b2b-kit"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:1.6000"><a class="site" href="../b2b-kit/"><img loading="lazy" width="1280" height="800" src="../media/b2b-halcyra-dashboard.jpg" alt="Halcyra unit dashboard: occupied beds, planned discharges, nurses on shift, an admissions chart and a discharge queue"></a>
         <div class="shots">
           <a href="../b2b-kit/"><img loading="lazy" width="640" height="400" src="../media/b2b-tolvane-dashboard.jpg" alt="The same dashboard re-skinned as Tolvane, a dark freight dock board"><span>Tolvane dashboard</span></a>
           <a href="../b2b-kit/"><img loading="lazy" width="640" height="400" src="../media/b2b-deck.jpg" alt="Halcyra sales deck cover: Clinical data that reads like a story"><span>Sales deck</span></a>
           <a href="../b2b-kit/"><img loading="lazy" width="640" height="400" src="../media/b2b-ads.jpg" alt="Tolvane ad: Late load? Know before the call."><span>Ad set</span></a>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Concept project</span><span>Brand + design system</span><span>React · Tailwind · shadcn/ui</span></div>
-          <h3>One design system, two B2B brands</h3>
+        </div></div><div class="text"><div class="tags"><span>Concept project</span><span>Brand + design system</span><span>React · Tailwind · shadcn/ui</span></div>
+          <h2 id="t-b2b-kit">One design system, two B2B brands</h2>
           <p>A B2B kit built from one set of design tokens: a product dashboard, a one-page product sheet, a sales deck, an ad set in four sizes, a component library and a landing page. Swapping one token file turns Halcyra, a health-data company, into Tolvane, a freight-software company, with no component code changed. Token names match the Figma variables, and every text pair is checked for contrast on each build.</p>
           <p class="src">Concept project: Halcyra and Tolvane are fictional companies; names, numbers and screens are illustrative. Fonts: Instrument Serif, Archivo and Geist (SIL OFL).</p>
-          <div class="visit"><a href="../b2b-kit/">Open the kit</a></div>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <section id="packaging">
-    <h2>Packaging &amp; product concepts</h2>
-    <div class="grid">
-
-      <article class="card wide" id="eco-pack">
-        <a class="site" href="https://ksiva.github.io/eco-pack-concepts/" rel="noopener"><img loading="lazy" width="1280" height="800" src="../media/eco-one-sheet.jpg" alt="Render of the ONE-SHEET ring box: a kraft paper box with a gold ring, folded from the flat die-cut sheets lying beside it"></a>
+          <div class="visit"><a href="../b2b-kit/">Open the kit</a></div></div><a class="next" href="#eco-pack">Next: <b>Three jewellery boxes</b></a></dialog></article></div></section>
+<div class="trio"><section class="part" aria-labelledby="packaging"><h2 class="d" id="packaging">Packaging</h2><div class="row"><article class="work" id="eco-pack" style="--r:1.6000"><button class="frame" type="button" aria-haspopup="dialog" aria-label="Look at: Three jewellery boxes that drop a material by design"><img src="../media/eco-one-sheet.jpg" alt="" loading="lazy" decoding="async"></button><div class="cap"><h3><b>Three jewellery boxes</b> That drop a material by design</h3><p>Concept project</p></div><dialog class="theatre" aria-labelledby="t-eco-pack"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:1.6000"><a class="site" href="https://ksiva.github.io/eco-pack-concepts/" rel="noopener"><img loading="lazy" width="1280" height="800" src="../media/eco-one-sheet.jpg" alt="Render of the ONE-SHEET ring box: a kraft paper box with a gold ring, folded from the flat die-cut sheets lying beside it"></a>
         <div class="shots">
           <a href="https://ksiva.github.io/eco-pack-concepts/#a" rel="noopener"><img loading="lazy" width="640" height="400" src="../media/eco-sheet-a.jpg" alt="Concept sheet A: ONE-SHEET ring box with a section and the fold sequence"><span>A · One-sheet</span></a>
           <a href="https://ksiva.github.io/eco-pack-concepts/#b" rel="noopener"><img loading="lazy" width="640" height="400" src="../media/eco-sheet-b.jpg" alt="Concept sheet B: PULP SHELL moulded-fibre case, open and closed"><span>B · Pulp shell</span></a>
           <a href="https://ksiva.github.io/eco-pack-concepts/#c" rel="noopener"><img loading="lazy" width="640" height="400" src="../media/eco-sheet-c.jpg" alt="Concept sheet C: SECOND LIFE box whose sleeve refolds into an earring stand"><span>C · Second life</span></a>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Concept project</span><span>Sustainable packaging</span><span>Blender · concept sheets</span></div>
-          <h3>Three jewellery boxes that drop a material by design</h3>
+        </div></div><div class="text"><div class="tags"><span>Concept project</span><span>Sustainable packaging</span><span>Blender · concept sheets</span></div>
+          <h2 id="t-eco-pack">Three jewellery boxes that drop a material by design</h2>
           <p>Each concept removes a material through its structure instead of swapping in a greener one. ONE-SHEET is a ring box folded from a single die-cut sheet, with no glue, magnet or foam. PULP SHELL is a one-piece moulded-fibre case with a living hinge and a click closure. SECOND LIFE has a sleeve that refolds into an earring stand. I modelled the boxes in Blender to check they fold and fit, then made a concept sheet for each with callouts and a list of what it removes.</p>
           <p class="src">Concept project: original concepts, not production drawings. Material and certification notes are intended choices, not claims. Brand names appear on the page only as market references.</p>
-          <div class="visit"><a href="https://ksiva.github.io/eco-pack-concepts/" rel="noopener">See the concepts</a></div>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <section id="illustration">
-    <h2>Illustration</h2>
-    <div class="grid">
-
-      <article class="card wide" id="field-guide">
-        <a class="site" href="../illustration/"><img loading="lazy" width="1280" height="800" src="../media/ill-board.jpg" alt="The Olive Tree field-guide plate beside the Noah and the Dove story card, with the card also shown at 120 pixels wide"></a>
+          <div class="visit"><a href="https://ksiva.github.io/eco-pack-concepts/" rel="noopener">See the concepts</a></div></div><a class="next" href="#field-guide">Next: <b>A tree that grows</b></a></dialog></article></div></section><section class="part" aria-labelledby="illustration"><h2 class="d" id="illustration">Illustration</h2><div class="row"><article class="work" id="field-guide" style="--r:1.6000"><button class="frame" type="button" aria-haspopup="dialog" aria-label="Look at: A tree that grows, and a story card that reads small"><img src="../media/ill-board.jpg" alt="" loading="lazy" decoding="async"></button><div class="cap"><h3><b>A tree that grows</b> And a story card that reads small</h3><p>Spec work</p></div><dialog class="theatre" aria-labelledby="t-field-guide"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:1.6000"><a class="site" href="../illustration/"><img loading="lazy" width="1280" height="800" src="../media/ill-board.jpg" alt="The Olive Tree field-guide plate beside the Noah and the Dove story card, with the card also shown at 120 pixels wide"></a>
         <div class="shots">
           <a href="../illustration/"><img loading="lazy" width="640" height="400" src="../media/ill-plate.jpg" alt="Field-guide plate: an olive tree as a sapling and as a mature tree, with leaf, fruit and flower studies"><span>Field-guide plate</span></a>
           <a href="../illustration/"><img loading="lazy" width="640" height="400" src="../media/ill-assets.jpg" alt="The sapling and the mature olive tree as separate assets on white"><span>App assets</span></a>
           <a href="../illustration/"><img loading="lazy" width="640" height="400" src="../media/ill-noah.jpg" alt="Detail of the story card: a dove with an olive sprig above two giraffes in the ark under a rainbow"><span>Story card</span></a>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Spec work</span><span>Children's apps and books</span><span>Flat vector</span></div>
-          <h3>A tree that grows, and a story card that reads small</h3>
+        </div></div><div class="text"><div class="tags"><span>Spec work</span><span>Children's apps and books</span><span>Flat vector</span></div>
+          <h2 id="t-field-guide">A tree that grows, and a story card that reads small</h2>
           <p>Two pieces in a warm field-guide style. An olive tree drawn at two ages on the same skeleton (the same lean, fork and knot), with leaf, fruit and flower studies underneath. A story card, Noah and the Dove, built so the ark, the dove and the title still read at 120 px wide. Every shape sits on its own named layer, so colours, poses and sizes can change without redrawing.</p>
           <p class="src">Spec work made for this portfolio. Story and species are public-domain subjects.</p>
-          <div class="visit"><a href="../illustration/">See both pieces</a></div>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <section id="documents">
-    <h2>Documents</h2>
-    <div class="grid">
-
-      <article class="card wide" id="scan-form">
-        <a class="site" href="../scan-form/"><img loading="lazy" width="2400" height="1085" style="aspect-ratio:2400/1085" src="../scan-form/compare.jpg" alt="Three panels: a scanned 1937 tax form, the raw OCR text full of errors, and the rebuilt Word form with tables and yellow-marked readings"></a>
-        <div class="body">
-          <div class="tags"><span>Spec sample</span><span>Scan to Word</span><span>Fillable form</span></div>
-          <h3>Scanned form rebuilt as a fillable Word document</h3>
+          <div class="visit"><a href="../illustration/">See both pieces</a></div></div><a class="next" href="#scan-form">Next: <b>Scanned form</b></a></dialog></article></div></section><section class="part" aria-labelledby="documents"><h2 class="d" id="documents">Documents</h2><div class="row"><article class="work" id="scan-form" style="--r:1.6000"><button class="frame" type="button" aria-haspopup="dialog" aria-label="Look at: Scanned form rebuilt as a fillable Word document"><img src="../scan-form/compare.jpg" alt="" loading="lazy" decoding="async"></button><div class="cap"><h3><b>Scanned form</b> Rebuilt as a fillable Word document</h3><p>Spec sample</p></div><dialog class="theatre" aria-labelledby="t-scan-form"><button class="close" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Close</span></button><div class="screen" style="--r:1.6000"><a class="site" href="../scan-form/"><img loading="lazy" width="2400" height="1085" style="aspect-ratio:2400/1085" src="../scan-form/compare.jpg" alt="Three panels: a scanned 1937 tax form, the raw OCR text full of errors, and the rebuilt Word form with tables and yellow-marked readings"></a></div><div class="text"><div class="tags"><span>Spec sample</span><span>Scan to Word</span><span>Fillable form</span></div>
+          <h2 id="t-scan-form">Scanned form rebuilt as a fillable Word document</h2>
           <p>A tinted, folded page with handwriting, rebuilt in Word with real tables and 49 fields you can type into. Plain OCR loses the amounts and the table, so every line is checked by hand, and the readings I'm unsure of are marked in yellow for review.</p>
           <p class="src">Source: Form 1040A, 1937, a public-domain scan from Wikimedia Commons.</p>
-          <div class="visit"><a href="../scan-form/">Open the sample and the Word file</a></div>
-        </div>
-      </article>
-
-    </div>
-  </section>
+          <div class="visit"><a href="../scan-form/">Open the sample and the Word file</a></div></div><a class="next" href="#ball-screw">Next: <b>How a ball screw works</b></a></dialog></article></div></section></div>
+<section class="end" aria-labelledby="start"><h2 class="d" id="start">Start a project.</h2><p>Send the brief and a few references. I reply with questions, a plan and a fixed quote.</p><p class="links"><a class="start" href="../#reserve">Start a project</a><a href="https://www.upwork.com/freelancers/~0172fdaac5d9d98a5d" rel="noopener">Upwork profile</a><a href="https://contra.com/s_k_db1p7xtq" rel="noopener">Contra profile</a></p></section>
 </main>
+<footer>Spec samples made for real briefs. All stock is licensed or public domain, as noted under each piece.</footer>
+<div class="strip" role="group" aria-label="Timeline of all work"><button class="roll" type="button" aria-label="Pause the previews"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="p1" d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z" fill="currentColor"/><path class="p2" d="M4 2.6v10.8L13 8z" fill="currentColor"/></svg></button><div class="view" aria-hidden="true"><div class="track"><div class="reel"><a href="#films-3d" tabindex="-1">3D films</a><div><a class="clip" href="#ball-screw" tabindex="-1" style="--x:0;--w:150" data-name="How a ball screw works" data-len="0:25"></a><a class="clip" href="#armoured-vehicle" tabindex="-1" style="--x:150;--w:150" data-name="One machine, 6,000 parts" data-len="0:24"></a><a class="clip" href="#apples-brown" tabindex="-1" style="--x:300;--w:252" data-name="Why does a cut apple turn brown?" data-len="0:48"></a><a class="clip" href="#rivo" tabindex="-1" style="--x:552;--w:300" data-name="Rivo" data-len="0:50"></a><a class="clip" href="#murmuration" tabindex="-1" style="--x:852;--w:300" data-name="Murmuration" data-len="0:51"></a><a class="clip" href="#reel-3d-worlds" tabindex="-1" style="--x:1152;--w:300" data-name="3D worlds and materials" data-len="0:54"></a><a class="clip" href="#twelve-tools" tabindex="-1" style="--x:1452;--w:208" data-name="12 free tools, one small studio" data-len="0:31"></a><a class="clip" href="#mast" tabindex="-1" style="--x:1660;--w:150" data-name="Telescopic mast" data-len="0:20"></a><a class="clip" href="#robotics-lab" tabindex="-1" style="--x:1810;--w:128" data-name="STEM robotics lab" data-len=""></a></div></div><div class="reel"><a href="#motion" tabindex="-1">Motion design</a><div><a class="clip" href="#reel-product-ui" tabindex="-1" style="--x:1938;--w:300" data-name="Product and app UI" data-len="1:04"></a><a class="clip" href="#showreel" tabindex="-1" style="--x:2238;--w:150" data-name="Showreel" data-len="0:32"></a><a class="clip" href="#reel-brand-logo" tabindex="-1" style="--x:2388;--w:300" data-name="Brand and logo idents" data-len="0:45"></a><a class="clip" href="#reel-kinetic-type" tabindex="-1" style="--x:2688;--w:150" data-name="Kinetic typography" data-len="0:38"></a><a class="clip" href="#mascot" tabindex="-1" style="--x:2838;--w:150" data-name="The balloon" data-len="0:14"></a><a class="clip" href="#led-truck" tabindex="-1" style="--x:2988;--w:128" data-name="LED truck ad" data-len=""></a></div></div><div class="reel"><a href="#editing" tabindex="-1">Documentary &amp; editing</a><div><a class="clip" href="#mars-landing" tabindex="-1" style="--x:3116;--w:600" data-name="Seven Minutes of Terror" data-len="4:14"></a><a class="clip" href="#ada-blackjack" tabindex="-1" style="--x:3716;--w:336" data-name="She was hired to sew" data-len="1:45"></a><a class="clip" href="#greenland-map" tabindex="-1" style="--x:4052;--w:252" data-name="Why Greenland looks as big as Africa on a map" data-len="0:55"></a><a class="clip" href="#bridge-regrade" tabindex="-1" style="--x:4304;--w:300" data-name="The bridge" data-len="0:57"></a><a class="clip" href="#card-wasnt-there" tabindex="-1" style="--x:4604;--w:450" data-name="A card that wasn&#x27;t there" data-len="2:58"></a><a class="clip" href="#amalfi" tabindex="-1" style="--x:5054;--w:150" data-name="Amalfi Coast" data-len="0:34"></a></div></div><div class="reel"><a href="#short-videos" tabindex="-1">Short videos &amp; social posts</a><div><a class="clip" href="#wallet-short" tabindex="-1" style="--x:5204;--w:252" data-name="Hardware wallet review" data-len="0:36"></a><a class="clip" href="#pizza-stretch" tabindex="-1" style="--x:5456;--w:168" data-name="The Stretch" data-len="0:24"></a><a class="clip" href="#real-estate" tabindex="-1" style="--x:5624;--w:168" data-name="Sea-facing villa on ECR, Chennai" data-len="0:32"></a><a class="clip" href="#d7-reel" tabindex="-1" style="--x:5792;--w:252" data-name="Portugal&#x27;s D7 visa in 4 steps" data-len="0:57"></a><a class="clip" href="#fizzlo" tabindex="-1" style="--x:6044;--w:168" data-name="Fizzlo" data-len="0:15"></a><a class="clip" href="#card-wasnt-there-short" tabindex="-1" style="--x:6212;--w:252" data-name="&quot;You&#x27;ve got a terrible bug&quot;" data-len="0:34"></a><a class="clip" href="#shortform" tabindex="-1" style="--x:6464;--w:252" data-name="Five short-form edits" data-len=""></a><a class="clip" href="#book-carousel" tabindex="-1" style="--x:6716;--w:420" data-name="The forgetting curve" data-len=""></a><a class="clip" href="#fashion" tabindex="-1" style="--x:7136;--w:252" data-name="One studio shoot" data-len=""></a><a class="clip" href="#listing-thumbnail" tabindex="-1" style="--x:7388;--w:128" data-name="Thumbnail for the same listing" data-len=""></a><a class="clip" href="#podcast-thumbnail" tabindex="-1" style="--x:7516;--w:128" data-name="NASA podcast episode" data-len=""></a></div></div><div class="reel"><a href="#websites" tabindex="-1">Websites</a><div><a class="clip" href="#tidewell" tabindex="-1" style="--x:7644;--w:128" data-name="Tidewell" data-len=""></a><a class="clip" href="#stillhaus" tabindex="-1" style="--x:7772;--w:128" data-name="Stillhaus" data-len=""></a><a class="clip" href="#vesper-row" tabindex="-1" style="--x:7900;--w:128" data-name="Vesper Row" data-len=""></a><a class="clip" href="#mira-castellane" tabindex="-1" style="--x:8028;--w:128" data-name="Mira Castellane" data-len=""></a><a class="clip" href="#blade-configurator" tabindex="-1" style="--x:8156;--w:128" data-name="Table-tennis blade" data-len=""></a></div></div><div class="reel"><a href="#ui-design" tabindex="-1">UI design</a><div><a class="clip" href="#figma-specs" tabindex="-1" style="--x:8284;--w:128" data-name="Three products" data-len=""></a><a class="clip" href="#b2b-kit" tabindex="-1" style="--x:8412;--w:128" data-name="One design system" data-len=""></a></div></div><div class="reel"><a href="#packaging" tabindex="-1">Packaging</a><div><a class="clip" href="#eco-pack" tabindex="-1" style="--x:8540;--w:128" data-name="Three jewellery boxes" data-len=""></a></div></div><div class="reel"><a href="#illustration" tabindex="-1">Illustration</a><div><a class="clip" href="#field-guide" tabindex="-1" style="--x:8668;--w:128" data-name="A tree that grows" data-len=""></a></div></div><div class="reel"><a href="#documents" tabindex="-1">Documents</a><div><a class="clip" href="#scan-form" tabindex="-1" style="--x:8796;--w:128" data-name="Scanned form" data-len=""></a></div></div></div></div><div class="head" aria-hidden="true"><span class="flag"></span></div></div>
+<script>
+// The page as an editing timeline: scrolling moves the playhead, and the film under it plays. Without this script the page is still complete.
+(() => {
+  const root = document.documentElement, one = (s, e = document) => e.querySelector(s), all = (s, e = document) => [...e.querySelectorAll(s)];
+  root.classList.add("js");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)"), strip = one(".strip"), view = one(".view"), track = one(".track"), head = one(".head"), flag = one(".flag"), button = one(".roll");
+  const empty = (v) => { const src = v.getAttribute("src"); if (src) { v.dataset.src = src; v.removeAttribute("src"); v.load(); } }; // a film without address holds no memory and no connection
+  const works = all(".work").map((el) => {
+    all("video", el).forEach(empty); // some browsers load every film at once, whatever preload="none" says
+    const video = one(".frame video", el), tall = video?.dataset.tall && matchMedia("(max-aspect-ratio: 4/5)").matches;
+    return { el, id: el.id, frame: one(".frame", el), video, src: tall ? video.dataset.tall : video?.dataset.src, film: one("dialog", el), clip: one(`.clip[href="#${el.id}"]`) };
+  });
+  let H = 1, max = 1, width = 1, long = 1, at = 0, flagWide = 0, now = null, seen = false, under = null, byKey = false, playing = null, moving = null, shown = null, held = null, wait = 0, tick = 0, recent = [];
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-<footer>
-  <div class="wrap">
-    Spec samples made for real briefs. All stock is licensed or public domain, as noted under each piece.
-  </div>
-</footer>
+  /* ---- where every piece stands, on the page (y0 to y1) and on the strip (x, w). Pieces beside each other share the height of their row. */
+  function measure() {
+    H = innerHeight - strip.offsetHeight; max = Math.max(1, root.scrollHeight - innerHeight); width = view.clientWidth; long = track.offsetWidth; flagWide = flag.offsetWidth;
+    const lines = [];
+    for (const w of works) {
+      const r = w.frame.getBoundingClientRect(); w.top = r.top + scrollY; w.bottom = r.bottom + scrollY; w.x = w.clip.offsetLeft; w.w = w.clip.offsetWidth;
+      const l = lines.at(-1);
+      if (l && Math.abs(l.top - w.top) < 30) { l.works.push(w); l.bottom = Math.max(l.bottom, w.bottom); } else lines.push({ top: w.top, bottom: w.bottom, works: [w] });
+    }
+    lines.forEach((l, i) => {
+      const next = lines[i + 1], k = l.works.length; l.low = next ? Math.min(l.bottom, next.top) : l.bottom;
+      l.start = i ? lines[i - 1].end : 0; l.end = next ? (l.low + next.top) / 2 : max + H + 1;
+      const a = Math.max(l.start, l.top - 90), part = (Math.min(l.end, l.low + 90) - a) / k;
+      l.works.forEach((w, j) => { w.line = l; w.y0 = j ? a + part * j : l.start; w.y1 = j < k - 1 ? a + part * (j + 1) : l.end; });
+    });
+  }
+  // the reading line stands in the middle of the window; on the first and the last screen it moves out to the edge, so the first and the last piece get their turn too
+  const edge = () => Math.min(H, max / 2);
+  const toLine = (s) => s + H / 2 + (H / 2) * (Math.max(0, (s - max) / edge() + 1) - Math.max(0, 1 - s / edge()));
+  const toScroll = (y) => { const e = edge(), k = 1 + H / 2 / e; return y < e * k ? y / k : y > max - e + H / 2 ? max - e + (y - (max - e + H / 2)) / k : y - H / 2; };
+  const spot = (w) => clamp((w.top + w.bottom - H) / 2, w.y0 ? toScroll(w.y0) + 2 : 0, toScroll(w.y1) - 2);
+
+  function update() {
+    tick = 0;
+    if (held && Math.abs(scrollY - spot(held)) > 1.5) scrollTo({ top: spot(held), behavior: "instant" }); // behind an opened piece the page waits at that piece
+    const s = clamp(scrollY, 0, max), y = toLine(s), w = works.find((v) => y < v.y1) || works.at(-1);
+    at = w.x + clamp((y - w.y0) / (w.y1 - w.y0), 0, 1) * w.w;
+    // as in an editing app: the playhead runs to the middle, then the strip slides under it, and at the end the playhead runs on to the edge
+    const off = clamp(at - width / 2, 0, Math.max(0, long - width)), x = at - off, visible = w.bottom > s && w.top < s + H;
+    track.style.transform = `translateX(${(-off).toFixed(1)}px)`; head.style.transform = `translateX(${x.toFixed(1)}px)`;
+    if (w !== now) {
+      now?.clip.classList.remove("on"); now?.clip.closest(".reel").classList.remove("on"); w.clip.classList.add("on"); w.clip.closest(".reel").classList.add("on");
+      for (const v of works) v.el.classList.toggle("lit", v.top < w.line.low - 1 && v.bottom > w.line.top + 1);
+      flag.replaceChildren(Object.assign(document.createElement("b"), { textContent: w.clip.dataset.name })); if (w.clip.dataset.len) flag.append(Object.assign(document.createElement("i"), { textContent: w.clip.dataset.len }));
+      flagWide = flag.offsetWidth;
+    }
+    flag.style.transform = `translateX(${clamp(width - 8 - x - flagWide, 2 - flagWide, 0).toFixed(1)}px)`; // the name slides along the playhead and never leaves the window
+    if (w !== now || visible !== seen) { now = w; seen = visible; run(); }
+  }
+  const soon = () => { tick ||= requestAnimationFrame(update); };
+
+  /* ---- one film at a time: the one under the playhead, or the one the visitor points at */
+  function run() {
+    clearTimeout(wait);
+    const w = shown || root.classList.contains("still") ? null : under || (seen ? now : null);
+    if (playing && playing !== w) { playing.video.pause(); playing = null; }
+    if (w?.video && w !== playing) wait = setTimeout(start, 130, w);
+  }
+  function ready(w) { if (!w.video.getAttribute("src")) w.video.src = w.src; w.video.preload = "auto"; }
+  function start(w) {
+    playing = w; ready(w);
+    w.video.play().then(() => w.frame.classList.add("on"), (e) => { if (e.name === "NotAllowedError") rest(true); });
+    recent = [w, ...recent.filter((r) => r !== w)];
+    for (const old of recent.splice(8)) { old.frame.classList.remove("on"); old.video.removeAttribute("src"); old.video.load(); } // phones hold only a few films at once
+    const next = works[works.indexOf(w) + 1]; if (next?.video) ready(next);
+  }
+  function rest(still) { root.classList.toggle("still", still); button.setAttribute("aria-label", still ? "Play the previews" : "Pause the previews"); run(); }
+  button.addEventListener("click", () => rest(!root.classList.contains("still")));
+
+  // mouse or finger, or the keyboard: Safari shows its keyboard ring after a tap as well, so the page keeps its own note of what was used last
+  addEventListener("pointerdown", () => root.classList.add("hand"), true); addEventListener("keydown", () => root.classList.remove("hand"), true);
+
+  /* ---- the full film with its text */
+  // Safari's engine (every browser on an iPhone too) stopped in tests while taking a picture of a film for this animation: there a piece fades in
+  const plain = !document.startViewTransition || navigator.vendor.startsWith("Apple"); root.classList.toggle("plain", plain);
+  function grow(from, to, change) {
+    if (plain || calm.matches) return change();
+    from.style.viewTransitionName = "film";
+    const t = document.startViewTransition(() => { from.style.viewTransitionName = ""; to.style.viewTransitionName = "film"; change(); });
+    moving = t; t.ready.catch(() => {}); t.finished.finally(() => { to.style.viewTransitionName = ""; if (moving === t) moving = null; });
+  }
+  addEventListener("click", (e) => { // on a slow computer a quick click can fall into the animation: end it and pass the click on
+    if (e.target !== root || !moving) return;
+    moving.skipTransition(); document.elementFromPoint(e.clientX, e.clientY)?.closest("a, button")?.click();
+  });
+  function show(w, how) { // how: "push" = clicked on the page, "swap" = next one, "link" = came by an address
+    const before = shown, film = one("video", w.film);
+    if (film) { film.poster ||= film.dataset.poster; if (film.dataset.src) film.src = film.dataset.src; }
+    const change = () => { if (before?.film.open) before.film.close(); w.film.showModal(); w.film.scrollTop = 0; };
+    shown = w; under = null; run(); if (before) stop(before);
+    if (how === "push") { history.scrollRestoration = "manual"; history.pushState({ film: 1 }, "", "#" + w.id); } // "manual": the page stays where it is when the film closes
+    else if (how === "swap") history.replaceState(history.state, "", "#" + w.id);
+    if (how === "push") grow(w.frame, one(".screen", w.film), change); else { held = w; update(); change(); }
+    if (how !== "link") film?.play().catch(() => {});
+  }
+  function stop(w) { const f = one("video", w.film); if (!f) return; f.pause(); empty(f); }
+  function hide(back) {
+    const w = shown; if (!w) return;
+    shown = held = null; one("video", w.film)?.pause();
+    grow(one(".screen", w.film), w.frame, () => { if (w.film.open) w.film.close(); w.frame.focus({ preventScroll: true }); stop(w); });
+    if (back) { if (history.state?.film) history.back(); else history.replaceState(null, "", location.pathname + location.search); }
+    update(); run();
+  }
+  const named = (hash) => { const e = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1))); return e && works.find((w) => w.el.contains(e)); };
+  function route() {
+    const w = named(location.hash);
+    if (w) { if (w !== shown) show(w, "link"); } else hide(false);
+  }
+  for (const w of works) {
+    w.frame.addEventListener("click", () => show(w, "push"));
+    w.frame.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" && (e.movementX || e.movementY) && under !== w) { under = w; byKey = false; run(); } });
+    w.frame.addEventListener("pointerleave", () => { if (under === w) { under = null; run(); } });
+    w.frame.addEventListener("focus", () => { if (!root.classList.contains("hand") && w.frame.matches(":focus-visible")) { under = w; byKey = true; run(); } });
+    w.frame.addEventListener("blur", () => { if (under === w) { under = null; run(); } });
+    w.film.addEventListener("cancel", (e) => { if (e.target === w.film) { e.preventDefault(); hide(true); } });
+    w.film.addEventListener("close", () => { if (shown === w) hide(true); });
+    one(".close", w.film).addEventListener("click", () => hide(true));
+  }
+  document.addEventListener("click", (e) => {
+    if (e.target.closest?.(".view")) return e.preventDefault(); // the strip has its own taps, below
+    const a = e.target.closest?.('a[href^="#"]'), w = a && named(a.hash); if (!w || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); show(w, shown ? "swap" : "push");
+  });
+
+  /* ---- the strip: tap a clip or the name of a part to go to it, or pull the strip along, with a finger, the mouse or a sideways swipe */
+  let hold = null;
+  const wind = (to) => { const w = works.find((v) => to < v.x + v.w) || works.at(-1); scrollTo({ top: toScroll(w.y0 + clamp((to - w.x) / w.w, 0, 1) * (w.y1 - w.y0)), behavior: "instant" }); };
+  view.addEventListener("pointerdown", (e) => { if (e.button) return; hold = { x: e.clientX, at, moved: false, link: e.target.closest("a") }; view.setPointerCapture(e.pointerId); });
+  addEventListener("dragstart", (e) => { if (hold) e.preventDefault(); }); // otherwise Firefox drags the clip, which is a link, and Safari the picture under the strip, and the strip stays behind
+  view.addEventListener("pointermove", (e) => {
+    if (!hold || (!hold.moved && Math.abs(e.clientX - hold.x) < 6)) return;
+    hold.moved = true; view.classList.add("held"); wind(hold.at - (e.clientX - hold.x));
+  });
+  view.addEventListener("wheel", (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); wind(at + e.deltaX); } }, { passive: false });
+  const drop = (e) => {
+    if (hold?.link && !hold.moved && e.type === "pointerup") {
+      const w = named(hold.link.hash), behavior = calm.matches ? "instant" : "smooth";
+      if (w) scrollTo({ top: spot(w), behavior }); else one(hold.link.hash).scrollIntoView({ behavior });
+    }
+    hold = null; view.classList.remove("held");
+  };
+  view.addEventListener("pointerup", drop); view.addEventListener("pointercancel", drop);
+
+  addEventListener("scroll", () => { if (under && !byKey) under = null; soon(); }, { passive: true });
+  addEventListener("popstate", route); addEventListener("pagehide", () => { history.scrollRestoration = "auto"; }); // coming back from another site finds the old place
+  const sizes = new ResizeObserver(() => { measure(); update(); }); [document.body, ...all(".reel")].forEach((e) => sizes.observe(e)); // the names on the strip get wider when the lettering arrives, without the page changing its height
+  addEventListener("resize", () => { measure(); soon(); });
+  if (calm.matches || navigator.connection?.saveData) rest(true);
+  addEventListener("load", () => setTimeout(() => root.classList.add("settled"), 400));
+  measure(); update(); route();
+})();
+</script>
 </body>
 </html>
