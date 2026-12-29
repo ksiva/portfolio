@@ -23,6 +23,9 @@
   .links{display:flex;flex-wrap:wrap;gap:10px}
   .links a{text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px}
   .links a:hover{border-color:var(--accent)}
+  .jump{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:34px;font-size:15px}
+  .jump a{text-decoration:none;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--line)}
+  .jump a:hover{color:var(--text);border-color:var(--accent)}
   section{padding:48px 0}
   h2{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 22px;font-weight:600}
   .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
@@ -36,7 +39,7 @@
   .slides img{height:min(60vh,520px);width:auto;flex:0 0 auto;scroll-snap-align:start;box-shadow:0 4px 12px rgba(0,0,0,.15)}
   .pair{display:grid;grid-template-columns:3fr 1fr;gap:2px;background:#000}
   .pair video{width:100%;height:100%;max-height:72vh;object-fit:contain;background:#000}
-  .tall video{max-height:640px;width:auto;max-width:100%}
+  .tall video{width:min(360px,100%);max-height:640px}
   .body{padding:18px 20px 22px}
   .body h3{margin:0 0 6px;font-size:19px;line-height:1.3}
   .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
@@ -69,23 +72,488 @@
     .pair{grid-template-columns:1fr}
     .shots span,.posters span{font-size:11px;left:4px;bottom:4px;padding:2px 6px}
     header{padding:48px 0 32px}
+    .jump{flex-wrap:nowrap;overflow-x:auto;margin:22px -20px 0;padding:0 64px 0 20px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent)}
+    .jump a{flex:0 0 auto;padding:10px 0}
   }
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <p class="kicker">Video · Motion · 3D · Web · UI</p>
+    <p class="kicker">3D · Motion · Video · Web · UI</p>
     <h1>Siva Kumar</h1>
-    <p class="lede">Short-form video editing, motion graphics, 3D renders and websites. Most pieces here are spec samples I built against a real client brief, delivered in the sizes the brief asked for. I direct and finish every video myself, and I use AI tools to work faster on research, drafts and some assets.</p>
+    <p class="lede">3D films, motion graphics, short-form video editing and websites. Most pieces here are spec samples I built against a real client brief, delivered in the sizes the brief asked for. I direct and finish every video myself, and I use AI tools to work faster on research, drafts and some assets.</p>
     <div class="links">
+      <a href="https://ksiva.github.io/films/" rel="noopener">More films</a>
       <a href="https://www.upwork.com/freelancers/~0172fdaac5d9d98a5d" rel="noopener">Upwork profile</a>
       <a href="https://contra.com/s_k_db1p7xtq" rel="noopener">Contra profile</a>
     </div>
+    <nav class="jump" aria-label="Jump to a part of this page">
+      <a href="#films-3d">3D films</a>
+      <a href="#motion">Motion design</a>
+      <a href="#editing">Documentary &amp; editing</a>
+      <a href="#short-videos">Short videos</a>
+      <a href="#websites">Websites</a>
+      <a href="#ui-design">UI design</a>
+      <a href="#packaging">Packaging</a>
+      <a href="#illustration">Illustration</a>
+      <a href="#documents">Documents</a>
+    </nav>
   </div>
 </header>
 
 <main class="wrap">
+  <section id="films-3d">
+    <h2>3D films</h2>
+    <div class="grid">
+
+      <article class="card wide" id="ball-screw">
+        <div class="media">
+          <video width="1920" height="1080" controls playsinline preload="none" poster="../media/cover-ball-screw.jpg" src="../media/ball-screw-film.mp4"></video>
+        </div>
+        <div class="body">
+          <div class="tags"><span>Own film</span><span>3D product explainer</span><span>25 s</span><span>16:9</span><span>30 fps</span></div>
+          <h3>How a ball screw works, in one camera move</h3>
+          <p>A ball screw turns a spinning screw into a smooth straight push. You find them in machine tools and 3D printers, but the clever part is hidden inside a steel nut. This film stops the machine, opens the nut and shows the steel balls that roll in the thread. One ball is orange, so you can follow it through the turns, up the clear tube and back to the start.</p>
+          <p>The whole film is one take without a cut, and a few short lines of text do the explaining.</p>
+          <p class="src">My own project, not a client job; the machine is a made-up model with no brand, simplified to show the idea. Modelled, lit and animated in Blender. The music is AI-generated (Gemini). Sound effects: Pixabay. Font: Inter (SIL OFL).</p>
+        </div>
+      </article>
+
+      <article class="card wide" id="armoured-vehicle">
+        <div class="media" id="tank-track">
+          <video width="1920" height="1080" controls playsinline preload="none" poster="../media/cover-armoured-vehicle.jpg" src="../media/armoured-vehicle-3d.mp4"></video>
+        </div>
+        <div class="body">
+          <div class="tags"><span>Own film</span><span>3D machine animation</span><span>24 s</span><span>16:9</span><span>60 fps</span></div>
+          <h3>One machine, 6,000 parts: an armoured vehicle taken apart</h3>
+          <p>A tracked armoured vehicle rolls in and stops. The side plates, the track, the turret and the front come off one after the other, and short labels name them. Then the engine slides out and opens up as well: radiator, fan, gearbox and engine block. At the end everything flies back into place and it drives off.</p>
+          <p>The whole film is one camera move without a cut, and the last picture leads back into the first. A pump, a gearbox or a coffee machine can be shown the same way.</p>
+          <p class="src">My own project, not a client job. I modelled the vehicle from public photos; it is a simplified model, not engineering data. Modelled, lit and animated in Blender, with no downloaded models and no AI-made pictures. I directed and edited it, using AI tools to build it. The music is built on free orchestral samples (VSCO 2 CE, CC0). The sound effects are real recordings from the free Sonniss GDC bundles. Font: Mona Sans (SIL OFL).</p>
+        </div>
+      </article>
+
+      <article class="card wide split" id="apples-brown">
+        <div class="media">
+          <video width="1080" height="1920" controls playsinline preload="none" poster="../media/cover-apples-brown-short.jpg" src="../media/apples-brown-short.mp4"></video>
+        </div>
+        <div class="body">
+          <div class="tags"><span>Own channel</span><span>Science explainer</span><span>Blender</span><span>48 s</span><span>9:16</span></div>
+          <h3>Why does a cut apple turn brown?</h3>
+          <p>A 48-second explainer Short from my own science channel. The camera dives into the cut face of an apple, shows the plant chemicals and the enzyme meeting once the knife breaks the cells, lets oxygen in, and flies back out as the flesh browns. Then lemon juice, air and glass race to slow it down. Narration, captions and every shot are timed to the script.</p>
+          <p class="src">Rendered in Blender. Apple, lemon and studio light: Poly Haven scans (CC0). The cut face is an AI image (Qwen-Image), browned in code. Narration voice and music are AI-generated (Kokoro, Gemini). Sound effects: Pixabay (licensed). Web copy; the master is 1080x1920 at 60 fps.</p>
+        </div>
+      </article>
+
+      <article class="card half" id="rivo">
+        <div class="media">
+          <video width="1920" height="1080" controls playsinline preload="none" poster="../media/cover-rivo.jpg" src="../media/rivo-launch-film.mp4"></video>
+        </div>
+        <div class="body">
+          <div class="tags"><span>Spec sample</span><span>Product launch film</span><span>50 s</span><span>16:9</span><span>60 fps</span></div>
+          <h3>Rivo: launch film for a smart water bottle and its app</h3>
+          <p>A 50-second launch film for a made-up smart bottle whose cap reads every sip. It opens on the bottle in the dark, moves through a day in colour (dawn, a run, a hot afternoon), dives down the neck into the water and comes out as the app's ring, then tours the app, the website and an end grid. Every cut lands on the music's downbeat at 120 BPM.</p>
+          <p class="src">Rivo, its app and website are fictional. Bottle shots are 3D renders in Blender Cycles; app, type, website and end grid are animated in code (Remotion). Music: Gemini Lyria, edited to the picture; sound effects synthesised in code.</p>
+        </div>
+      </article>
+
+      <article class="card half" id="murmuration">
+        <div class="media">
+          <video width="1920" height="1080" controls playsinline preload="none" poster="../media/cover-murmuration-film.jpg" src="../media/murmuration-film.mp4"></video>
+        </div>
+        <div class="body">
+          <div class="tags"><span>Simulation film</span><span>51 s</span><span>16:9</span><span>60 fps</span></div>
+          <h3>Murmuration: 60,000 birds and no leader</h3>
+          <p>How a starling flock moves as one. Every bird is simulated in code and follows a few simple rules: watch your neighbours, keep apart, fly together, hold together. The camera drops from the whole flock to a single bird, shows each rule on the birds themselves, then a falcon cuts through and the gap spreads from neighbour to neighbour.</p>
+          <p class="src">The flock is a simulation, not filmed birds. Sky and lake: Poly Haven "flamingo_pan" (CC0). Sound effects from Pixabay. The music is a generated track.</p>
+        </div>
+      </article>
+
+      <article class="card wide" id="reel-3d-worlds">
+        <div class="media">
+          <video width="1920" height="1080" controls playsinline preload="none" poster="../media/cover-reel-3d-worlds.jpg" src="../media/reel-3d-worlds.mp4"></video>
+        </div>
+        <div class="body">
+          <div class="tags"><span>Showreel</span><span>54 s</span><span>16:9</span><span>60 fps</span></div>
+          <h3>Motion reel: 3D worlds and materials</h3>
+          <p>Six small worlds in 54 seconds: one hillside through winter, spring, monsoon and autumn, a ring of swallow frames that spins like a zoetrope and flies out into the sky, a cloth that unrolls into a list, a dinner wheel that lands on pizza, a ribbon of landscapes that wraps a gift, and a leather satchel that opens onto a trip app. Every scene is built and lit in 3D with real materials and a moving camera.</p>
+          <p class="src">Concept work, fictional brands. 3D made in code and Blender (Three.js, Remotion). Textures: Poly Haven (CC0); photos: Pixabay. Sound effects: Pixabay. Some of the music is AI-generated (Gemini).</p>
+        </div>
+      </article>
+
+      <article class="card wide split" id="twelve-tools">
+        <div class="media">
+          <video width="1080" height="1350" controls playsinline preload="none" poster="../media/cover-twelve-tools.jpg" src="../media/twelve-tools-film.mp4"></video>
+        </div>
+        <div class="body">
+          <div class="tags"><span>Own film</span><span>3D</span><span>31 s</span><span>4:5</span><span>60 fps</span></div>
+          <h3>12 free tools, one small studio: a list as a film</h3>
+          <p>Twelve free video tools could be a list with twelve logos. Instead I built a wooden case in 3D, with twelve small workbenches, and sent one red paper boat through all of them. Each tool is shown by what it does to the boat: one draws it, one folds it, one cuts it out, one paints the sea behind it. Every bench gets 1.6 seconds, a name and a few plain words.</p>
+          <p>After about twenty seconds the boat sails in its own small film. Then the camera pulls back, all twelve benches fit in one picture, and the case shuts.</p>
+          <p class="src">My own project, not a client job; I have no connection to the makers of these tools. The case and the benches are 3D renders made in Blender, the small film inside is animated in code (Remotion). Wood and studio light: Poly Haven (CC0). The painted sea, the voice and the music are AI-generated (Z-Image, Qwen3-TTS, Gemini). Sound effects: Pixabay. Free as of December 2026; Remotion is free for individuals and small companies.</p>
+        </div>
+      </article>
+
+      <article class="card half" id="mast">
+        <div class="media">
+          <video width="1920" height="1080" controls playsinline preload="none" poster="../media/cover-mast.jpg" src="../media/mast-vfx.mp4"></video>
+        </div>
+        <div class="body">
+          <div class="tags"><span>VFX</span><span>Blender</span><span>Compositing</span></div>
+          <h3>Telescopic mast VFX shot</h3>
+          <p>A two-stage steel telescopic mast with collars and chain drive, modelled and animated in Blender, rising out of a real fixed-camera plate. Matched light, shadows and grain, the sky extended upward, and a detail-camera inset of the drive.</p>
+          <p class="src">Plate: Pexels (licensed). 20 seconds, 1080p, 60 fps.</p>
+        </div>
+      </article>
+
+      <article class="card half" id="robotics-lab">
+        <div class="media">
+          <img loading="lazy" width="1920" height="1080" src="../media/robotics-lab.jpg" alt="Rendered interior of a school robotics lab with benches, robots and 3D printers">
+        </div>
+        <div class="body">
+          <div class="tags"><span>Interior</span><span>Blender Cycles</span></div>
+          <h3>STEM robotics lab interior</h3>
+          <p>A spec still for a school robotics-lab walkthrough brief: a cobot with cable loom and gripper, a humanoid robot on a plinth, robot kits, open-frame 3D printers, test instruments and soldering stations, and a park view through the windows.</p>
+          <p class="src">Modelled and rendered in Blender; CC0 textures and props.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="motion">
+    <h2>Motion design</h2>
+    <div class="grid">
+
+      <article class="card wide" id="reel-product-ui">
+        <div class="media">
+          <video width="1920" height="1080" controls playsinline preload="none" poster="../media/cover-reel-product-ui.jpg" src="../media/reel-product-ui.mp4"></video>
+        </div>
+        <div class="body">
+          <div class="tags"><span>Showreel</span><span>64 s</span><span>16:9</span><span>60 fps</span></div>
+          <h3>Motion reel: product and app UI</h3>
+          <p>Eight short launch spots for made-up apps in 64 seconds. An out-of-office switch dives into a pool, a ferry app counts down the last boat home, a tunnel of 3,104 lake photos comes down to one cabin where it is snowing now, eight cafés share one menu template, smart-home lights dim to goodnight, a plant app makes sure nobody forgot the fern, a keyboard spells "home by six", and 47 browser tabs melt into glass cubes. Each spot shows one idea of the product, acted out by its own screens.</p>
+          <p class="src">Concept work: every brand and app is fictional. Animated and rendered in code (Remotion, Three.js). Photos: Pixabay; ferry photos by Tevfik Teker (CC BY 3.0), Ruth and Dave and Kimtaro (CC BY 2.0). Sound effects: Pixabay. Some of the music is AI-generated (Gemini).</p>
+        </div>
+      </article>
+
+      <article class="card half" id="showreel">
+        <div class="media">
+          <video width="1920" height="1080" controls playsinline preload="none" poster="../media/cover-showreel.jpg" src="../media/showreel-words.mp4"></video>
+        </div>
+        <div class="body">
+          <div class="tags"><span>Showreel</span><span>32 s</span><span>16:9</span><span>60 fps</span></div>
+          <h3>Showreel: five films, one word each</h3>
+          <p>Five of my own concept films in 32 seconds. Each film gets one word, and the word behaves like the thing it names: a speaker becomes the O in SOUND, a phone is the I in TIME, a glass bottle bends WATER, birds form FLIGHT, and a steel wire throws LIGHT as a shadow. Every cut lands on the music.</p>
+          <p class="src">Concept work: the brands and products are fictional, and the birds are simulated. The films are 3D renders and animation made in code. Sky and lake: Poly Haven "flamingo_pan" (CC0). The music is AI-generated (Gemini).</p>
+        </div>
+      </article>
+
+      <article class="card half" id="reel-brand-logo">
+        <div class="media">
+          <video width="1920" height="1080" controls playsinline preload="none" poster="../media/cover-reel-brand-logo.jpg" src="../media/reel-brand-logo.mp4"></video>
+        </div>
+        <div class="body">
+          <div class="tags"><span>Showreel</span><span>45 s</span><span>16:9</span><span>60 fps</span></div>
+          <h3>Motion reel: brand and logo idents</h3>
+          <p>Six brand idents in 45 seconds: cut-paper fruits that become a smoothie ("bits left in"), one red dome that stays in the same place over a cake, a mushroom, a tortoise and a car, soft felt letters that build "ahh" for a chair, a sleep-sound app that moves from rain to fire to waves, a delivery dot that crosses a town at night to the door, and a wall of clips that falls into a logo.</p>
+          <p class="src">Concept work: the brands and marks are fictional. Animated in code (Remotion, Three.js). Sound effects: Pixabay. Some of the music is AI-generated (Gemini).</p>
+        </div>
+      </article>
+
+      <article class="card half" id="reel-kinetic-type">
+        <div class="media">
+          <video width="1920" height="1080" controls playsinline preload="none" poster="../media/cover-reel-kinetic-type.jpg" src="../media/reel-kinetic-type.mp4"></video>
+        </div>
+        <div class="body">
+          <div class="tags"><span>Showreel</span><span>38 s</span><span>16:9</span><span>60 fps</span></div>
+          <h3>Motion reel: kinetic typography</h3>
+          <p>Five type films in 38 seconds: jelly letters that bend from LATE to LATTE to MATTE in window light, a typed word that changes the light on a lake house (early, golden, late, snow, home), bars and dots that fold into SHAPES MAKE WORDS, an ice cube that knocks "hot" out of hot coffee, and inflatable letters that pack a suitcase for the weekend.</p>
+          <p class="src">Concept work, fictional brands. Letters built and animated in code (Three.js, Remotion). Sound effects: Pixabay. Some of the music is AI-generated (Gemini).</p>
+        </div>
+      </article>
+
+      <article class="card half" id="mascot">
+        <div class="media">
+          <video width="1920" height="1080" controls playsinline preload="none" poster="../media/cover-mascot.jpg" src="../media/mascot-character-test.mp4"></video>
+        </div>
+        <div class="body">
+          <div class="tags"><span>Spec sample</span><span>2D character animation</span><span>14 s</span><span>16:9</span></div>
+          <h3>Mascot character test: the balloon</h3>
+          <p>A 14-second test made for a brand-mascot series brief, with an original mascot of my own in three shots (wide, close-up, wide). A sparrow lands on the mascot's balloon, a shocked-then-determined take, and a jump with squash and stretch to get it back. The character is a rigged 2D vector puppet, so it stays on-model from shot to shot. 1920x1080 at 24 fps.</p>
+          <p class="src">Original character and world, drawn and animated in code (Remotion), with no AI pictures. Music and sound effects are mine.</p>
+        </div>
+      </article>
+
+      <article class="card wide" id="led-truck">
+        <a class="site" href="https://ksiva.github.io/led-truck-concept/" rel="noopener"><img loading="lazy" width="1280" height="800" src="../media/led-quillfield-driver.jpg" alt="An LED box truck at night on a palm-lined street, its side panel showing the QUILLFIELD logo and the line Evaluation data for teams that ship"></a>
+        <div class="shots">
+          <a href="https://ksiva.github.io/led-truck-concept/" rel="noopener"><img loading="lazy" width="640" height="400" src="../media/led-quillfield-rear.jpg" alt="QUILLFIELD rear panel with a QR code, seen from behind the truck"><span>A · rear with QR</span></a>
+          <a href="https://ksiva.github.io/led-truck-concept/" rel="noopener"><img loading="lazy" width="640" height="400" src="../media/led-kilnset-rear.jpg" alt="KILNSET concept in flat yellow: SHIP WITH PROOF. on the side and rear panels"><span>B · flat colour</span></a>
+          <a href="https://ksiva.github.io/led-truck-concept/" rel="noopener"><img loading="lazy" width="640" height="400" src="../media/led-kilnset-driver.jpg" alt="KILNSET logo on the truck's driver-side panel"><span>B · logo beat</span></a>
+        </div>
+        <div class="body">
+          <div class="tags"><span>Concept project</span><span>LED truck ad</span><span>3 panels · 15 s loop</span></div>
+          <h3>Three-panel LED truck ad: two directions</h3>
+          <p>A looping ad for a moving billboard truck, cut to the driver side, passenger side and rear, with all three panels in sync on a seamless 15-second loop. Direction A is dark: a scan sweeps along the truck, turns "noisy data" into "clean data wins" and pours the clean lanes into the logo. Direction B is flat, bright colour, one short line per colour, made to read in daylight. Lines are short and set large so they read from a passing car, the rear adds a QR code for the traffic behind, and every render is scanned with OCR for misspelt words and checked for a clean loop seam.</p>
+          <p class="src">Concept project: QUILLFIELD and KILNSET are invented brands. Animated in code (Remotion); fonts Mona Sans and Geist Mono (SIL OFL); no stock footage. The truck and street photos are AI-generated mockup plates. Silent, as LED truck screens play without sound.</p>
+          <div class="visit"><a href="https://ksiva.github.io/led-truck-concept/" rel="noopener">Watch both directions</a></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="editing">
+    <h2>Documentary &amp; editing</h2>
+    <div class="grid">
+
+      <article class="card half" id="mars-landing">
+        <span id="dyatlov"></span><span id="mars-left-behind"></span><span id="voyager-pale-blue-dot"></span><div class="media">
+          <video width="1280" height="720" controls playsinline preload="none" poster="../media/cover-mars.jpg" src="../media/mars-landing-film.mp4"></video>
+        </div>
+        <div class="body">
+          <div class="tags"><span>Documentary short film</span><span>4 min</span><span>16:9</span></div>
+          <h3>Seven Minutes of Terror: the robot that had to land itself on Mars</h3>
+          <p>Perseverance's landing told as a countdown mystery: every message from Mars is 11 minutes old, the landing takes 7, so nobody on Earth can steer. Real NASA material is cut into 3D illustration: the orbital picture of Jezero Crater, the landing photos, the first image from Mars with the rover's own shadow, and the real mission-control call at touchdown. Chapters: 0:00 Nobody knows which · 0:41 Seven minutes of terror · 0:55 Four killers · 2:46 The last few metres · 3:31 Back on Earth · 4:04 Alone on Mars.</p>
+          <p class="src">NASA/JPL-Caltech public-domain images, rover model and touchdown audio (PIA24428, PIA24268, PIA19303), credited on screen; NASA does not endorse this film. Descent scenes are 3D illustration. Narration is a synthetic voice; the music is a generated track.</p>
+        </div>
+      </article>
+
+      <article class="card half" id="bridge-regrade">
+        <div class="media">
+          <video width="1920" height="1080" controls playsinline preload="none" poster="../media/cover-bridge-regrade.jpg" src="../media/bridge-regrade.mp4"></video>
+        </div>
+        <div class="body">
+          <div class="tags"><span>Re-edit and grade of an open film</span><span>DaVinci Resolve</span><span>57 s</span><span>16:9</span></div>
+          <h3>The bridge: a break-up scene re-cut, graded and mixed in DaVinci Resolve</h3>
+          <p>One scene, finished from the original camera files. It stays warm until she says "We're done", then the colour and the guitar leave together. The second half shows the work: before and after wipes, the node graph and the timeline. Balance and contrast, cleaner greens, tracked windows on the faces, a cold look for the last shots, and a dialogue, music and effects mix.</p>
+          <p class="src">Footage and dialogue: Tears of Steel, (CC) Blender Foundation | <a href="https://mango.blender.org/" rel="noopener">mango.blender.org</a>, <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener">CC BY 3.0</a>. Changes: re-edited, cropped, graded and re-scored, tracking markers on a prop muted. The Blender Foundation and the actors do not endorse this edit. The music is AI-generated (Gemini); sound effects: Pixabay (licensed).</p>
+        </div>
+      </article>
+
+      <article class="card half" id="ada-blackjack">
+        <span id="abu-simbel"></span><span id="poon-lim"></span><span id="okene"></span><div class="media tall">
+          <video width="1080" height="1920" controls playsinline preload="none" poster="../media/cover-ada-blackjack-short.jpg" src="../media/ada-blackjack-short.mp4"></video>
+        </div>
+        <div class="body">
+          <div class="tags"><span>Short documentary</span><span>Archive + motion graphics</span><span>105 s</span><span>9:16</span></div>
+          <h3>She was hired to sew. She ended up alone in the Arctic</h3>
+          <p>Ada Blackjack joined a 1921 expedition to Wrangel Island as its seamstress and was the only one of five to come home. She was there to sew, so the film is sewn: felt maps, stitched animals and one red thread that runs from scene to scene and draws her route. Her own photos and diary dates carry the story. 1080x1920 at 60 fps.</p>
+          <p class="src">Sources: Ada Blackjack's 1923 diary (Dartmouth Libraries), V. Stefansson's The Adventure of Wrangel Island, US National Park Service. Photos: the 1926 book and a 1923 press print via Wikimedia Commons and archive.org (public domain in the US). Map: Natural Earth. Fabric textures: Poly Haven (CC0). Animal shapes: PhyloPic (CC0 / public domain). Sound effects from Pixabay. The narration is a synthetic voice and the music is a generated track.</p>
+        </div>
+      </article>
+
+      <article class="card half" id="greenland-map">
+        <span id="supermoon"></span><span id="book-chart"></span><div class="media tall">
+          <video width="1080" height="1920" controls playsinline preload="none" poster="../media/cover-greenland-map-short.jpg" src="../media/greenland-map-short.mp4"></video>
+        </div>
+        <div class="body">
+          <div class="tags"><span>Screen-recorded explainer</span><span>Software demo style</span><span>55 s</span><span>9:16</span></div>
+          <h3>Why Greenland looks as big as Africa on a map</h3>
+          <p>A screen-recorded explainer. I built a small map tool, then recorded it in use: drag Greenland to the equator and it shrinks to its real size while the numbers update. Zooms, cursor moves and captions follow the voice, the same way I would cut a software tutorial. 1080x1920 at 60 fps.</p>
+          <p class="src">Map data: Natural Earth (public domain); areas are measured by the tool and checked against published figures. Sound effects from Pixabay. The narration is a synthetic voice and the music is a generated track.</p>
+        </div>
+      </article>
+
+      <article class="card half" id="card-wasnt-there">
+        <div class="media">
+          <video width="1920" height="1080" controls playsinline preload="none" poster="../media/cover-card-wasnt-there.jpg" src="../media/card-wasnt-there.mp4"></video>
+        </div>
+        <div class="body">
+          <div class="tags"><span>Practice edit</span><span>Interview</span><span>DaVinci Resolve</span><span>3 min</span><span>16:9</span></div>
+          <h3>A card that wasn't there: calm interview edit</h3>
+          <p>I cut a long, openly licensed interview with Ward Cunningham, who made the first wiki, into a calm three-minute story. It is told on one table of typed index cards joined by red thread, which I built in Blender. Edited, graded and mixed in DaVinci Resolve.</p>
+          <p class="src"><a href="https://commons.wikimedia.org/wiki/File:Ward_Cunningham,_Inventor_of_the_Wiki.webm" rel="noopener">Interview</a> filmed by Victor Grigas for the Wikimedia Foundation, 2011, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a>. Not client work: Ward Cunningham and the Wikimedia Foundation were not involved in this edit. Changes: shortened, reordered, cropped, graded, animated cards, captions and music added. The music is AI-generated (Gemini). This edit: <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>.</p>
+          <details class="src" style="font-size:13px;margin-top:10px;color:#77766f">
+            <summary>Extra pictures and their licences</summary>
+            <p>All cropped and graded.</p>
+            <ul>
+              <li><a href="https://commons.wikimedia.org/wiki/File:HyperCard_v2.3.jpg" rel="noopener">HyperCard v2.3</a>, by Heanaa 2, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a></li>
+              <li><a href="https://commons.wikimedia.org/wiki/File:Ward_Cunningham_with_Hypercard_stack.jpg" rel="noopener">Ward Cunningham with Hypercard stack</a>, by Pete Forsyth, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
+              <li><a href="https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Offices_in_San_Francisco.webm" rel="noopener">Wikimedia Foundation Offices in San Francisco</a>, by Vgrigas, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a></li>
+              <li><a href="https://commons.wikimedia.org/wiki/File:Inside_a_card_catalog_at_the_Indiana_State_Library_-_ask_the_librarian.jpg" rel="noopener">Inside a card catalog at the Indiana State Library - ask the librarian</a>, by TBurmeister (WMF), <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a></li>
+              <li><a href="https://commons.wikimedia.org/wiki/File:Card_catalog_at_the_Indiana_State_Library_-_interior_view_of_catalog_cards.jpg" rel="noopener">Card catalog at the Indiana State Library - interior view of catalog cards</a>, by TBurmeister (WMF), <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a></li>
+              <li><a href="https://commons.wikimedia.org/wiki/File:Women_in_botany_and_Wikipedia.webm" rel="noopener">Women in botany and Wikipedia</a>, by VGrigas (WMF), <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a></li>
+              <li><a href="https://commons.wikimedia.org/wiki/File:2022-1024-wikiwikibus.webm" rel="noopener">2022-1024-wikiwikibus</a>, by Fuzheado, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0</a></li>
+              <li><a href="https://commons.wikimedia.org/wiki/File:HNL_Wiki_Wiki_Bus.jpg" rel="noopener">HNL Wiki Wiki Bus</a>, by Andrew Laing, <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener">CC BY-SA 2.0</a></li>
+              <li><a href="https://commons.wikimedia.org/wiki/File:Wiki_Wiki_Express_bus_(AZAdam).jpg" rel="noopener">Wiki Wiki Express bus (AZAdam)</a>, by AZAdam, <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener">CC BY-SA 2.0</a></li>
+              <li><a href="https://commons.wikimedia.org/wiki/File:Art_%2B_Feminism_Edit-a-thon_at_the_Museum_of_Modern_Art_March_7,_2015.webm" rel="noopener">Art + Feminism Edit-a-thon at the Museum of Modern Art March 7, 2015</a>, by VGrigas (WMF), <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a></li>
+              <li><a href="https://www.flickr.com/photos/68317878@N04/54126037091" rel="noopener">Marian Court Computer Lab</a>, by Salem State Archives, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a></li>
+              <li><a href="https://www.flickr.com/photos/68317878@N04/54352772969" rel="noopener">Lois Crawford and Joan McKeen at the New England Telephone Office</a>, by Salem State Archives, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a></li>
+              <li><a href="https://www.flickr.com/photos/48039697@N05/9519690162" rel="noopener">Police Cadet working at computer</a>, by City of Boston Archives, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a></li>
+              <li><a href="https://www.flickr.com/photos/18115835@N00/2640164998" rel="noopener">Primeiro servidor Web (the first web server)</a>, by Leandro Neumann Ciuffo, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a></li>
+              <li><a href="https://www.flickr.com/photos/35448539@N00/2377839285" rel="noopener">the Mac Plus&#x27; current, cluttered home</a>, by Blake Patterson, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a></li>
+              <li><a href="https://www.flickr.com/photos/11091003@N02/7237346246" rel="noopener">Macintosh SE</a>, by João Trindade, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a></li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <article class="card half" id="amalfi">
+        <div class="media">
+          <video width="1920" height="1080" controls playsinline preload="none" poster="../media/cover-amalfi.jpg" src="../media/amalfi-travel-edit.mp4"></video>
+        </div>
+        <div class="body">
+          <div class="tags"><span>Travel edit</span><span>Colour grade</span><span>34 s</span><span>16:9</span></div>
+          <h3>Amalfi Coast cinematic travel edit</h3>
+          <p>A 34-second film for a travel brand brief. Shot selection and story order, motion-matched cuts, speed-ramped drone reveals, the title tucked behind the landscape, one grade across every clip, and ocean and town ambience mixed under the music.</p>
+          <p class="src">Footage: Pexels (licensed). Music and ambience: Pixabay. Master is 4K60; this web copy is compressed.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="short-videos">
+    <h2>Short videos &amp; social posts</h2>
+    <div class="grid">
+
+      <article class="card half" id="wallet-short">
+        <div class="media tall">
+          <video width="1080" height="1920" controls playsinline preload="none" poster="../media/cover-19a.jpg" src="../media/short-19a.mp4"></video>
+        </div>
+        <div class="body">
+          <div class="tags"><span>Client work</span><span>YouTube Short</span><span>9:16</span></div>
+          <h3>Hardware wallet review Short, German</h3>
+          <p>A YouTube Short I edited for a German finance creator: his review of a hardware wallet, cut to 36 seconds, with punch-ins, motion graphics, kinetic captions and sound effects. Part of a paid batch, delivered at 1080x1920, 60 fps.</p>
+          <p class="src">Footage: the client's own podcast recording.</p>
+        </div>
+      </article>
+
+      <article class="card half" id="pizza-stretch">
+        <div class="media tall">
+          <video width="1080" height="1920" controls playsinline preload="none" poster="../media/cover-pizza-stretch.jpg" src="../media/pizza-stretch-reel.mp4"></video>
+        </div>
+        <div class="body">
+          <div class="tags"><span>Edit sample</span><span>Food Reel</span><span>CapCut</span><span>24 s</span><span>9:16</span></div>
+          <h3>The Stretch: a pizza Reel that asks a question and answers it</h3>
+          <p>It opens on "How far will it stretch?", runs through dough, sauce, cheese and fire in short steps, and pays off with one long cheese pull while the words "This far" grow behind it. Every cut lands on the music, with sound effects on the action. Finished and exported in CapCut.</p>
+          <p class="src">My edit of open-licence footage (Rene Strgar, <a href="https://www.pexels.com/@renestrgar/" rel="noopener">Pexels</a>); not my shoot and not a client job. The music is AI-generated (Gemini); sound effects: Pixabay (licensed).</p>
+        </div>
+      </article>
+
+      <article class="card half" id="shortform">
+        <span id="tidora"></span><div class="posters">
+          <a href="../shortform/"><img loading="lazy" width="1080" height="1920" src="../media/cover-maren.jpg" alt="MAREN face oil spot: the bottle held in an open hand"><span>Beauty spot</span></a>
+          <a href="../shortform/"><img loading="lazy" width="1080" height="1920" src="../media/cover-pacer.jpg" alt="PACER running coach spot: a runner warming up in a park, with the line Let's go."><span>Running spot</span></a>
+          <a href="../shortform/"><img loading="lazy" width="1080" height="1920" src="../media/cover-19a.jpg" alt="German hardware wallet review Short for a client"><span>Client Short</span></a>
+        </div>
+        <div class="body">
+          <div class="tags"><span>Spec + client work</span><span>Short-form</span><span>9:16</span></div>
+          <h3>Five short-form edits, five different looks</h3>
+          <p>Two paid-social spots in opposite voices: a quiet luxury face oil and a loud, fast running coach. Then a Short I edited for a German finance creator as part of a paid batch, a science explainer Reel and a vertical travel teaser. Hooks in the first second, cuts on the beat, captions, music and sound design.</p>
+          <p class="src">MAREN and PACER are concept brands. Footage: the client's own recording or Pexels (licensed).</p>
+          <div class="visit"><a href="../shortform/">Watch all five</a></div>
+        </div>
+      </article>
+
+      <article class="card half" id="fashion">
+        <div class="posters">
+          <a href="../fashion/"><img loading="lazy" width="720" height="1280" src="../media/cover-fashion-reel.jpg" alt="ORVALE brand Reel: an orange bag held in two hands, with the line Real life."><span>Brand Reel</span></a>
+          <a href="../fashion/"><img loading="lazy" width="720" height="1280" src="../media/cover-fashion-ad-a.jpg" alt="Launch ad, hook A: Desk to weekend. One capsule."><span>Ad · hook A</span></a>
+          <a href="../fashion/"><img loading="lazy" width="720" height="1280" src="../media/cover-fashion-ad-c.jpg" alt="Launch ad, hook C: Your whole day, carried."><span>Ad · hook C</span></a>
+        </div>
+        <div class="body">
+          <div class="tags"><span>Spec sample</span><span>Fashion &amp; accessories</span><span>9:16</span></div>
+          <h3>One studio shoot, a Reel and an ad set</h3>
+          <p>A 23-second brand Reel and a 15-second paid-social ad with three different openings to test, both cut from the same library of studio footage, the way a brand's campaign library gets used. Every cut sits on the beat, and the hook line is on screen from the first frame. The page also includes the German client Short.</p>
+          <p class="src">ORVALE is a made-up brand. Footage: Pexels (licensed). Music: Pixabay (licensed).</p>
+          <div class="visit"><a href="../fashion/">Watch the set</a></div>
+        </div>
+      </article>
+
+      <article class="card half" id="d7-reel">
+        <div class="media tall">
+          <video width="1080" height="1920" controls playsinline preload="none" poster="../media/cover-d7-reel.jpg" src="../media/d7-visa-reel.mp4"></video>
+        </div>
+        <div class="body">
+          <div class="tags"><span>Spec sample</span><span>Instagram Reel</span><span>9:16</span></div>
+          <h3>Relocation Reel: Portugal's D7 visa in 4 steps</h3>
+          <p>A 57-second explainer Reel made to a relocation brief for Americans moving to Portugal. The income figure on screen in the first second, family maths in cards, a 4-step rail, a US-to-Portugal flight map, a timeline and a year-change reminder, with word-by-word captions kept inside the Reels safe zone.</p>
+          <p class="src">Figures for 2026, change yearly. AI: voice (Kokoro), people and objects (Z-Image stills, Wan 2.2 video, run locally), music (Gemini Lyria). Graphics, map and captions built in code (Remotion).</p>
+        </div>
+      </article>
+
+      <article class="card half" id="real-estate">
+        <div class="media tall">
+          <video width="1080" height="1920" controls playsinline preload="none" poster="../media/cover-realestate.jpg" src="../media/realestate-ecr-villa.mp4"></video>
+        </div>
+        <div class="body">
+          <div class="tags"><span>Real estate</span><span>YouTube Short</span><span>9:16</span></div>
+          <h3>Property Short: sea-facing villa on ECR, Chennai</h3>
+          <p>A 32-second listing Short made for a Chennai real-estate channel brief. A 3-second hook with the price, an animated location map with a pin and distances, room-by-room highlight cards, word-by-word subtitles, a price card and a WhatsApp call to action. The listing is made up and marked as a sample on screen.</p>
+          <p class="src">Footage: Pexels (licensed), lifted to 60 fps. Music: Pixabay. Voice: AI (Kokoro). Map and graphics made for this piece.</p>
+        </div>
+      </article>
+
+      <article class="card half" id="card-wasnt-there-short">
+        <div class="media tall">
+          <video width="1080" height="1920" controls playsinline preload="none" poster="../media/cover-card-wasnt-there-short.jpg" src="../media/card-wasnt-there-short.mp4"></video>
+        </div>
+        <div class="body">
+          <div class="tags"><span>Practice edit</span><span>Short</span><span>DaVinci Resolve</span><span>34 s</span><span>9:16</span></div>
+          <h3>"You've got a terrible bug": a Short cut from the same interview</h3>
+          <p>One moment from the long edit: people emailed Ward to say anyone could write on his site. To encourage them, Ward pasted their words into it. Reframed for phones with captions.</p>
+          <p class="src"><a href="https://commons.wikimedia.org/wiki/File:Ward_Cunningham,_Inventor_of_the_Wiki.webm" rel="noopener">Interview</a> filmed by Victor Grigas for the Wikimedia Foundation, 2011, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a>. Not client work: Ward Cunningham and the Wikimedia Foundation were not involved in this edit. Changes: shortened, reordered, cropped, graded, animated cards, captions and music added. The music is AI-generated (Gemini). This edit: <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>. Extra pictures: see the <a href="#card-wasnt-there">long edit</a>.</p>
+        </div>
+      </article>
+
+      <article class="card half" id="fizzlo">
+        <div class="media tall">
+          <video width="1080" height="1920" controls playsinline preload="none" poster="../media/cover-fizzlo.jpg" src="../media/fizzlo-brand-15s.mp4"></video>
+        </div>
+        <div class="body">
+          <div class="tags"><span>Spec sample</span><span>Brand animation</span><span>15 s</span><span>9:16</span></div>
+          <h3>Fizzlo: 15-second playful brand animation</h3>
+          <p>Made for a brief asking for a fun, bright brand piece for Reels and TikTok. A made-up soda brand and its mascot, Fizz: a hook in the first second, four flavour transitions on the beat, a kinetic tagline, and a logo end card where the mascot becomes the dot of the "i". 1080x1920 at 60 fps.</p>
+          <p class="src">Fizzlo, its logo and tagline are fictional. Animated in code (Remotion). Music and sound effects are mine.</p>
+        </div>
+      </article>
+
+      <article class="card wide" id="book-carousel" style="min-width:0">
+        <div class="slides">
+          <img src="../media/book-carousel-1.jpg" alt="Slide 1: Most of a lesson is gone within an hour" loading="lazy">
+          <img src="../media/book-carousel-2.jpg" alt="Slide 2: In 1885, Hermann Ebbinghaus tested his own memory" loading="lazy">
+          <img src="../media/book-carousel-3.jpg" alt="Slide 3: forgetting-curve chart" loading="lazy">
+          <img src="../media/book-carousel-4.jpg" alt="Slide 4: review curve" loading="lazy">
+          <img src="../media/book-carousel-5.jpg" alt="Slide 5: Review tomorrow, then again next week" loading="lazy">
+        </div>
+        <div class="body">
+          <div class="tags"><span>Spec sample</span><span>Carousel</span><span>1080x1350</span></div>
+          <h3>5-slide carousel: the forgetting curve</h3>
+          <p>A notebook page under a soft lamp, built for LinkedIn, X and Instagram: a hook slide, the experiment, the chart, the fix and a book slide. Exported as a multi-page PDF (<a href="../media/book-carousel.pdf">open the PDF</a>) and as one PNG per slide.</p>
+          <p class="src">Data: Ebbinghaus (1885). Everything drawn in code. The review curve is illustrative; cover and title are placeholders.</p>
+        </div>
+      </article>
+
+      <article class="card half" id="listing-thumbnail">
+        <div class="media">
+          <img loading="lazy" width="1280" height="720" src="../media/realestate-thumbnail.jpg" alt="YouTube thumbnail for a sample sea-facing villa listing on ECR, Chennai, with the price">
+        </div>
+        <div class="body">
+          <div class="tags"><span>Thumbnail</span><span>Real estate</span></div>
+          <h3>Thumbnail for the same listing</h3>
+          <p>Best photo, area, size and price, sized to read on a phone. Marked as a sample listing.</p>
+          <p class="src">Photo: a frame from Pexels footage (licensed).</p>
+        </div>
+      </article>
+
+      <article class="card half" id="podcast-thumbnail">
+        <div class="media">
+          <img loading="lazy" width="1280" height="720" src="../media/podcast-thumbnail.jpg" alt="YouTube thumbnail for a NASA podcast episode about the Artemis I flight directors">
+        </div>
+        <div class="body">
+          <div class="tags"><span>Thumbnail</span><span>YouTube SEO</span></div>
+          <h3>YouTube package for a NASA podcast episode</h3>
+          <p>Thumbnail, a 70-character title, an SEO description, 15 chapters timed from the transcript, and tags.</p>
+          <p class="src">Photos: NASA (public domain).</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
   <section id="websites">
     <h2>Websites</h2>
     <div class="grid">
@@ -144,6 +612,15 @@
         </div>
       </article>
 
+      <article class="card wide" id="blade-configurator">
+        <div class="body">
+          <div class="tags"><span>WebGL</span><span>Product configurator</span></div>
+          <h3>Table-tennis blade configurator</h3>
+          <p>A three.js browser demo built from a client's CAD file for a contest brief: switch between two handle designs, drag to rotate, zoom, and jump between five preset views.</p>
+          <p><a href="https://ksiva.github.io/blade-configurator-demo/" rel="noopener">Open the demo</a></p>
+        </div>
+      </article>
+
     </div>
   </section>
 
@@ -186,427 +663,10 @@
     </div>
   </section>
 
-  <section>
-    <h2>Video &amp; motion</h2>
-    <div class="grid">
-
-      <article class="card wide" id="showreel">
-        <div class="media">
-          <video controls playsinline preload="none" poster="../media/cover-showreel.jpg" src="../media/showreel-words.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Showreel</span><span>32 s</span><span>16:9</span><span>60 fps</span></div>
-          <h3>Showreel: five films, one word each</h3>
-          <p>Five of my own concept films in 32 seconds. Each film gets one word, and the word behaves like the thing it names: a speaker becomes the O in SOUND, a phone is the I in TIME, a glass bottle bends WATER, birds form FLIGHT, and a steel wire throws LIGHT as a shadow. Every cut lands on the music.</p>
-          <p class="src">Concept work: the brands and products are fictional, and the birds are simulated. The films are 3D renders and animation made in code. Sky and lake: Poly Haven "flamingo_pan" (CC0). The music is AI-generated (Gemini).</p>
-        </div>
-      </article>
-
-      <article class="card wide split" id="twelve-tools">
-        <div class="media">
-          <video controls playsinline preload="none" poster="../media/cover-twelve-tools.jpg" src="../media/twelve-tools-film.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Own film</span><span>3D</span><span>31 s</span><span>4:5</span><span>60 fps</span></div>
-          <h3>12 free tools, one small studio: a list as a film</h3>
-          <p>Twelve free video tools could be a list with twelve logos. Instead I built a wooden case in 3D, with twelve small workbenches, and sent one red paper boat through all of them. Each tool is shown by what it does to the boat: one draws it, one folds it, one cuts it out, one paints the sea behind it. Every bench gets 1.6 seconds, a name and a few plain words.</p>
-          <p>After about twenty seconds the boat sails in its own small film. Then the camera pulls back, all twelve benches fit in one picture, and the case shuts.</p>
-          <p class="src">My own project, not a client job; I have no connection to the makers of these tools. The case and the benches are 3D renders made in Blender, the small film inside is animated in code (Remotion). Wood and studio light: Poly Haven (CC0). The painted sea, the voice and the music are AI-generated (Z-Image, Qwen3-TTS, Gemini). Sound effects: Pixabay. Free as of December 2026; Remotion is free for individuals and small companies.</p>
-        </div>
-      </article>
-
-      <article class="card wide" id="ball-screw">
-        <div class="media">
-          <video controls playsinline preload="none" poster="../media/cover-ball-screw.jpg" src="../media/ball-screw-film.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Own film</span><span>3D product explainer</span><span>25 s</span><span>16:9</span><span>30 fps</span></div>
-          <h3>How a ball screw works, in one camera move</h3>
-          <p>A ball screw turns a spinning screw into a smooth straight push. You find them in machine tools and 3D printers, but the clever part is hidden inside a steel nut. This film stops the machine, opens the nut and shows the steel balls that roll in the thread. One ball is orange, so you can follow it through the turns, up the clear tube and back to the start.</p>
-          <p>The whole film is one take without a cut, and a few short lines of text do the explaining.</p>
-          <p class="src">My own project, not a client job; the machine is a made-up model with no brand, simplified to show the idea. Modelled, lit and animated in Blender. The music is AI-generated (Gemini). Sound effects: Pixabay. Font: Inter (SIL OFL).</p>
-        </div>
-      </article>
-
-      <article class="card wide" id="armoured-vehicle">
-        <div class="media" id="tank-track">
-          <video controls playsinline preload="none" poster="../media/cover-armoured-vehicle.jpg" src="../media/armoured-vehicle-3d.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Own film</span><span>3D machine animation</span><span>24 s</span><span>16:9</span><span>60 fps</span></div>
-          <h3>One machine, 6,000 parts: an armoured vehicle taken apart</h3>
-          <p>A tracked armoured vehicle rolls in and stops. The side plates, the track, the turret and the front come off one after the other, and short labels name them. Then the engine slides out and opens up as well: radiator, fan, gearbox and engine block. At the end everything flies back into place and it drives off.</p>
-          <p>The whole film is one camera move without a cut, and the last picture leads back into the first. A pump, a gearbox or a coffee machine can be shown the same way.</p>
-          <p class="src">My own project, not a client job. I modelled the vehicle from public photos; it is a simplified model, not engineering data. Modelled, lit and animated in Blender, with no downloaded models and no AI-made pictures. I directed and edited it, using AI tools to build it. The music is built on free orchestral samples (VSCO 2 CE, CC0). The sound effects are real recordings from the free Sonniss GDC bundles. Font: Mona Sans (SIL OFL).</p>
-        </div>
-      </article>
-
-      <article class="card wide" id="reel-product-ui">
-        <div class="media">
-          <video controls playsinline preload="none" poster="../media/cover-reel-product-ui.jpg" src="../media/reel-product-ui.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Showreel</span><span>64 s</span><span>16:9</span><span>60 fps</span></div>
-          <h3>Motion reel: product and app UI</h3>
-          <p>Eight short launch spots for made-up apps in 64 seconds. An out-of-office switch dives into a pool, a ferry app counts down the last boat home, a tunnel of 3,104 lake photos comes down to one cabin where it is snowing now, eight cafés share one menu template, smart-home lights dim to goodnight, a plant app makes sure nobody forgot the fern, a keyboard spells "home by six", and 47 browser tabs melt into glass cubes. Each spot shows one idea of the product, acted out by its own screens.</p>
-          <p class="src">Concept work: every brand and app is fictional. Animated and rendered in code (Remotion, Three.js). Photos: Pixabay; ferry photos by Tevfik Teker (CC BY 3.0), Ruth and Dave and Kimtaro (CC BY 2.0). Sound effects: Pixabay. Some of the music is AI-generated (Gemini).</p>
-        </div>
-      </article>
-
-      <article class="card wide" id="reel-3d-worlds">
-        <div class="media">
-          <video controls playsinline preload="none" poster="../media/cover-reel-3d-worlds.jpg" src="../media/reel-3d-worlds.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Showreel</span><span>54 s</span><span>16:9</span><span>60 fps</span></div>
-          <h3>Motion reel: 3D worlds and materials</h3>
-          <p>Six small worlds in 54 seconds: one hillside through winter, spring, monsoon and autumn, a ring of swallow frames that spins like a zoetrope and flies out into the sky, a cloth that unrolls into a list, a dinner wheel that lands on pizza, a ribbon of landscapes that wraps a gift, and a leather satchel that opens onto a trip app. Every scene is built and lit in 3D with real materials and a moving camera.</p>
-          <p class="src">Concept work, fictional brands. 3D made in code and Blender (Three.js, Remotion). Textures: Poly Haven (CC0); photos: Pixabay. Sound effects: Pixabay. Some of the music is AI-generated (Gemini).</p>
-        </div>
-      </article>
-
-      <article class="card wide" id="reel-brand-logo">
-        <div class="media">
-          <video controls playsinline preload="none" poster="../media/cover-reel-brand-logo.jpg" src="../media/reel-brand-logo.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Showreel</span><span>45 s</span><span>16:9</span><span>60 fps</span></div>
-          <h3>Motion reel: brand and logo idents</h3>
-          <p>Six brand idents in 45 seconds: cut-paper fruits that become a smoothie ("bits left in"), one red dome that stays in the same place over a cake, a mushroom, a tortoise and a car, soft felt letters that build "ahh" for a chair, a sleep-sound app that moves from rain to fire to waves, a delivery dot that crosses a town at night to the door, and a wall of clips that falls into a logo.</p>
-          <p class="src">Concept work: the brands and marks are fictional. Animated in code (Remotion, Three.js). Sound effects: Pixabay. Some of the music is AI-generated (Gemini).</p>
-        </div>
-      </article>
-
-      <article class="card wide" id="reel-kinetic-type">
-        <div class="media">
-          <video controls playsinline preload="none" poster="../media/cover-reel-kinetic-type.jpg" src="../media/reel-kinetic-type.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Showreel</span><span>38 s</span><span>16:9</span><span>60 fps</span></div>
-          <h3>Motion reel: kinetic typography</h3>
-          <p>Five type films in 38 seconds: jelly letters that bend from LATE to LATTE to MATTE in window light, a typed word that changes the light on a lake house (early, golden, late, snow, home), bars and dots that fold into SHAPES MAKE WORDS, an ice cube that knocks "hot" out of hot coffee, and inflatable letters that pack a suitcase for the weekend.</p>
-          <p class="src">Concept work, fictional brands. Letters built and animated in code (Three.js, Remotion). Sound effects: Pixabay. Some of the music is AI-generated (Gemini).</p>
-        </div>
-      </article>
-
-      <article class="card wide" id="rivo">
-        <div class="media">
-          <video controls playsinline preload="none" poster="../media/cover-rivo.jpg" src="../media/rivo-launch-film.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Spec sample</span><span>Product launch film</span><span>50 s</span><span>16:9</span><span>60 fps</span></div>
-          <h3>Rivo: launch film for a smart water bottle and its app</h3>
-          <p>A 50-second launch film for a made-up smart bottle whose cap reads every sip. It opens on the bottle in the dark, moves through a day in colour (dawn, a run, a hot afternoon), dives down the neck into the water and comes out as the app's ring, then tours the app, the website and an end grid. Every cut lands on the music's downbeat at 120 BPM.</p>
-          <p class="src">Rivo, its app and website are fictional. Bottle shots are 3D renders in Blender Cycles; app, type, website and end grid are animated in code (Remotion). Music: Gemini Lyria, edited to the picture; sound effects synthesised in code.</p>
-        </div>
-      </article>
-
-      <article class="card wide" id="murmuration">
-        <div class="media">
-          <video controls playsinline preload="none" poster="../media/cover-murmuration-film.jpg" src="../media/murmuration-film.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Simulation film</span><span>51 s</span><span>16:9</span><span>60 fps</span></div>
-          <h3>Murmuration: 60,000 birds and no leader</h3>
-          <p>How a starling flock moves as one. Every bird is simulated in code and follows a few simple rules: watch your neighbours, keep apart, fly together, hold together. The camera drops from the whole flock to a single bird, shows each rule on the birds themselves, then a falcon cuts through and the gap spreads from neighbour to neighbour.</p>
-          <p class="src">The flock is a simulation, not filmed birds. Sky and lake: Poly Haven "flamingo_pan" (CC0). Sound effects from Pixabay. The music is a generated track.</p>
-        </div>
-      </article>
-
-      <article class="card wide" id="bridge-regrade">
-        <div class="media">
-          <video controls playsinline preload="none" poster="../media/cover-bridge-regrade.jpg" src="../media/bridge-regrade.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Re-edit and grade of an open film</span><span>DaVinci Resolve</span><span>57 s</span><span>16:9</span></div>
-          <h3>The bridge: a break-up scene re-cut, graded and mixed in DaVinci Resolve</h3>
-          <p>One scene, finished from the original camera files. It stays warm until she says "We're done", then the colour and the guitar leave together. The second half shows the work: before and after wipes, the node graph and the timeline. Balance and contrast, cleaner greens, tracked windows on the faces, a cold look for the last shots, and a dialogue, music and effects mix.</p>
-          <p class="src">Footage and dialogue: Tears of Steel, (CC) Blender Foundation | <a href="https://mango.blender.org/" rel="noopener">mango.blender.org</a>, <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener">CC BY 3.0</a>. Changes: re-edited, cropped, graded and re-scored, tracking markers on a prop muted. The Blender Foundation and the actors do not endorse this edit. The music is AI-generated (Gemini); sound effects: Pixabay (licensed).</p>
-        </div>
-      </article>
-
-      <article class="card wide" id="card-wasnt-there">
-        <div class="media">
-          <video controls playsinline preload="none" poster="../media/cover-card-wasnt-there.jpg" src="../media/card-wasnt-there.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Practice edit</span><span>Interview</span><span>DaVinci Resolve</span><span>3 min</span><span>16:9</span></div>
-          <h3>A card that wasn't there: calm interview edit</h3>
-          <p>I cut a long, openly licensed interview with Ward Cunningham, who made the first wiki, into a calm three-minute story. It is told on one table of typed index cards joined by red thread, which I built in Blender. Edited, graded and mixed in DaVinci Resolve.</p>
-          <p class="src"><a href="https://commons.wikimedia.org/wiki/File:Ward_Cunningham,_Inventor_of_the_Wiki.webm" rel="noopener">Interview</a> filmed by Victor Grigas for the Wikimedia Foundation, 2011, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a>. Not client work: Ward Cunningham and the Wikimedia Foundation were not involved in this edit. Changes: shortened, reordered, cropped, graded, animated cards, captions and music added. The music is AI-generated (Gemini). This edit: <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>.</p>
-          <details class="src" style="font-size:13px;margin-top:10px;color:#77766f">
-            <summary>Extra pictures and their licences</summary>
-            <p>All cropped and graded.</p>
-            <ul>
-              <li><a href="https://commons.wikimedia.org/wiki/File:HyperCard_v2.3.jpg" rel="noopener">HyperCard v2.3</a>, by Heanaa 2, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a></li>
-              <li><a href="https://commons.wikimedia.org/wiki/File:Ward_Cunningham_with_Hypercard_stack.jpg" rel="noopener">Ward Cunningham with Hypercard stack</a>, by Pete Forsyth, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
-              <li><a href="https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Offices_in_San_Francisco.webm" rel="noopener">Wikimedia Foundation Offices in San Francisco</a>, by Vgrigas, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a></li>
-              <li><a href="https://commons.wikimedia.org/wiki/File:Inside_a_card_catalog_at_the_Indiana_State_Library_-_ask_the_librarian.jpg" rel="noopener">Inside a card catalog at the Indiana State Library - ask the librarian</a>, by TBurmeister (WMF), <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a></li>
-              <li><a href="https://commons.wikimedia.org/wiki/File:Card_catalog_at_the_Indiana_State_Library_-_interior_view_of_catalog_cards.jpg" rel="noopener">Card catalog at the Indiana State Library - interior view of catalog cards</a>, by TBurmeister (WMF), <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a></li>
-              <li><a href="https://commons.wikimedia.org/wiki/File:Women_in_botany_and_Wikipedia.webm" rel="noopener">Women in botany and Wikipedia</a>, by VGrigas (WMF), <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a></li>
-              <li><a href="https://commons.wikimedia.org/wiki/File:2022-1024-wikiwikibus.webm" rel="noopener">2022-1024-wikiwikibus</a>, by Fuzheado, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0</a></li>
-              <li><a href="https://commons.wikimedia.org/wiki/File:HNL_Wiki_Wiki_Bus.jpg" rel="noopener">HNL Wiki Wiki Bus</a>, by Andrew Laing, <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener">CC BY-SA 2.0</a></li>
-              <li><a href="https://commons.wikimedia.org/wiki/File:Wiki_Wiki_Express_bus_(AZAdam).jpg" rel="noopener">Wiki Wiki Express bus (AZAdam)</a>, by AZAdam, <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener">CC BY-SA 2.0</a></li>
-              <li><a href="https://commons.wikimedia.org/wiki/File:Art_%2B_Feminism_Edit-a-thon_at_the_Museum_of_Modern_Art_March_7,_2015.webm" rel="noopener">Art + Feminism Edit-a-thon at the Museum of Modern Art March 7, 2015</a>, by VGrigas (WMF), <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a></li>
-              <li><a href="https://www.flickr.com/photos/68317878@N04/54126037091" rel="noopener">Marian Court Computer Lab</a>, by Salem State Archives, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a></li>
-              <li><a href="https://www.flickr.com/photos/68317878@N04/54352772969" rel="noopener">Lois Crawford and Joan McKeen at the New England Telephone Office</a>, by Salem State Archives, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a></li>
-              <li><a href="https://www.flickr.com/photos/48039697@N05/9519690162" rel="noopener">Police Cadet working at computer</a>, by City of Boston Archives, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a></li>
-              <li><a href="https://www.flickr.com/photos/18115835@N00/2640164998" rel="noopener">Primeiro servidor Web (the first web server)</a>, by Leandro Neumann Ciuffo, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a></li>
-              <li><a href="https://www.flickr.com/photos/35448539@N00/2377839285" rel="noopener">the Mac Plus&#x27; current, cluttered home</a>, by Blake Patterson, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a></li>
-              <li><a href="https://www.flickr.com/photos/11091003@N02/7237346246" rel="noopener">Macintosh SE</a>, by João Trindade, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a></li>
-            </ul>
-          </details>
-        </div>
-      </article>
-
-      <article class="card wide" id="mars-landing">
-        <span id="dyatlov"></span><span id="mars-left-behind"></span><span id="voyager-pale-blue-dot"></span><div class="media">
-          <video controls playsinline preload="none" poster="../media/cover-mars.jpg" src="../media/mars-landing-film.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Documentary short film</span><span>4 min</span><span>16:9</span></div>
-          <h3>Seven Minutes of Terror: the robot that had to land itself on Mars</h3>
-          <p>Perseverance's landing told as a countdown mystery: every message from Mars is 11 minutes old, the landing takes 7, so nobody on Earth can steer. Real NASA material is cut into 3D illustration: the orbital picture of Jezero Crater, the landing photos, the first image from Mars with the rover's own shadow, and the real mission-control call at touchdown. Chapters: 0:00 Nobody knows which · 0:41 Seven minutes of terror · 0:55 Four killers · 2:46 The last few metres · 3:31 Back on Earth · 4:04 Alone on Mars.</p>
-          <p class="src">NASA/JPL-Caltech public-domain images, rover model and touchdown audio (PIA24428, PIA24268, PIA19303), credited on screen; NASA does not endorse this film. Descent scenes are 3D illustration. Narration is a synthetic voice; the music is a generated track.</p>
-        </div>
-      </article>
-
-      <article class="card wide" id="ada-blackjack">
-        <span id="abu-simbel"></span><span id="poon-lim"></span><span id="okene"></span><div class="media tall">
-          <video controls playsinline preload="none" poster="../media/cover-ada-blackjack-short.jpg" src="../media/ada-blackjack-short.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Short documentary</span><span>Archive + motion graphics</span><span>105 s</span><span>9:16</span></div>
-          <h3>She was hired to sew. She ended up alone in the Arctic</h3>
-          <p>Ada Blackjack joined a 1921 expedition to Wrangel Island as its seamstress and was the only one of five to come home. She was there to sew, so the film is sewn: felt maps, stitched animals and one red thread that runs from scene to scene and draws her route. Her own photos and diary dates carry the story. 1080x1920 at 60 fps.</p>
-          <p class="src">Sources: Ada Blackjack's 1923 diary (Dartmouth Libraries), V. Stefansson's The Adventure of Wrangel Island, US National Park Service. Photos: the 1926 book and a 1923 press print via Wikimedia Commons and archive.org (public domain in the US). Map: Natural Earth. Fabric textures: Poly Haven (CC0). Animal shapes: PhyloPic (CC0 / public domain). Sound effects from Pixabay. The narration is a synthetic voice and the music is a generated track.</p>
-        </div>
-      </article>
-
-      <article class="card wide" id="greenland-map">
-        <span id="supermoon"></span><span id="book-chart"></span><div class="media tall">
-          <video controls playsinline preload="none" poster="../media/cover-greenland-map-short.jpg" src="../media/greenland-map-short.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Screen-recorded explainer</span><span>Software demo style</span><span>55 s</span><span>9:16</span></div>
-          <h3>Why Greenland looks as big as Africa on a map</h3>
-          <p>A screen-recorded explainer. I built a small map tool, then recorded it in use: drag Greenland to the equator and it shrinks to its real size while the numbers update. Zooms, cursor moves and captions follow the voice, the same way I would cut a software tutorial. 1080x1920 at 60 fps.</p>
-          <p class="src">Map data: Natural Earth (public domain); areas are measured by the tool and checked against published figures. Sound effects from Pixabay. The narration is a synthetic voice and the music is a generated track.</p>
-        </div>
-      </article>
-
-      <article class="card wide" id="mascot">
-        <div class="media">
-          <video controls playsinline preload="none" poster="../media/cover-mascot.jpg" src="../media/mascot-character-test.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Spec sample</span><span>2D character animation</span><span>14 s</span><span>16:9</span></div>
-          <h3>Mascot character test: the balloon</h3>
-          <p>A 14-second test made for a brand-mascot series brief, with an original mascot of my own in three shots (wide, close-up, wide). A sparrow lands on the mascot's balloon, a shocked-then-determined take, and a jump with squash and stretch to get it back. The character is a rigged 2D vector puppet, so it stays on-model from shot to shot. 1920x1080 at 24 fps.</p>
-          <p class="src">Original character and world, drawn and animated in code (Remotion), with no AI pictures. Music and sound effects are mine.</p>
-        </div>
-      </article>
-
-      <article class="card wide" id="led-truck">
-        <a class="site" href="https://ksiva.github.io/led-truck-concept/" rel="noopener"><img loading="lazy" width="1280" height="800" src="../media/led-quillfield-driver.jpg" alt="An LED box truck at night on a palm-lined street, its side panel showing the QUILLFIELD logo and the line Evaluation data for teams that ship"></a>
-        <div class="shots">
-          <a href="https://ksiva.github.io/led-truck-concept/" rel="noopener"><img loading="lazy" width="640" height="400" src="../media/led-quillfield-rear.jpg" alt="QUILLFIELD rear panel with a QR code, seen from behind the truck"><span>A · rear with QR</span></a>
-          <a href="https://ksiva.github.io/led-truck-concept/" rel="noopener"><img loading="lazy" width="640" height="400" src="../media/led-kilnset-rear.jpg" alt="KILNSET concept in flat yellow: SHIP WITH PROOF. on the side and rear panels"><span>B · flat colour</span></a>
-          <a href="https://ksiva.github.io/led-truck-concept/" rel="noopener"><img loading="lazy" width="640" height="400" src="../media/led-kilnset-driver.jpg" alt="KILNSET logo on the truck's driver-side panel"><span>B · logo beat</span></a>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Concept project</span><span>LED truck ad</span><span>3 panels · 15 s loop</span></div>
-          <h3>Three-panel LED truck ad: two directions</h3>
-          <p>A looping ad for a moving billboard truck, cut to the driver side, passenger side and rear, with all three panels in sync on a seamless 15-second loop. Direction A is dark: a scan sweeps along the truck, turns "noisy data" into "clean data wins" and pours the clean lanes into the logo. Direction B is flat, bright colour, one short line per colour, made to read in daylight. Lines are short and set large so they read from a passing car, the rear adds a QR code for the traffic behind, and every render is scanned with OCR for misspelt words and checked for a clean loop seam.</p>
-          <p class="src">Concept project: QUILLFIELD and KILNSET are invented brands. Animated in code (Remotion); fonts Mona Sans and Geist Mono (SIL OFL); no stock footage. The truck and street photos are AI-generated mockup plates. Silent, as LED truck screens play without sound.</p>
-          <div class="visit"><a href="https://ksiva.github.io/led-truck-concept/" rel="noopener">Watch both directions</a></div>
-        </div>
-      </article>
-
-      <article class="card wide" id="book-carousel" style="min-width:0">
-        <div class="slides">
-          <img src="../media/book-carousel-1.jpg" alt="Slide 1: Most of a lesson is gone within an hour" loading="lazy">
-          <img src="../media/book-carousel-2.jpg" alt="Slide 2: In 1885, Hermann Ebbinghaus tested his own memory" loading="lazy">
-          <img src="../media/book-carousel-3.jpg" alt="Slide 3: forgetting-curve chart" loading="lazy">
-          <img src="../media/book-carousel-4.jpg" alt="Slide 4: review curve" loading="lazy">
-          <img src="../media/book-carousel-5.jpg" alt="Slide 5: Review tomorrow, then again next week" loading="lazy">
-        </div>
-        <div class="body">
-          <div class="tags"><span>Spec sample</span><span>Carousel</span><span>1080x1350</span></div>
-          <h3>5-slide carousel: the forgetting curve</h3>
-          <p>A notebook page under a soft lamp, built for LinkedIn, X and Instagram: a hook slide, the experiment, the chart, the fix and a book slide. Exported as a multi-page PDF (<a href="../media/book-carousel.pdf">open the PDF</a>) and as one PNG per slide.</p>
-          <p class="src">Data: Ebbinghaus (1885). Everything drawn in code. The review curve is illustrative; cover and title are placeholders.</p>
-        </div>
-      </article>
-
-      <article class="card half" id="d7-reel">
-        <div class="media tall">
-          <video controls playsinline preload="none" poster="../media/cover-d7-reel.jpg" src="../media/d7-visa-reel.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Spec sample</span><span>Instagram Reel</span><span>9:16</span></div>
-          <h3>Relocation Reel: Portugal's D7 visa in 4 steps</h3>
-          <p>A 57-second explainer Reel made to a relocation brief for Americans moving to Portugal. The income figure on screen in the first second, family maths in cards, a 4-step rail, a US-to-Portugal flight map, a timeline and a year-change reminder, with word-by-word captions kept inside the Reels safe zone.</p>
-          <p class="src">Figures for 2026, change yearly. AI: voice (Kokoro), people and objects (Z-Image stills, Wan 2.2 video, run locally), music (Gemini Lyria). Graphics, map and captions built in code (Remotion).</p>
-        </div>
-      </article>
-
-      <article class="card half" id="real-estate">
-        <div class="media tall">
-          <video controls playsinline preload="none" poster="../media/cover-realestate.jpg" src="../media/realestate-ecr-villa.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Real estate</span><span>YouTube Short</span><span>9:16</span></div>
-          <h3>Property Short: sea-facing villa on ECR, Chennai</h3>
-          <p>A 32-second listing Short made for a Chennai real-estate channel brief. A 3-second hook with the price, an animated location map with a pin and distances, room-by-room highlight cards, word-by-word subtitles, a price card and a WhatsApp call to action. The listing is made up and marked as a sample on screen.</p>
-          <p class="src">Footage: Pexels (licensed), lifted to 60 fps. Music: Pixabay. Voice: AI (Kokoro). Map and graphics made for this piece.</p>
-        </div>
-      </article>
-
-      <article class="card half">
-        <div class="media">
-          <img loading="lazy" src="../media/realestate-thumbnail.jpg" alt="YouTube thumbnail for a sample sea-facing villa listing on ECR, Chennai, with the price">
-        </div>
-        <div class="body">
-          <div class="tags"><span>Thumbnail</span><span>Real estate</span></div>
-          <h3>Thumbnail for the same listing</h3>
-          <p>Best photo, area, size and price, sized to read on a phone. Marked as a sample listing.</p>
-          <p class="src">Photo: a frame from Pexels footage (licensed).</p>
-        </div>
-      </article>
-
-      <article class="card half" id="fizzlo">
-        <div class="media tall">
-          <video controls playsinline preload="none" poster="../media/cover-fizzlo.jpg" src="../media/fizzlo-brand-15s.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Spec sample</span><span>Brand animation</span><span>15 s</span><span>9:16</span></div>
-          <h3>Fizzlo: 15-second playful brand animation</h3>
-          <p>Made for a brief asking for a fun, bright brand piece for Reels and TikTok. A made-up soda brand and its mascot, Fizz: a hook in the first second, four flavour transitions on the beat, a kinetic tagline, and a logo end card where the mascot becomes the dot of the "i". 1080x1920 at 60 fps.</p>
-          <p class="src">Fizzlo, its logo and tagline are fictional. Animated in code (Remotion). Music and sound effects are mine.</p>
-        </div>
-      </article>
-
-      <article class="card wide">
-        <div class="media">
-          <video controls playsinline preload="none" poster="../media/cover-amalfi.jpg" src="../media/amalfi-travel-edit.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Travel edit</span><span>Colour grade</span><span>34 s</span><span>16:9</span></div>
-          <h3>Amalfi Coast cinematic travel edit</h3>
-          <p>A 34-second film for a travel brand brief. Shot selection and story order, motion-matched cuts, speed-ramped drone reveals, the title tucked behind the landscape, one grade across every clip, and ocean and town ambience mixed under the music.</p>
-          <p class="src">Footage: Pexels (licensed). Music and ambience: Pixabay. Master is 4K60; this web copy is compressed.</p>
-        </div>
-      </article>
-
-      <article class="card half" id="shortform">
-        <span id="tidora"></span><div class="posters">
-          <a href="../shortform/"><img loading="lazy" width="1080" height="1920" src="../media/cover-maren.jpg" alt="MAREN face oil spot: the bottle held in an open hand"><span>Beauty spot</span></a>
-          <a href="../shortform/"><img loading="lazy" width="1080" height="1920" src="../media/cover-pacer.jpg" alt="PACER running coach spot: a runner warming up in a park, with the line Let's go."><span>Running spot</span></a>
-          <a href="../shortform/"><img loading="lazy" width="1080" height="1920" src="../media/cover-19a.jpg" alt="German hardware wallet review Short for a client"><span>Client Short</span></a>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Spec + client work</span><span>Short-form</span><span>9:16</span></div>
-          <h3>Five short-form edits, five different looks</h3>
-          <p>Two paid-social spots in opposite voices: a quiet luxury face oil and a loud, fast running coach. Then a Short I edited for a German finance creator as part of a paid batch, a science explainer Reel and a vertical travel teaser. Hooks in the first second, cuts on the beat, captions, music and sound design.</p>
-          <p class="src">MAREN and PACER are concept brands. Footage: the client's own recording or Pexels (licensed).</p>
-          <div class="visit"><a href="../shortform/">Watch all five</a></div>
-        </div>
-      </article>
-
-      <article class="card half" id="fashion">
-        <div class="posters">
-          <a href="../fashion/"><img loading="lazy" width="720" height="1280" src="../media/cover-fashion-reel.jpg" alt="ORVALE brand Reel: an orange bag held in two hands, with the line Real life."><span>Brand Reel</span></a>
-          <a href="../fashion/"><img loading="lazy" width="720" height="1280" src="../media/cover-fashion-ad-a.jpg" alt="Launch ad, hook A: Desk to weekend. One capsule."><span>Ad · hook A</span></a>
-          <a href="../fashion/"><img loading="lazy" width="720" height="1280" src="../media/cover-fashion-ad-c.jpg" alt="Launch ad, hook C: Your whole day, carried."><span>Ad · hook C</span></a>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Spec sample</span><span>Fashion &amp; accessories</span><span>9:16</span></div>
-          <h3>One studio shoot, a Reel and an ad set</h3>
-          <p>A 23-second brand Reel and a 15-second paid-social ad with three different openings to test, both cut from the same library of studio footage, the way a brand's campaign library gets used. Every cut sits on the beat, and the hook line is on screen from the first frame. The page also includes the German client Short.</p>
-          <p class="src">ORVALE is a made-up brand. Footage: Pexels (licensed). Music: Pixabay (licensed).</p>
-          <div class="visit"><a href="../fashion/">Watch the set</a></div>
-        </div>
-      </article>
-
-      <article class="card half" id="pizza-stretch">
-        <div class="media tall">
-          <video controls playsinline preload="none" poster="../media/cover-pizza-stretch.jpg" src="../media/pizza-stretch-reel.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Edit sample</span><span>Food Reel</span><span>CapCut</span><span>24 s</span><span>9:16</span></div>
-          <h3>The Stretch: a pizza Reel that asks a question and answers it</h3>
-          <p>It opens on "How far will it stretch?", runs through dough, sauce, cheese and fire in short steps, and pays off with one long cheese pull while the words "This far" grow behind it. Every cut lands on the music, with sound effects on the action. Finished and exported in CapCut.</p>
-          <p class="src">My edit of open-licence footage (Rene Strgar, <a href="https://www.pexels.com/@renestrgar/" rel="noopener">Pexels</a>); not my shoot and not a client job. The music is AI-generated (Gemini); sound effects: Pixabay (licensed).</p>
-        </div>
-      </article>
-
-      <article class="card half" id="card-wasnt-there-short">
-        <div class="media tall">
-          <video controls playsinline preload="none" poster="../media/cover-card-wasnt-there-short.jpg" src="../media/card-wasnt-there-short.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Practice edit</span><span>Short</span><span>DaVinci Resolve</span><span>34 s</span><span>9:16</span></div>
-          <h3>"You've got a terrible bug": a Short cut from the same interview</h3>
-          <p>One moment from the long edit: people emailed Ward to say anyone could write on his site. To encourage them, Ward pasted their words into it. Reframed for phones with captions.</p>
-          <p class="src"><a href="https://commons.wikimedia.org/wiki/File:Ward_Cunningham,_Inventor_of_the_Wiki.webm" rel="noopener">Interview</a> filmed by Victor Grigas for the Wikimedia Foundation, 2011, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a>. Not client work: Ward Cunningham and the Wikimedia Foundation were not involved in this edit. Changes: shortened, reordered, cropped, graded, animated cards, captions and music added. The music is AI-generated (Gemini). This edit: <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>. Extra pictures: see the <a href="#card-wasnt-there">long edit</a>.</p>
-        </div>
-      </article>
-
-      <article class="card half" id="apples-brown">
-        <div class="media tall">
-          <video controls playsinline preload="none" poster="../media/cover-apples-brown-short.jpg" src="../media/apples-brown-short.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Own channel</span><span>Science explainer</span><span>Blender</span><span>48 s</span><span>9:16</span></div>
-          <h3>Why does a cut apple turn brown?</h3>
-          <p>A 48-second explainer Short from my own science channel. The camera dives into the cut face of an apple, shows the plant chemicals and the enzyme meeting once the knife breaks the cells, lets oxygen in, and flies back out as the flesh browns. Then lemon juice, air and glass race to slow it down. Narration, captions and every shot are timed to the script.</p>
-          <p class="src">Rendered in Blender. Apple, lemon and studio light: Poly Haven scans (CC0). The cut face is an AI image (Qwen-Image), browned in code. Narration voice and music are AI-generated (Kokoro, Gemini). Sound effects: Pixabay (licensed). Web copy; the master is 1080x1920 at 60 fps.</p>
-        </div>
-      </article>
-
-      <article class="card half">
-        <div class="media tall">
-          <video controls playsinline preload="none" poster="../media/cover-19a.jpg" src="../media/short-19a.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>Client work</span><span>YouTube Short</span><span>9:16</span></div>
-          <h3>Hardware wallet review Short, German</h3>
-          <p>A YouTube Short I edited for a German finance creator: his review of a hardware wallet, cut to 36 seconds, with punch-ins, motion graphics, kinetic captions and sound effects. Part of a paid batch, delivered at 1080x1920, 60 fps.</p>
-          <p class="src">Footage: the client's own podcast recording.</p>
-        </div>
-      </article>
-
-      <article class="card half">
-        <div class="media">
-          <video controls playsinline preload="none" poster="../media/cover-mast.jpg" src="../media/mast-vfx.mp4"></video>
-        </div>
-        <div class="body">
-          <div class="tags"><span>VFX</span><span>Blender</span><span>Compositing</span></div>
-          <h3>Telescopic mast VFX shot</h3>
-          <p>A two-stage steel telescopic mast with collars and chain drive, modelled and animated in Blender, rising out of a real fixed-camera plate. Matched light, shadows and grain, the sky extended upward, and a detail-camera inset of the drive.</p>
-          <p class="src">Plate: Pexels (licensed). 20 seconds, 1080p, 60 fps.</p>
-        </div>
-      </article>
-
-      <article class="card half">
-        <div class="media">
-          <img loading="lazy" src="../media/podcast-thumbnail.jpg" alt="YouTube thumbnail for a NASA podcast episode about the Artemis I flight directors">
-        </div>
-        <div class="body">
-          <div class="tags"><span>Thumbnail</span><span>YouTube SEO</span></div>
-          <h3>YouTube package for a NASA podcast episode</h3>
-          <p>Thumbnail, a 70-character title, an SEO description, 15 chapters timed from the transcript, and tags.</p>
-          <p class="src">Photos: NASA (public domain).</p>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
   <section id="packaging">
     <h2>Packaging &amp; product concepts</h2>
     <div class="grid">
+
       <article class="card wide" id="eco-pack">
         <a class="site" href="https://ksiva.github.io/eco-pack-concepts/" rel="noopener"><img loading="lazy" width="1280" height="800" src="../media/eco-one-sheet.jpg" alt="Render of the ONE-SHEET ring box: a kraft paper box with a gold ring, folded from the flat die-cut sheets lying beside it"></a>
         <div class="shots">
@@ -622,12 +682,14 @@
           <div class="visit"><a href="https://ksiva.github.io/eco-pack-concepts/" rel="noopener">See the concepts</a></div>
         </div>
       </article>
+
     </div>
   </section>
 
   <section id="illustration">
     <h2>Illustration</h2>
     <div class="grid">
+
       <article class="card wide" id="field-guide">
         <a class="site" href="../illustration/"><img loading="lazy" width="1280" height="800" src="../media/ill-board.jpg" alt="The Olive Tree field-guide plate beside the Noah and the Dove story card, with the card also shown at 120 pixels wide"></a>
         <div class="shots">
@@ -643,45 +705,16 @@
           <div class="visit"><a href="../illustration/">See both pieces</a></div>
         </div>
       </article>
+
     </div>
   </section>
 
-  <section>
-    <h2>3D rendering</h2>
-    <div class="grid">
-      <article class="card wide">
-        <div class="media">
-          <img loading="lazy" src="../media/robotics-lab.jpg" alt="Rendered interior of a school robotics lab with benches, robots and 3D printers">
-        </div>
-        <div class="body">
-          <div class="tags"><span>Interior</span><span>Blender Cycles</span></div>
-          <h3>STEM robotics lab interior</h3>
-          <p>A spec still for a school robotics-lab walkthrough brief: a cobot with cable loom and gripper, a humanoid robot on a plinth, robot kits, open-frame 3D printers, test instruments and soldering stations, and a park view through the windows.</p>
-          <p class="src">Modelled and rendered in Blender; CC0 textures and props.</p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section>
-    <h2>Interactive</h2>
-    <div class="grid">
-      <article class="card half">
-        <div class="body">
-          <div class="tags"><span>WebGL</span><span>Product configurator</span></div>
-          <h3>Table-tennis blade configurator</h3>
-          <p>A three.js browser demo built from a client's CAD file for a contest brief: switch between two handle designs, drag to rotate, zoom, and jump between five preset views.</p>
-          <p><a href="https://ksiva.github.io/blade-configurator-demo/" rel="noopener">Open the demo</a></p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section>
+  <section id="documents">
     <h2>Documents</h2>
     <div class="grid">
+
       <article class="card wide" id="scan-form">
-        <a class="site" href="../scan-form/"><img loading="lazy" width="2400" height="1085" style="aspect-ratio:auto" src="../scan-form/compare.jpg" alt="Three panels: a scanned 1937 tax form, the raw OCR text full of errors, and the rebuilt Word form with tables and yellow-marked readings"></a>
+        <a class="site" href="../scan-form/"><img loading="lazy" width="2400" height="1085" style="aspect-ratio:2400/1085" src="../scan-form/compare.jpg" alt="Three panels: a scanned 1937 tax form, the raw OCR text full of errors, and the rebuilt Word form with tables and yellow-marked readings"></a>
         <div class="body">
           <div class="tags"><span>Spec sample</span><span>Scan to Word</span><span>Fillable form</span></div>
           <h3>Scanned form rebuilt as a fillable Word document</h3>
@@ -690,6 +723,7 @@
           <div class="visit"><a href="../scan-form/">Open the sample and the Word file</a></div>
         </div>
       </article>
+
     </div>
   </section>
 </main>
