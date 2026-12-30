@@ -155,6 +155,12 @@ footer{border-top:1px solid var(--line);padding:26px var(--pad) 34px;font-size:1
 .close{position:sticky;z-index:2;top:14px;display:flex;align-items:center;gap:8px;margin:14px 0 14px auto;padding:9px 14px 9px 11px;border-radius:4px;background:var(--void2);color:#fff;font-size:15px;line-height:1.2}
 .close:hover{background:#fff;color:var(--void)}
 .screen{view-transition-name:none}
+.screen .media{position:relative}
+.begin{position:absolute;inset:0;width:100%;display:grid;place-items:center;border:0;padding:0;background:none;cursor:pointer}
+.work .begin .len{position:static;gap:12px;padding:18px 26px 18px 21px;background:var(--lime);color:var(--void);font-size:20px;box-shadow:none;white-space:nowrap}
+.work .begin:hover .len{background:#fff}
+.work .begin .len svg{width:20px;height:20px}
+@media (max-width:640px){.work .begin .len{gap:9px;padding:12px 18px 12px 14px;font-size:16px}.work .begin .len svg{width:16px;height:16px}}
 .screen .media video{width:100%;height:auto;max-height:calc(100dvh - 190px);aspect-ratio:var(--r);background:#000;border-radius:6px}
 .theatre:not(.up) .screen{width:min(100%,calc((100dvh - 190px)*var(--r)));margin:0 auto}
 .screen .site img,.screen .shots img{width:100%;height:auto;border-radius:6px}
@@ -625,7 +631,7 @@ dialog.theatre{display:block;position:static;width:auto;height:auto;padding:0;ov
 
   /* ---- the full film with its text */
   // Safari's engine (every browser on an iPhone too) stopped in tests while taking a picture of a film for this animation: there a piece fades in
-  const plain = !document.startViewTransition || navigator.vendor.startsWith("Apple"); root.classList.toggle("plain", plain);
+  const apple = navigator.vendor.startsWith("Apple"), plain = !document.startViewTransition || apple; root.classList.toggle("plain", plain);
   function grow(from, to, change) {
     if (plain || calm.matches) return change();
     from.style.viewTransitionName = "film";
@@ -644,9 +650,17 @@ dialog.theatre{display:block;position:static;width:auto;height:auto;padding:0;ov
     if (how === "push") { history.scrollRestoration = "manual"; history.pushState({ film: 1 }, "", "#" + w.id); } // "manual": the page stays where it is when the film closes
     else if (how === "swap") history.replaceState(history.state, "", "#" + w.id);
     if (how === "push") grow(w.frame, one(".screen", w.film), change); else { held = w; update(); change(); }
-    if (how !== "link") film?.play().catch(() => {});
+    if (how === "link") ask(w); else film?.play().catch(() => ask(w));
   }
-  function stop(w) { const f = one("video", w.film); if (!f) return; f.pause(); empty(f); }
+  // sound needs a click first: a film opened by an address (or refused by the browser) waits under one large button instead of the browser's small ones; Chrome ignores a click on the picture until the film has run once. Safari has a large sign of its own and starts by a click: nothing changes there
+  const begin = Object.assign(document.createElement("button"), { type: "button", className: "begin" });
+  function ask(w) {
+    const film = one("video", w.film); if (!film || apple || shown !== w || !film.paused) return;
+    begin.replaceChildren(one(".len", w.frame).cloneNode(true)); begin.setAttribute("aria-label", w.frame.getAttribute("aria-label")); film.controls = false; film.after(begin);
+    begin.onclick = () => { began(film); film.focus({ preventScroll: true }); film.play().catch(() => ask(w)); };
+  }
+  const began = (film) => { if (film.nextSibling === begin) begin.remove(); film.controls = true; };
+  function stop(w) { const f = one("video", w.film); if (!f) return; began(f); f.pause(); empty(f); }
   function hide(back) {
     const w = shown; if (!w) return;
     shown = held = null; one("video", w.film)?.pause();
@@ -668,6 +682,7 @@ dialog.theatre{display:block;position:static;width:auto;height:auto;padding:0;ov
     w.film.addEventListener("cancel", (e) => { if (e.target === w.film) { e.preventDefault(); hide(true); } });
     w.film.addEventListener("close", () => { if (shown === w) hide(true); });
     one(".close", w.film).addEventListener("click", () => hide(true));
+    one("video", w.film)?.addEventListener("play", (e) => began(e.target));
   }
   document.addEventListener("click", (e) => {
     if (e.target.closest?.(".view")) return e.preventDefault(); // the strip has its own taps, below
